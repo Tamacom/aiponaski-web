@@ -67,6 +67,7 @@ nav.main a.on,nav.main a:hover{background:#fff}
     <a href="#vodic">Vodič</a><a href="#prijevare">Klik ili trik?</a><a href="#upozorenja">Upozorenja</a><a href="#obitelj">Za obitelj</a><a href="#karta">Karta prijevara</a><a href="#pomoc">Pomoć</a>
   </nav>
   <div class="tools">
+    <button class="ib" id="sayBtn" title="Pročitaj mi ovu stranicu naglas" aria-pressed="false" aria-label="Poslušajte"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> <span class="lbl" id="sayLbl">Poslušajte</span></button>
     <button class="ib" id="bigBtn" title="Veća slova" aria-pressed="false">A+</button>
     <button class="ib" id="menuBtn" aria-label="Izbornik">☰</button>
   </div>
@@ -75,6 +76,7 @@ nav.main a.on,nav.main a:hover{background:#fff}
 
 
 <main id="app"></main>
+<div id="sayMsg" role="status"></div>
 
 <style>
 footer{background:var(--navy);color:#dbe3f3;padding:50px 0 30px;font-size:.9em}
@@ -191,6 +193,9 @@ ol.tips{margin:14px 0 22px;padding-left:24px}ol.tips li{margin:8px 0}ol.tips li.
 </style>
 <style>
 /* izgled: mirniji, manje „šablonski“ */
+#sayBtn{padding:0 12px;font-size:.85em}#sayBtn[aria-pressed=true]{background:var(--navy);color:#fff}
+#sayMsg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:6px;font-size:.9em;z-index:30;max-width:90vw;display:none}
+@media(max-width:480px){#sayBtn .lbl{display:none}#sayBtn{padding:0 10px}}
 body{background:#fff}
 header{background:#fffffff2}nav.main a.on,nav.main a:hover{background:#eef1f7}
 .ib{border-radius:6px}
@@ -260,6 +265,29 @@ const root=document.documentElement;
 try{if(localStorage.getItem('big')==='1')root.classList.add('big')}catch(e){}
 $('#bigBtn').onclick=()=>{root.classList.toggle('big');const on=root.classList.contains('big');$('#bigBtn').setAttribute('aria-pressed',on);try{localStorage.setItem('big',on?'1':'0')}catch(e){}};
 $('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
+
+/* Poslušajte: glas iz preglednika čita sadržaj stranice */
+const say={on:false,q:[],voice:null};
+const sayMsg=t=>{const m=$('#sayMsg');m.textContent=t;m.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>m.style.display='none',5000)};
+const pickVoice=()=>{const v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
+  return v.find(x=>/^hr/i.test(x.lang))||v.find(x=>/^bs/i.test(x.lang))||v.find(x=>/^sr/i.test(x.lang))||null};
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{say.voice=pickVoice()};
+function sayStop(){say.on=false;say.q=[];try{speechSynthesis.cancel()}catch(e){}$('#sayBtn').setAttribute('aria-pressed','false');$('#sayLbl').textContent='Poslušajte'}
+function sayNext(){if(!say.on||!say.q.length){sayStop();return}
+  const u=new SpeechSynthesisUtterance(say.q.shift());u.lang='hr-HR';if(say.voice)u.voice=say.voice;u.rate=.92;
+  u.onend=sayNext;u.onerror=sayNext;speechSynthesis.speak(u)}
+$('#sayBtn').onclick=async()=>{
+  if(!window.speechSynthesis){sayMsg('Ovaj preglednik ne zna čitati naglas.');return}
+  if(say.on){sayStop();return}
+  if(!speechSynthesis.getVoices().length)await new Promise(r=>setTimeout(r,800));
+  say.voice=say.voice||pickVoice();
+  if(!say.voice)sayMsg('Na ovom uređaju nema hrvatskog glasa, pa čitanje može zvučati strano.');
+  const els=app.querySelectorAll('h1,h2,h3,p,li,.bub,.qt,.flag,.do,label');
+  const txt=[...els].filter(e=>e.offsetParent!==null&&!e.closest('form')).map(e=>e.innerText.trim()).filter(Boolean).join('. ');
+  say.q=(txt.match(/[^.!?…]+[.!?…]*/g)||[]).map(x=>x.trim()).filter(x=>x.length>1);
+  say.on=true;$('#sayBtn').setAttribute('aria-pressed','true');$('#sayLbl').textContent='Zaustavi';
+  speechSynthesis.cancel();sayNext()};
+window.addEventListener('hashchange',sayStop);
 
 /* kviz */
 function quizHTML(p,id){
