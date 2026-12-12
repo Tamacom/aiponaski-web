@@ -1,0 +1,21 @@
+{
+ "provjereno":"prosinac 2026.",
+ "hitno":"Uplatili ste novac ili upisali podatke kartice? Odmah nazovite svoju banku na broj s poleđine kartice i tražite blokadu – zatim prijavite policiji.",
+ "grupe":[
+  {"naslov":"Prijavite","stavke":[
+   {"naziv":"Policija – 192","opis":"Prijava kaznenog djela, i telefonom. Za hitne slučajeve 112.","link":"tel:192"},
+   {"naziv":"policija@mup.hr","opis":"Prijava e-poštom.","link":"mailto:policija@mup.hr"},
+   {"naziv":"Aplikacija „MUP – Sigurnost i povjerenje“","opis":"Prijava s mobitela, uz fotografiju ili snimku.","link":"https://play.google.com/store/apps/details?id=eu.span.devosijek.mup","link2":"https://apps.apple.com/hr/app/policija-sigurnost-i-povjerenje/id1042609294"},
+   {"naziv":"Nacionalni CERT – incident@cert.hr","opis":"Lažne poruke, phishing i zlonamjerne stranice.","link":"https://www.cert.hr"}]},
+  {"naslov":"Kampanje i savjeti","stavke":[
+   {"naziv":"Web heroj","opis":"Kampanja policije „Ulovimo lika s weba koji tvoje eure vreba“ – savjeti i karta policijskih postaja.","link":"https://webheroj.hr"},
+   {"naziv":"Budimo realni","opis":"Kampanja Hrvatske udruge banaka uz MUP i Nacionalni CERT, s primjerima stvarnih prijevara.","link":"https://www.budimorealni.hr"},
+   {"naziv":"Veliki hrvatski naivci","opis":"Kampanja Nacionalnog CERT-a o internetskim prijevarama.","link":"https://www.naivci.hr"},
+   {"naziv":"mup.gov.hr","opis":"Upozorenja policije o novim prijevarama.","link":"https://mup.gov.hr"}]},
+  {"naslov":"Provjerite","stavke":[
+   {"naziv":"Hanfa","opis":"Smije li netko nuditi ulaganja – i popis upozorenja.","link":"https://www.hanfa.hr"},
+   {"naziv":"HNB","opis":"Banke i platne usluge.","link":"https://www.hnb.hr"},
+   {"naziv":"HAKOM","opis":"Problemi s telefonom i operaterom.","link":"https://www.hakom.hr"},
+   {"naziv":"AZOP","opis":"Zloupotreba osobnih podataka.","link":"https://azop.hr"}]}
+ ]
+}

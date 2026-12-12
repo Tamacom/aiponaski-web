@@ -1,0 +1,71 @@
+[
+ {
+  "id": "sto-je-ai",
+  "oznaka": "AI",
+  "naslov": "Što je to uopće AI – „ej-aj“ ili „a-i“?",
+  "uvod": "Svejedno kako kažete. Važno je znati što vam može, a što ne može.",
+  "tekst": [
+   "AI je engleska kratica za umjetnu inteligenciju (čita se „ej-aj“, a kod nas se često kaže „a-i“). U našim vodičima bavimo se programima s kojima razgovarate pisanjem ili glasom – kao s vrlo načitanom osobom.",
+   "Takav pomoćnik zna puno, govori desetke jezika i ima beskrajno strpljenje. Ali ponekad pogriješi – i to vrlo samouvjereno.",
+   "Zato vrijedi jedno pravilo: AI je odličan pomoćnik, ali nije nepogrešiv autoritet. Za zdravlje, novac i službene stvari uvijek provjerite kod stručnjaka."
+  ],
+  "rubrika": "ai"
+ },
+ {
+  "id": "koji-ai",
+  "oznaka": "AI",
+  "naslov": "Koji AI odabrati?",
+  "uvod": "Ne trebate sve. Odaberite jedan i s njim se sprijateljite.",
+  "tekst": [
+   "Najpoznatiji su ChatGPT, Gemini (Google), Copilot (Microsoft) i Claude. Svi imaju besplatne verzije i svi razumiju hrvatski.",
+   "Ako netko od vaših – dijete, unuk ili prijatelj – već koristi neki, uzmite taj. Lakše će vam pomoći."
+  ],
+  "rubrika": "ai"
+ },
+ {
+  "id": "obiteljska-lozinka",
+  "oznaka": "Obitelj",
+  "naslov": "Obiteljska lozinka protiv lažnih glasova",
+  "uvod": "Danas se može lažirati i glas i lice. Jedna tajna riječ rješava puno.",
+  "tekst": [
+   "Dogovorite s djecom i unucima jednu tajnu riječ ili rečenicu koju zna samo obitelj – nešto neobično i smiješno, a ne ime psa ili datum rođenja.",
+   "Ako vas „član obitelji“ traži novac, mora reći lozinku. Ne zna je? Prekidate. Zna je? Svejedno prekinite i sami nazovite na broj koji znate.",
+   "Lozinku ne pišite u mobitel – samo je zapamtite."
+  ],
+  "rubrika": "obitelj"
+ },
+ {
+  "id": "zlatno-pravilo",
+  "oznaka": "Sigurnost",
+  "naslov": "Zlatno pravilo: vi zovete njih",
+  "uvod": "Ništa ne morate rješavati u pozivu koji vam je netko drugi uputio.",
+  "tekst": [
+   "Ako vas zovu u ime banke, pošte ili policije, pristojno recite: „Nazvat ću vas ja“ i prekinite.",
+   "Zatim sami nazovite broj s poleđine kartice, s računa ili sa službene stranice – ne broj koji vam se prikazao na ekranu. Pravi službenik to će razumjeti."
+  ],
+  "rubrika": "sigurnost"
+ },
+ {
+  "id": "ako-su-vas-prevarili",
+  "oznaka": "Pomoć",
+  "naslov": "Ako su vas ipak prevarili",
+  "uvod": "Nemojte se sramiti. Što prije reagirate, to je veća šansa da se šteta zaustavi.",
+  "tekst": [
+   "1. Isključite internet ako ste nekome dali pristup uređaju. 2. Nazovite banku na broj s poleđine kartice i tražite blokadu. 3. Promijenite lozinke – prvo e-mail i internetsko bankarstvo. 4. Sačuvajte poruke i potvrde. 5. Prijavite policiji na 192. 6. Upozorite kontakte ako vam je netko preuzeo WhatsApp. 7. Recite nekome bliskom.",
+   "Pazite: prevaranti se često vrate s pričom „možemo vam vratiti novac, samo platite naknadu“. To je ista prijevara, drugi put."
+  ],
+  "rubrika": "sigurnost"
+ },
+ {
+  "id": "roditelj-prevaren",
+  "rubrika": "obitelj",
+  "oznaka": "Obitelj",
+  "naslov": "Ako je mama ili tata prevaren",
+  "uvod": "Najvažnije je da se ne srame – i da vas odmah nazovu.",
+  "tekst": [
+   "Prevaranti su profesionalci i nasjedaju im i mladi i stručnjaci. Ako se roditelj srami, šutjet će, a vrijeme je ključno.",
+   "Recite unaprijed: „Ako ti se ikad nešto čudno dogodi s mobitelom ili novcem, odmah me nazovi. Neću se ljutiti.“",
+   "Ako se dogodilo: nazovite zajedno banku na broj s poleđine kartice, promijenite lozinke i prijavite policiji na 192. Koraci su na stranici Pomoć."
+  ]
+ }
+]

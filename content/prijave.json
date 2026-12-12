@@ -1,0 +1,101 @@
+[
+ {
+  "tip": "policija",
+  "datum": "2026-05",
+  "zupanija": "Splitsko-dalmatinska",
+  "kanal": "Poziv",
+  "poruka": "Lažni policajac telefonom: novac na računu je „predmet istrage“ i treba ga predati policiji. 82-godišnjakinja predala 100.000 €.",
+  "izvor": "PU splitsko-dalmatinska, preneseno na index.hr",
+  "link": "https://www.index.hr/mobile/vijesti/clanak/lazni-policajac-u-dalmaciji-od-zene-82-uzeo-100000-eura/2788842.aspx"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026-05",
+  "zupanija": "Splitsko-dalmatinska",
+  "kanal": "SMS",
+  "poruka": "SMS da će aplikacija za internetsko bankarstvo biti deaktivirana i da treba „ažurirati podatke“ preko poveznice.",
+  "izvor": "PU splitsko-dalmatinska, preneseno na dnevnik.hr",
+  "link": "https://dnevnik.hr/vijesti/hrvatska/starica-povjerovala-laznom-policajcu-pa-ostala-bez-100-tisuca-eura-prevaranti-su-sve-lukaviji-policija-poslala-upozorenje---978386.html"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026-05",
+  "zupanija": "Splitsko-dalmatinska",
+  "kanal": "E-pošta",
+  "poruka": "E-pošta s ponudom brze i lake zarade, zatim pozivi „djelatnika burze“ – investicijska prijevara.",
+  "izvor": "PU splitsko-dalmatinska, preneseno na dnevnik.hr",
+  "link": "https://dnevnik.hr/vijesti/hrvatska/starica-povjerovala-laznom-policajcu-pa-ostala-bez-100-tisuca-eura-prevaranti-su-sve-lukaviji-policija-poslala-upozorenje---978386.html"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026-05",
+  "zupanija": "Sisačko-moslavačka",
+  "kanal": "SMS",
+  "poruka": "Više građana dobilo sumnjive SMS-ove s nepoznatih brojeva u vezi s njihovim vozilom.",
+  "izvor": "PU sisačko-moslavačka, preneseno na dnevnik.hr",
+  "link": "https://dnevnik.hr/vijesti/hrvatska/starica-povjerovala-laznom-policajcu-pa-ostala-bez-100-tisuca-eura-prevaranti-su-sve-lukaviji-policija-poslala-upozorenje---978386.html"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026-05-05",
+  "zupanija": "Istarska",
+  "kanal": "SMS",
+  "poruka": "Policija upozorava na novu SMS prijevaru s poveznicom: „Mi ne šaljemo ovakve poruke!“",
+  "izvor": "PU istarska, preneseno na tportal.hr",
+  "link": "https://www.tportal.hr/vijesti/clanak/policija-upozorila-gradane-mi-ne-saljemo-ovakve-poruke-20260505"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026",
+  "zupanija": "Istarska",
+  "kanal": "Poziv",
+  "poruka": "Lažni brokeri: stanovnik Pule i umirovljenica iz Rovinja ostali bez nekoliko desetaka tisuća eura uz obećanje višestruke zarade i povrata izgubljenog novca.",
+  "izvor": "PU istarska, preneseno na novilist.hr",
+  "link": "https://www.novilist.hr/?p=1623255"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026",
+  "zupanija": "Grad Zagreb",
+  "kanal": "SMS",
+  "poruka": "Lažni SMS o prometnoj kazni s poveznicom na stranicu koja kopira portal ePrekršaji i traži podatke kartice.",
+  "izvor": "PU zagrebačka, preneseno na dnevnik.hr",
+  "link": "https://dnevnik.hr/vijesti/hrvatska/policija-upozorava-na-novu-prijevaru-gradjanima-masovno-stizu-lazne-sms-poruke-o-naplati-prometnih-kazni---981274.html"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026",
+  "zupanija": "Grad Zagreb",
+  "kanal": "Poziv",
+  "poruka": "88-godišnjakinju u Dubravi nazvao lažni „liječnik zagrebačke bolnice“ – ostala bez više tisuća eura.",
+  "izvor": "PU zagrebačka, preneseno na novilist.hr",
+  "link": "https://www.novilist.hr/?p=1710671"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026",
+  "zupanija": "Virovitičko-podravska",
+  "kanal": "SMS",
+  "poruka": "Val lažnih SMS-ova u ime prometne policije s traženjem hitne naplate „kazne“.",
+  "izvor": "PU virovitičko-podravska, preneseno na dnevnik.hr",
+  "link": "https://dnevnik.hr/vijesti/hrvatska/policija-upozorava-na-novu-prijevaru-gradjanima-masovno-stizu-lazne-sms-poruke-o-naplati-prometnih-kazni---981274.html"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026",
+  "zupanija": "Dubrovačko-neretvanska",
+  "kanal": "SMS",
+  "poruka": "SMS da se Postaji prometne policije Dubrovnik duguje 60 € za prekršaj, s poveznicom za uplatu.",
+  "izvor": "PU dubrovačko-neretvanska, preneseno na dnevnik.hr",
+  "link": "https://dnevnik.hr/vijesti/tech/prevaranti-imaju-novu-taktiku-policija-ovo-nikada-nece-traziti-od-vas---926152.html"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026-01",
+  "zupanija": "Primorsko-goranska",
+  "kanal": "Facebook / oglas",
+  "poruka": "Ženi iz Delnica uzeto 1.000 € za lažni „privatni koncert“. Policija gotovo svaki dan prima prijavu neke internetske prijevare.",
+  "izvor": "PU primorsko-goranska, preneseno na tportal.hr",
+  "link": "https://www.tportal.hr/crna-kronika/clanak/nova-internetska-prijevara-zeni-iz-delnica-ukrali-1000-eura-za-privatni-koncert-20260128"
+ }
+]

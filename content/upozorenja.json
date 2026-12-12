@@ -1,0 +1,47 @@
+[
+ {
+  "datum": "2026-10-06",
+  "izvor": "Nacionalni CERT",
+  "naslov": "Od siječnja do rujna 1.203 kibernetička incidenta – najviše phishinga",
+  "tekst": "Više od trećine prijava odnosi se na lažne poruke (phishing). Kruže poruke koje oponašaju sustav e-Građani i državne institucije, a sve je više poruka s preuzetih WhatsApp računa.",
+  "savjet": "Na e-Građane se prijavljujte samo upisivanjem adrese gov.hr, nikad preko poveznice iz poruke.",
+  "link": "https://www.cert.hr",
+  "regija": "hr"
+ },
+ {
+  "datum": "2026-03-05",
+  "izvor": "Policija",
+  "naslov": "Lažni „brokeri“ i kripto-savjetnici",
+  "tekst": "Prevaranti se telefonom i preko aplikacija predstavljaju kao posrednici, brokeri, stručnjaci za kripto ulaganja ili predstavnici financijskih institucija i nagovaraju na uplate.",
+  "savjet": "Ulaganje nikad na temelju poziva ili oglasa. Provjerite na hanfa.hr smije li netko uopće nuditi ulaganja.",
+  "link": "https://webheroj.hr",
+  "regija": "hr"
+ },
+ {
+  "datum": "",
+  "izvor": "MUP",
+  "naslov": "SMS i e-pošta „od MUP-a“ o kazni ili sudskom postupku",
+  "tekst": "Kruže poruke u ime MUP-a koje traže uplatu za navodni prometni prekršaj ili tvrde da je protiv vas pokrenut postupak.",
+  "savjet": "Policija ne naplaćuje kazne preko poveznice u SMS-u. Poruku obrišite, ne otvarajte privitke i ništa ne plaćajte.",
+  "link": "https://mup.gov.hr",
+  "regija": "hr"
+ },
+ {
+  "regija": "svijet",
+  "datum": "2026-10-18",
+  "izvor": "Interpol",
+  "naslov": "Lažni glasovi i lica sada ciljaju obične ljude",
+  "tekst": "Interpol je pokrenuo kampanju o „deepfake“ prijevarama: umjetnom inteligencijom lažiraju se glas i lice prijatelja, kolega i članova obitelji – za lažna ulaganja, lažne ljubavi i ucjene.",
+  "savjet": "Ako vas poznati glas ili lice traži novac, prekinite i nazovite tu osobu na broj koji već imate. Pomaže i obiteljska lozinka.",
+  "link": "https://www.interpol.int"
+ },
+ {
+  "regija": "svijet",
+  "datum": "2026-01",
+  "izvor": "Europska nadzorna tijela (EBA, ESMA, EIOPA)",
+  "naslov": "Letak na hrvatskom: financijske prijevare u svijetu umjetne inteligencije",
+  "tekst": "Europski nadzornici izdali su letak o tome kako prepoznati prijevare uz AI – među znakovima su glas koji zvuči robotski ili pretjerano glatko i usne koje nisu usklađene s govorom u videu.",
+  "savjet": "Ponuda koja zvuči predobro, žurba i tajna – stanite i provjerite kod svoje banke ili na hanfa.hr.",
+  "link": "https://www.eba.europa.eu"
+ }
+]
