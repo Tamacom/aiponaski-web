@@ -10,7 +10,7 @@
 <meta property="og:description" content="Kviz Klik ili trik?, upozorenja, gdje prijaviti prijevaru i vodiči – jednostavno i bez mudrovanja.">
 <meta property="og:image" content="img/vodic.jpg">
 <link rel="icon" href="img/ikona.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#13306b;--blue:#1d4e9e;--orange:#ef6c00;--cream:#f6f1e7;--line:#e7e0d1;--red:#c62828;--green:#2e7d32;--fs:18px}
 :root.big{--fs:21px}
@@ -44,6 +44,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #13306b18}
 .head2{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+
 </head>
 <body>
 
@@ -90,7 +91,7 @@ footer ul{list-style:none;padding:0}footer li{margin:6px 0}
     <div>
       <div style="font-size:1.5em;font-weight:900;color:#fff"><span style="color:var(--orange)">AI</span> po naški</div>
       <p style="margin-top:8px">Umjetna inteligencija i zaštita od prijevara – za naše ljude, jednostavno i bez mudrovanja.</p>
-      <p style="margin-top:14px;background:#ffffff14;border-radius:12px;padding:10px 14px">Prevareni ste? Nazovite banku (broj s poleđine kartice), zatim policiju <a href="tel:192"><b>192</b></a>. <a href="#pomoc">Više →</a></p>
+      <p style="margin-top:14px;background:#ffffff14;border-radius:12px;padding:10px 14px">Prevareni ste? Nazovite banku (broj s poleđine kartice), zatim policiju <a href="tel:192"><b>192</b></a>. <a href="#pomoc">Više</a></p>
       <h4 style="margin-top:22px">Tjedno po naški – besplatni bilten</h4>
       <form class="nl" id="nlForm" name="upozorenja" method="POST" data-netlify="true" netlify-honeypot="bot">
         <input type="hidden" name="form-name" value="upozorenja"><input type="hidden" name="bot">
@@ -188,6 +189,51 @@ ol.tips{margin:14px 0 22px;padding-left:24px}ol.tips li{margin:8px 0}ol.tips li.
 .rep label{display:block;font-weight:700;font-size:.9em;margin-top:12px}.rep select,.rep textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--navy)}
 .rep .chk{font-weight:400;display:flex;gap:10px;align-items:flex-start}.rep .chk input{width:22px;height:22px;margin-top:2px;flex:none}.rep .btn{margin-top:14px}
 </style>
+<style>
+/* izgled: mirniji, manje „šablonski“ */
+body{background:#fff}
+header{background:#fffffff2}nav.main a.on,nav.main a:hover{background:#eef1f7}
+.ib{border-radius:6px}
+footer p[style*="ffffff14"]{border-radius:4px!important}.nl input{border-radius:6px}
+h1,h2,h3{font-family:Poppins,"Fira Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08}
+h2{font-size:clamp(26px,3.2vw,36px)}
+.kick{display:none}
+.soft,.soft2{background:#fff}
+section{padding:56px 0}
+.card,.door,.alert,.hero-q,.xmas,.hit,.disc,.softimg{border-radius:6px}
+.card{box-shadow:none;border:1px solid #d9dde6}.white .card{background:#fff}
+a.card:hover{transform:none;box-shadow:none;border-color:var(--navy)}
+.btn{border-radius:6px;font-weight:700}
+.ans button{border-radius:6px}
+.flag,.do,.try,.warnb,.alert .sv{border-radius:4px}
+.flag{background:#fff;border:1px solid #eee}.flag:before{content:"";flex:none;width:18px;height:22px;background:url(img/zastavica.png) center/contain no-repeat;margin-top:2px}
+.tag{background:none!important;padding:0;border-radius:0;color:var(--orange);font-size:.8em;font-weight:700}
+.hl .tag{color:#ffcc80}
+ul.check li{padding-left:22px}ul.check li:before{content:"";width:10px;height:3px;top:.75em;border-radius:0;background:var(--orange)}
+.hl ul.check li:before{background:#ffcc80}
+.white{background:#f4f6fa}
+.hero2{padding:48px 0 56px;border-bottom:1px solid #e4e7ee}
+.hero2 .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero2 .lead{font-size:1.2em;margin:18px 0 6px;max-width:560px}
+.hero2 .sig{font-style:normal;font-family:Poppins,sans-serif;color:var(--orange);margin:0 0 24px}
+.hero2 .sig:before{content:"– "}
+.hq .hero-q{border:1px solid #d9dde6;box-shadow:none}
+@media(max-width:900px){.hero2 .wrap{grid-template-columns:1fr;gap:28px}}
+.band{padding:28px 0;background:var(--navy)}.band img{display:block;margin:0 auto;max-height:200px;background:#fff;border-radius:6px}
+.doors2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;border-top:3px solid var(--navy)}
+.doors2 a{display:block;text-decoration:none;padding:22px 24px 8px 0}
+.doors2 a+a{padding-left:24px;border-left:1px solid #d9dde6}
+.doors2 h3{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:5px;margin-bottom:10px}
+.doors2 a:hover h3{color:var(--orange)}
+@media(max-width:760px){.doors2{grid-template-columns:1fr}.doors2 a+a{padding-left:0;border-left:0;border-top:1px solid #d9dde6}}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:22px}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}}
+.rv{border-top:3px solid var(--orange);padding-top:16px}.rv p{font-size:1.1em}
+.rv .small{color:var(--navy)!important;font-weight:600!important;opacity:.7}
+.xmas{background:var(--navy)}
+.note{border-left:6px solid var(--orange)}
+</style>
 <script>
 {
 /* ====== POVEZNICE – ovdje promijenite ====== */
@@ -224,7 +270,7 @@ function quizHTML(p,id){
   <div class="res" id="r${id}"><div class="v">TRIK!</div><p class="s" id="s${id}"></p>
   ${p.zastavice.map(f=>`<div class="flag"><div><b>${esc(f[0])}</b>${esc(f[1])}</div></div>`).join('')}
   <div class="do">${esc(p.napravite)}</div>
-  <div class="btns" style="margin-top:12px;justify-content:space-between"><button class="lnk" data-share="${esc(p.id)}">📲 Pošaljite roditeljima</button><button class="lnk" data-reset="${id}">Pokušaj ponovo</button></div></div>`;
+  <div class="btns" style="margin-top:12px;justify-content:space-between"><button class="lnk" data-share="${esc(p.id)}">Pošaljite roditeljima</button><button class="lnk" data-reset="${id}">Pokušaj ponovo</button></div></div>`;
 }
 app.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -238,41 +284,39 @@ app.addEventListener('click',e=>{
 
 /* stranice */
 const card=p=>`<a class="card" href="#prijevara-${esc(p.id)}"><span class="tag">#${esc(p.broj)}</span><h3>${esc(p.naziv)}</h3><p class="muted" style="margin-top:6px;font-size:.92em">${esc(p.kratko)}</p></a>`;
-const alertHTML=a=>`<div class="alert"><div><div class="d">${a.datum?fmt(a.datum):'Aktualno'}</div><div class="small muted">${esc(a.izvor)}</div></div><div><h3>${esc(a.naslov)}</h3><p style="margin-top:6px">${esc(a.tekst)}</p><div class="sv"><b>Što napraviti:</b> ${esc(a.savjet)}</div>${a.link?`<p class="small" style="margin-top:8px"><a href="${esc(a.link)}" target="_blank" rel="noopener">Izvor: ${esc(a.izvor)} →</a></p>`:''}</div></div>`;
+const alertHTML=a=>`<div class="alert"><div><div class="d">${a.datum?fmt(a.datum):'Aktualno'}</div><div class="small muted">${esc(a.izvor)}</div></div><div><h3>${esc(a.naslov)}</h3><p style="margin-top:6px">${esc(a.tekst)}</p><div class="sv"><b>Što napraviti:</b> ${esc(a.savjet)}</div>${a.link?`<p class="small" style="margin-top:8px"><a href="${esc(a.link)}" target="_blank" rel="noopener">Izvor: ${esc(a.izvor)}</a></p>`:''}</div></div>`;
 const savCard=s=>`<a class="card" href="#savjet-${esc(s.id)}"><span class="tag">${esc(s.oznaka)}</span><h3>${esc(s.naslov)}</h3><p class="muted" style="margin-top:6px;font-size:.92em">${esc(s.uvod)}</p></a>`;
 const hitHTML=()=>`<div class="hit"><div><b>Uplatili ste novac ili dali podatke kartice?</b><br>${esc(D.pomoc?.hitno)}</div><div class="n"><a href="tel:192"><b>192</b>Policija</a><a href="tel:112"><b>112</b>Hitne službe</a></div></div>`;
 const TIPS=['Je li ovo prijevara?','Objasni mi pismo','Pročitaj sitna slova','Prevedi','Napiši čestitku ili poruku','Kuhaj od onoga što imaš','Pripremi se za liječnika','Pomoć s mobitelom','Planiraj izlet','Uspomene, učenje i razbibriga'];
-const usporedba=()=>`<section><div class="wrap"><div class="kick" style="text-align:center">Stranica i vodič</div><h2 style="text-align:center">Što je ovdje, a što u vodiču</h2>
+const usporedba=()=>`<section><div class="wrap"><div class="kick" style="text-align:center">Stranica i vodič</div><h2>Što je ovdje, a što u vodiču</h2>
  <div class="grid g2 cmp" style="margin-top:26px"><div class="card"><h3>Besplatno na stranici</h3><p class="muted small" style="margin:4px 0 10px">Prepoznajte i reagirajte</p><ul class="check"><li>Kviz „Klik ili trik?“</li><li>Crvene zastavice za 10 prijevara</li><li>Gdje prijaviti prijevaru</li><li>Što napraviti ako su vas prevarili</li><li>Obiteljska lozinka</li></ul></div>
  <div class="card hl"><h3>U vodiču</h3><p class="small" style="margin:4px 0 10px;opacity:.85">Naučite i koristite</p><ul class="check"><li>10 svakodnevnih AI savjeta s rečenicama koje samo prepišete</li><li>Prvi koraci s AI-jem, korak po korak</li><li>Popis za prvi zajednički sat s roditeljima</li><li>Podsjetnik za hladnjak i stranice za ispis</li><li>Velika slova na mobitelu, za vas i još dvoje</li><li>Ažuriranja kroz godinu dana</li></ul><a class="btn lt" href="${GUMROAD}" target="_blank" rel="noopener">Pogledajte vodič</a></div></div></div></section>`;
 const primjer=()=>`<section id="primjer" class="white"><div class="wrap det" style="align-items:start"><div><div class="kick">Iz vodiča</div><h2>10 načina kako vam AI može pomoći svaki dan</h2><p style="margin-top:12px">U vodiču je uz svaki savjet rečenica koju samo prepišete u ChatGPT, Gemini ili drugi AI – i upozorenje na što paziti. Evo jednog primjera:</p>
   <div class="card" style="margin-top:20px;background:#fff"><span class="tag">Savjet 2</span><h3>Objasni mi pismo</h3><p style="margin-top:8px">Pismo iz banke, osiguranja, Porezne uprave ili općine? Pročitajte ga AI-ju naglas ili prepišite važan dio.</p>
   <div class="try"><div class="kick" style="color:var(--green)">Probajte – napišite</div>Objasni mi jednostavnim riječima što piše u ovom pismu i moram li nešto napraviti.</div>
   <div class="warnb"><b>Pozor:</b> ako fotografirate, prije toga papirićem prekrijte ime, adresu, OIB, brojeve računa, potpis i QR-kod.</div></div></div>
-  <div><div class="card" style="background:#fff"><h3>Svih 10 savjeta u vodiču</h3><ol class="tips">${TIPS.map((x,i)=>`<li class="${i===1?'open':''}">${esc(x)}${i===1?' <span class="small" style="color:var(--green);font-weight:700">← primjer lijevo</span>':' <span class="lock">🔒</span>'}</li>`).join('')}</ol>
+  <div><div class="card" style="background:#fff"><h3>Svih 10 savjeta u vodiču</h3><ol class="tips">${TIPS.map((x,i)=>`<li class="${i===1?'open':''}">${esc(x)}${i===1?' <span class="small" style="color:var(--green);font-weight:700">← primjer lijevo</span>':' <span class="lock">u vodiču</span>'}</li>`).join('')}</ol>
   <a class="btn" href="${GUMROAD}" target="_blank" rel="noopener">Otključajte sve u vodiču</a></div></div></div></section>`;
-const recHTML=()=>`<section><div class="wrap"><div class="kick" style="text-align:center">Što kažu čitatelji</div><h2 style="text-align:center">Riječi koje nas vesele</h2><div class="grid g3" style="margin-top:26px">${(D.recenzije||[]).map(r=>`<div class="card rv"><div class="stars">★★★★★</div><p>„${esc(r.tekst)}“</p><div class="small" style="color:var(--green);font-weight:700;margin-top:10px">✓ Provjerena kupnja</div></div>`).join('')}</div></div></section>`;
+const recHTML=()=>`<section><div class="wrap"><h2>Što kažu čitatelji</h2><div class="quotes">${(D.recenzije||[]).map(r=>`<div class="rv"><p>„${esc(r.tekst)}“</p><div class="small" style="color:var(--green);font-weight:700;margin-top:10px">Kupac vodiča</div></div>`).join('')}</div></div></section>`;
 const vodicTeaser=()=>`<section class="white"><div class="wrap det" style="align-items:center"><img src="img/vodic.jpg" alt="Naslovnica vodiča" style="max-width:360px;justify-self:center;border-radius:10px;box-shadow:0 20px 40px #0003;transform:rotate(-2deg)"><div><div class="kick">E-knjiga</div><h2>AI i digitalne prijevare</h2><p style="margin-top:12px">Praktičan vodič velikim slovima: prvi koraci s AI-jem, deset najčešćih prijevara u Hrvatskoj, što nikad ne upisivati i podsjetnik za hladnjak.</p><p style="margin-top:10px"><b>Jedna kupnja – za vas i još dvoje vaših najdražih.</b></p><div class="btns" style="margin-top:20px"><a class="btn" href="${GUMROAD}" target="_blank" rel="noopener">Pogledajte vodič</a><a class="btn out" href="#vodic">Više o vodiču</a></div></div></div></section>`;
 
 const V={
  pocetna(){
   const P=D.prijevare||[];const f=P[Math.floor(Date.now()/864e5)%Math.max(P.length,1)];const U=(D.upozorenja||[])[0];
-  return `<section class="soft"><div class="wrap">
-   <div><div class="kick">Dobro došli</div>
-   <h1>Mobitel, internet i AI – <span style="color:var(--orange)">bez straha</span>.</h1>
-   <p class="lead">O tehnologiji i što sigurnijem snalaženju na mobitelu i internetu pišem onako kako razgovaram sa svojom mamom: polako, jednostavno i bez mudrovanja. Za vas i vaše najmilije, onako – po naški.</p>
-   <p class="sig">– Tamara</p>
-   </div>
-   <div class="softimg"><img src="img/zajedno.png" alt="Djed, baka i dvoje mlađih uz mobitel"></div>
+  return `<section class="hero2"><div class="wrap">
+   <div class="htxt"><h1>Mobitel, internet i AI – bez straha.</h1>
+   <p class="lead">O tehnologiji i sigurnom snalaženju na mobitelu pišem onako kako razgovaram sa svojom mamom: polako, jednostavno i bez mudrovanja. Za vas i vaše najmilije, po naški.</p>
+   <p class="sig">Tamara</p>
+   <div class="btns"><a class="btn" href="#prijevare">Riješite kviz</a><a class="btn out" href="#vodic">Vodič za roditelje</a></div></div>
+   <div class="hq">${f?quizHTML(f,'h'):''}<p class="small muted" style="margin-top:10px">Kviz dana. <a href="#prijevare">Svih ${P.length} primjera</a></p></div>
   </div></section>
-  <section class="white" id="krenimo"><div class="wrap"><h2 style="text-align:center">Odakle želite krenuti?</h2>
-   <div class="grid g3 doors">
-    <a class="door" href="#u-vodicu"><img src="img/robot.png" alt="" style="height:64px;display:block"><h3>Upoznati AI</h3><p>Kako vam može pomoći svaki dan – pisma, lijekovi, putovanja, prijevodi.</p><b>Pogledajte primjer →</b></a>
-    <a class="door" href="#prijevare"><img src="img/zastavica.png" alt="" style="height:64px;display:block"><h3>Prepoznati prijevaru</h3><p>Deset najčešćih trikova i kako ih prepoznati na vrijeme.</p><b>Pogledajte primjere →</b></a>
-    <a class="door" href="#obitelj"><img src="img/obitelj.png" alt="" style="height:64px;display:block"><h3>Pomoći roditeljima</h3><p>Gdje učiti uživo, kako postati pomagač i što kad je roditelj prevaren.</p><b>Kako krenuti →</b></a>
+  <section class="band"><div class="wrap"><img src="img/zajedno.png" alt="Djed, baka i dvoje mlađih uz mobitel"></div></section>
+  <section class="white" id="krenimo"><div class="wrap"><h2>Odakle želite krenuti?</h2>
+   <div class="doors2">
+    <a href="#u-vodicu"><h3>Upoznati AI</h3><p>Kako vam može pomoći svaki dan: pisma, lijekovi, putovanja, prijevodi.</p></a>
+    <a href="#prijevare"><h3>Prepoznati prijevaru</h3><p>Deset najčešćih trikova i kako ih prepoznati na vrijeme.</p></a>
+    <a href="#obitelj"><h3>Pomoći roditeljima</h3><p>Gdje učiti uživo, kako postati pomagač i što kad je roditelj prevaren.</p></a>
    </div></div></section>
-  <section><div class="wrap det" style="align-items:center"><div><div class="kick">Igrajmo se</div><h2>Klik ili trik?</h2><p style="margin-top:12px;max-width:460px">Pogledajte poruku i odlučite – biste li kliknuli? Nema krivih odgovora, samo malo vježbe.</p><p style="margin-top:16px"><a href="#prijevare"><b>Svih ${P.length} primjera →</b></a></p></div>
-   <div class="hero-q" style="box-shadow:0 14px 34px #13306b18">${f?quizHTML(f,'h'):''}</div></div></section>
   ${usporedba()}
   ${recHTML()}
   ${vodicTeaser()}
@@ -283,7 +327,7 @@ const V={
   return `<section><div class="wrap"><div class="crumb"><a href="#prijevare">← Sve prijevare</a></div><div class="det"><div><span class="tag" style="background:#fff">#${esc(p.broj)}</span><h2>${esc(p.naziv)}</h2><p style="margin-top:12px;font-size:1.1em">${esc(p.kratko)}</p>
    <h3 style="margin-top:26px">Crvene zastavice</h3>${p.zastavice.map(f=>`<div class="flag" style="background:#fff"><div><b>${esc(f[0])}</b>${esc(f[1])}</div></div>`).join('')}
    <h3 style="margin-top:22px">Što napraviti</h3><div class="do">${esc(p.napravite)}</div>
-   <div class="disc" style="margin-top:22px">Ovo je jedna od 10 prijevara iz vodiča <b>„AI i digitalne prijevare“</b>. U vodiču su sve, s podsjetnikom za hladnjak i stranicama za ispis. <a href="#vodic"><b>Više →</b></a></div><p style="margin-top:4px"><a href="#prijevara-${esc(n.id)}"><b>Sljedeća: ${esc(n.naziv)} →</b></a></p></div>
+   <div class="disc" style="margin-top:22px">Ovo je jedna od 10 prijevara iz vodiča <b>„AI i digitalne prijevare“</b>. U vodiču su sve, s podsjetnikom za hladnjak i stranicama za ispis. <a href="#vodic"><b>Više</b></a></div><p style="margin-top:4px"><a href="#prijevara-${esc(n.id)}"><b>Sljedeća: ${esc(n.naziv)}</b></a></p></div>
    <div class="hero-q" style="box-shadow:0 14px 34px #13306b18">${quizHTML(p,'d')}</div></div></div></section>${vodicTeaser()}`},
  'u-vodicu'(){return V.vodic()},
  upozorenja(){const U=D.upozorenja||[];const t=window._reg||'hr';return `<section><div class="wrap"><div class="kick">Upozorenja</div><h2>Što se trenutno događa</h2><p style="margin:10px 0 18px;max-width:680px">Kratko, s izvorom i savjetom što napraviti – iz Hrvatske i iz svijeta.</p>
@@ -292,12 +336,12 @@ const V={
  obitelj(){const S=(D.savjeti||[]).filter(x=>x.rubrika==='obitelj');return `<section class="soft2"><div class="wrap"><div class="kick">Za obitelj i zajednicu</div><h2>Nitko ne mora sam</h2><p style="margin:12px 0 26px;max-width:720px">Najviše se nauči uživo, uz nekoga strpljivog. Ovdje su mjesta gdje se može učiti, ideja kako postati pomagač – i ono što vrijedi znati kad je na mobitelu unuk.</p>
   <div class="grid g3">
    <div class="card"><span class="tag">Učiti uživo</span><h3>Knjižnice</h3><p style="margin-top:8px">Gradske knjižnice sve češće drže predavanja i radionice za starije – od e-Građana do mobitela. Pitajte u svojoj knjižnici.</p></div>
-   <div class="card"><span class="tag">Učiti uživo</span><h3>Klubovi umirovljenika i policija</h3><p style="margin-top:8px">Policija u sklopu kampanje Web heroj drži predavanja o prijevarama u klubovima umirovljenika. Klub ih može pozvati.</p><p style="margin-top:8px"><a href="https://webheroj.hr" target="_blank" rel="noopener">webheroj.hr →</a></p></div>
+   <div class="card"><span class="tag">Učiti uživo</span><h3>Klubovi umirovljenika i policija</h3><p style="margin-top:8px">Policija u sklopu kampanje Web heroj drži predavanja o prijevarama u klubovima umirovljenika. Klub ih može pozvati.</p><p style="margin-top:8px"><a href="https://webheroj.hr" target="_blank" rel="noopener">webheroj.hr</a></p></div>
    <div class="card"><span class="tag">Učiti uživo</span><h3>Centri i udruge u vašem gradu</h3><p style="margin-top:8px">Centri tehničke kulture, matice umirovljenika i udruge organiziraju digitalne radionice. U Rijeci, na primjer, program „Zlatni val“.</p></div>
   </div></div></section>
   <section class="white"><div class="wrap det" style="align-items:center"><div><div class="kick">Postanite pomagač</div><h2>Imate strpljenja i pola sata tjedno?</h2><p style="margin-top:12px">U Velikoj Britaniji volonteri „digitalni pomagači“ pomažu starijima jedan na jedan – uživo ili telefonom. Želimo to pokrenuti i kod nas: pomagači iz susjedstva, kluba ili obitelji, uz kratke upute i materijale AI po naški.</p>
    <p style="margin-top:12px">Javite se ako biste htjeli pomagati – ili ako vaš klub, knjižnica ili udruga želi radionicu.</p><p style="margin-top:16px"><a class="btn" href="mailto:kontakt@aiponaski.com?subject=Pomaga%C4%8D%20%2F%20radionica">Javite se</a></p><p class="small muted" style="margin-top:8px">kontakt@aiponaski.com</p></div>
-   <div class="card"><h3>Ako je mama ili tata prevaren</h3>${S.map(x=>`<p style="margin-top:8px">${esc(x.uvod)}</p>`).slice(-1).join('')}<p style="margin-top:12px"><a href="#savjet-roditelj-prevaren"><b>Što napraviti →</b></a></p><p style="margin-top:8px"><a href="#savjet-obiteljska-lozinka"><b>Obiteljska lozinka →</b></a></p></div></div></section>
+   <div class="card"><h3>Ako je mama ili tata prevaren</h3>${S.map(x=>`<p style="margin-top:8px">${esc(x.uvod)}</p>`).slice(-1).join('')}<p style="margin-top:12px"><a href="#savjet-roditelj-prevaren"><b>Što napraviti</b></a></p><p style="margin-top:8px"><a href="#savjet-obiteljska-lozinka"><b>Obiteljska lozinka</b></a></p></div></div></section>
   <section><div class="wrap det" style="align-items:center"><div><div class="kick">Za unuke</div><h2>A kad je na mobitelu unuk?</h2><p style="margin-top:12px">Djeca su na internetu sve ranije. Nekoliko jednostavnih pravila:</p>
   <ul class="check"><li>Razgovarajte s njima o tome što rade na internetu – bez prijetnji i zabrana.</li><li>Neka znaju da vam mogu reći ako ih netko uznemirava, i da se zbog toga neće uvaliti u nevolju.</li><li>Dogovorite vrijeme bez ekrana – i za sebe.</li><li>Ne dijelite slike unuka javno bez pitanja roditelja.</li></ul></div>
   <div class="card"><h3>Centar za sigurniji internet</h3><p style="margin-top:8px">Savjeti za roditelje, bake i djedove i besplatna linija za pomoć.</p><p style="margin-top:12px;font-size:1.4em;font-weight:900">0800 606 606</p><p style="margin-top:8px"><a class="btn out" href="https://www.csi.hr" target="_blank" rel="noopener">csi.hr</a></p></div></div></section>`},
@@ -317,7 +361,7 @@ const V={
    <p class="small muted" style="margin-top:10px">Brojeve telefona, kartica i kodove, poveznice i e-mail adrese stranica sama uklanja prije objave.</p>
    <button class="btn" type="submit">Pošalji prijavu</button><p class="small" id="repMsg" style="margin-top:8px"></p></form></div>
    <p class="small muted" style="margin-top:12px">Ako ste već platili ili dali podatke, ovo nije dovoljno – <a href="#pomoc">odmah nazovite banku i policiju</a>.</p></div></div>
-  ${P.length?`<h3 style="margin-top:30px">Slučajevi po županijama</h3>${P.map(p=>`<div class="alert"><div><div class="d">${fmt(p.datum)}</div><div class="small muted">${esc(p.zupanija)} · ${esc(p.kanal)}</div></div><div><span class="tag" style="background:${p.tip==='policija'?'#e7f1fb':'#e5f4e4'}">${p.tip==='policija'?'Upozorenje policije':'Prijava čitatelja'}</span><p>${esc(p.poruka)}</p>${p.tip==='citatelj'&&p.vrsta&&p.vrsta!=='Ne znam'?`<p class="small muted" style="margin-top:6px">Vrsta: ${esc(p.vrsta)}</p>`:''}${p.link?`<p class="small" style="margin-top:6px"><a href="${esc(p.link)}" target="_blank" rel="noopener">Izvor: ${esc(p.izvor)} →</a></p>`:''}${p.tip==='citatelj'?`<p class="small muted" style="margin-top:6px">Neprimjereno? Javite na kontakt@aiponaski.com (oznaka ${esc(p.id)})</p>`:''}</div></div>`).join('')}`:''}
+  ${P.length?`<h3 style="margin-top:30px">Slučajevi po županijama</h3>${P.map(p=>`<div class="alert"><div><div class="d">${fmt(p.datum)}</div><div class="small muted">${esc(p.zupanija)} · ${esc(p.kanal)}</div></div><div><span class="tag" style="background:${p.tip==='policija'?'#e7f1fb':'#e5f4e4'}">${p.tip==='policija'?'Upozorenje policije':'Prijava čitatelja'}</span><p>${esc(p.poruka)}</p>${p.tip==='citatelj'&&p.vrsta&&p.vrsta!=='Ne znam'?`<p class="small muted" style="margin-top:6px">Vrsta: ${esc(p.vrsta)}</p>`:''}${p.link?`<p class="small" style="margin-top:6px"><a href="${esc(p.link)}" target="_blank" rel="noopener">Izvor: ${esc(p.izvor)}</a></p>`:''}${p.tip==='citatelj'?`<p class="small muted" style="margin-top:6px">Neprimjereno? Javite na kontakt@aiponaski.com (oznaka ${esc(p.id)})</p>`:''}</div></div>`).join('')}`:''}
   </div></section>`},
  uredi(){const Z=D.zive||[];return `<section><div class="wrap"><div class="kick">Samo za urednicu</div><h2>Prijave čitatelja</h2><p style="margin:10px 0 16px">Upišite administratorski ključ (ADMIN_KEY iz Netlifyja) i obrišite neprimjerene prijave.</p>
   <input id="admKey" type="password" placeholder="Ključ" style="font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid #ccc;min-height:44px">
@@ -327,7 +371,7 @@ const V={
  pomoc(){const P=D.pomoc;if(!P)return'';return `<section><div class="wrap"><div class="kick">Gdje prijaviti i provjeriti</div><h2>Sumnjate na prijevaru? Ovdje su prave adrese.</h2>${hitHTML()}
   <div class="grid g3">${P.grupe.map(g=>`<div class="card"><h3>${esc(g.naslov)}</h3>${g.stavke.map(s=>`<div class="ri"><b><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.naziv)}</a></b>${esc(s.opis)}${s.link2?` <a href="${esc(s.link)}" target="_blank" rel="noopener">Android</a> · <a href="${esc(s.link2)}" target="_blank" rel="noopener">iPhone</a>`:''}</div>`).join('')}</div>`).join('')}</div>
   <p class="small muted" style="margin-top:16px">Adrese provjerene: ${esc(P.provjereno)} Javite nam ako nešto više ne vrijedi.</p>
-  <h3 style="margin-top:34px">Ako su vas ipak prevarili</h3><p style="margin-top:6px"><a href="#savjet-ako-su-vas-prevarili"><b>Sedam koraka, ovim redom →</b></a></p></div></section>`},
+  <h3 style="margin-top:34px">Ako su vas ipak prevarili</h3><p style="margin-top:6px"><a href="#savjet-ako-su-vas-prevarili"><b>Sedam koraka, ovim redom</b></a></p></div></section>`},
  preporuke(){const R=D.preporuke;if(!R)return'';return `<section><div class="wrap"><div class="kick">Preporuke</div><h2>Što stvarno pomaže</h2><div class="disc">${esc(R.napomena)}</div>
   <div class="grid g2">${R.stavke.map(s=>{const l=s.link==='GUMROAD'?GUMROAD:s.link;const ext=!l.startsWith('#');return `<div class="card"><span class="tag">${esc(s.kategorija)}</span><h3>${esc(s.naziv)}${s.partnerska?'<span class="pill">Partnerska poveznica</span>':''}</h3><p style="margin-top:8px">${esc(s.opis)}</p><p class="small muted" style="margin-top:8px">${esc(s.cijena)}</p><p style="margin-top:12px"><a class="btn ${s.partnerska?'':'out'}" href="${esc(l)}" ${ext?'target="_blank" rel="noopener'+(s.partnerska?' sponsored':'')+'"':''}>Pogledajte</a></p></div>`}).join('')}</div></div></section>`},
  vodic(){return `<section><div class="wrap det" style="align-items:center"><img src="img/vodic.jpg" alt="Naslovnica vodiča" style="max-width:400px;justify-self:center;border-radius:10px;box-shadow:0 20px 40px #0003"><div><div class="kick">E-knjiga</div><h2>AI i digitalne prijevare</h2><p style="margin-top:12px">Praktičan vodič za sigurno snalaženje na mobitelu i internetu. Velika slova, jasne upute, bez mudrovanja.</p>
@@ -335,7 +379,7 @@ const V={
   <div class="btns"><a class="btn" href="${GUMROAD}" target="_blank" rel="noopener">Kupite vodič</a></div>
   <div class="disc"><b>Jedna kupnja – za vas i još dvoje vaših najdražih.</b> Ključ i poveznicu možete poslati roditeljima, a uz vodič napisati i osobnu posvetu.</div>
   <p class="small">Već ste kupili? <a href="${CITAONICA}" target="_blank" rel="noopener">Otvorite čitaonicu</a> i upišite svoj ključ.</p></div></div></section>${primjer()}${recHTML()}${usporedba()}
-  <section><div class="wrap"><div class="xmas"><div><div class="kick" style="color:#ffcc80">Poklon</div><h2 style="color:#fff">Ove godine, umjesto pidžame, čarapa, kave i keksa…</h2><p style="margin:12px 0 20px">…poklonite roditeljima, bakama i djedovima više sigurnosti i samostalnosti – a sebi manje brige. E-knjiga stiže odmah.</p><a class="btn" href="${GUMROAD}" target="_blank" rel="noopener">🎁 Poklonite vodič</a></div><img src="img/bozic.jpg" alt=""></div></div></section>`},
+  <section><div class="wrap"><div class="xmas"><div><div class="kick" style="color:#ffcc80">Poklon</div><h2 style="color:#fff">Ove godine, umjesto pidžame, čarapa, kave i keksa…</h2><p style="margin:12px 0 20px">…poklonite roditeljima, bakama i djedovima više sigurnosti i samostalnosti – a sebi manje brige. E-knjiga stiže odmah.</p><a class="btn" href="${GUMROAD}" target="_blank" rel="noopener">Poklonite vodič</a></div><img src="img/bozic.jpg" alt=""></div></div></section>`},
  'o-meni'(){return `<section><div class="wrap about"><div class="avatar">T</div><div class="art"><div class="kick">O meni</div><h2>Zašto AI po naški?</h2><p>Moja mama ima 88 godina i svaki dan mi postavlja pitanja – o mobitelu, porukama, internetu, a sad i o umjetnoj inteligenciji. Iz tih razgovora nastao je AI po naški.</p><p>Rođena sam u Rijeci, a danas živim u Stavangeru u Norveškoj. Cijeli radni vijek bavim se projektima, kvalitetom i rizicima, a s računalima radim od mladosti.</p><p>Nisam stručnjakinja za kibernetičku sigurnost. Pišem kao korisnica, za druge korisnike: pratim upozorenja policije, banaka i stručnih službi i prenosim ih jednostavnim riječima.</p><p><b>Tamara Jørgensen</b> · <a href="mailto:kontakt@aiponaski.com">kontakt@aiponaski.com</a></p></div></div></section>`},
  nema(){return `<section><div class="wrap"><h2>Stranica nije pronađena</h2><p style="margin-top:12px"><a href="#pocetna">← Na početnu</a></p></div></section>`}
 };
