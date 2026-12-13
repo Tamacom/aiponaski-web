@@ -1,14 +1,112 @@
 [
- {"naziv":"Policijska predavanja „Web heroj“","grad":"Cijela Hrvatska","adresa":"","zupanija":"","vrsta":"Policija","opis":"Predavanja o prijevarama u klubovima umirovljenika i udrugama. Klub ili udruga ih može pozvati.","kada":"Na poziv","link":"https://webheroj.hr"},
- {"naziv":"Knjižnice grada Zagreba – Sat informatičke pismenosti i Mala škola mobitela","grad":"Zagreb","adresa":"","zupanija":"Grad Zagreb","vrsta":"Knjižnica","opis":"Besplatne radionice za umirovljenike: računalo, internet i kako se služiti pametnim mobitelom.","kada":"Informatika utorkom i četvrtkom u 13:30, mobitel petkom u 13 h","link":"https://www.kgz.hr/hr/dogadjanja/stalne-aktivnosti-za-umirovljenike/50908"},
- {"naziv":"„Zlatne godine uz sigurne financije“ – Hrvatska udruga banaka i Matica umirovljenika grada Zagreba","grad":"Zagreb i Sesvete","adresa":"Knjižnice grada Zagreba (npr. Knjižnica Knežija, Albaharijeva 7)","zupanija":"Grad Zagreb","vrsta":"Udruga ili centar","opis":"Besplatne radionice o sigurnom bankarstvu i financijama za umirovljenike.","kada":"U ciklusima, termini na poveznici","link":"https://hub.hr/hr/nastavljaju-se-radionice-za-umirovljenike-zlatne-godine-uz-sigurne-financije-provjerite-nove"},
- {"naziv":"Centar za kulturu Jastrebarsko – „Informatika za treću životnu dob“","grad":"Jastrebarsko","adresa":"","zupanija":"Zagrebačka","vrsta":"Škola ili tečaj","opis":"Besplatan tečaj za umirovljenike: računalo, sigurno snalaženje na internetu, e-pošta i pametni telefon.","kada":"U ciklusima, uz prijavu","link":"https://www.czk-jastrebarsko.hr/2026/09/25/besplatne-informaticke-radionice-za-umirovljenike/"},
- {"naziv":"Gradska knjižnica „Ivan Goran Kovačić“ – Digitalni kutak","grad":"Karlovac","adresa":"","zupanija":"Karlovačka","vrsta":"Knjižnica","opis":"Besplatne individualne radionice za umirovljenike, i pomoć na vlastitom mobitelu, tabletu ili laptopu.","kada":"Srijedom od 9 do 10 h","link":"https://gkka.hr/besplatne-radionice-informatickog-i-informacijskog-opismenjivanja-osoba-trece-zivotne-dobi/"},
- {"naziv":"CTK Rijeka – Zlatni val","grad":"Rijeka","adresa":"Matica umirovljenika grada Rijeke, Kružna 5","zupanija":"Primorsko-goranska","vrsta":"Udruga ili centar","opis":"Besplatne radionice za umirovljenike i osobe 55+: rad na računalu, informatička pismenost, mobitel.","kada":"Svaki mjesec novi kalendar, obavezna prijava","link":"https://ctk-rijeka.hr/projekti/zlatni-val/zlatni-val-u-rujnu-2026/"},
- {"naziv":"Gradska knjižnica i čitaonica Pula – osnove informatike za umirovljenike","grad":"Pula","adresa":"Čitaonica Kluba umirovljenika, Giardini 14","zupanija":"Istarska","vrsta":"Knjižnica","opis":"Besplatne radionice za potpune početnike. Treba biti član knjižnice, prijave obavezne.","kada":"U ciklusima, ponedjeljkom u 10 h","link":"https://www.vodnjanski.info/pula-besplatne-informaticke-radionice-za-umirovljenike/"},
- {"naziv":"Gradska knjižnica Novigrad i udruga iNovigrad","grad":"Novigrad","adresa":"Rivarela 7","zupanija":"Istarska","vrsta":"Knjižnica","opis":"Besplatne informatičke radionice i druženja za umirovljenike, bez prijave.","kada":"Povremeno","link":"https://www.knjiznicanovigrad.hr/hr/informaticke-radionice/"},
- {"naziv":"Udruga MI – „Kako izbjeći prijevare u digitalnom svijetu?“","grad":"Split","adresa":"Centar Zlatno doba, Branimirova obala 1","zupanija":"Splitsko-dalmatinska","vrsta":"Udruga ili centar","opis":"Radionice o digitalnim prijevarama za umirovljenike i osobe starije od 55 godina.","kada":"U ciklusima, uz prijavu","link":"https://dalmatinskiportal.hr/kako-se-zastititi-od-prijevara-u-digitalnom-svijetu-otvorene-su-prijave-za-radionice-za-osobe-starije-od-55-godina"},
- {"naziv":"Digitalna Dalmacija – e-Umirovljenik","grad":"Split, Sinj, Imotski","adresa":"Županijski tehnološki hub Digitalna Dalmacija, Split 3","zupanija":"Splitsko-dalmatinska","vrsta":"Škola ili tečaj","opis":"Besplatne radionice: e-Građani, mobilno bankarstvo, komunikacija s obitelji.","kada":"Povremeno, provjerite nove cikluse","link":"https://www.mirovina.hr/novosti/uspjesno-provedena-edukacija-e-umirovljenik-sve-opet-krece-na-jesen/"},
- {"naziv":"„Digitalne vještine i zlatna dob“ – Grad Osijek","grad":"Osijek","adresa":"","zupanija":"Osječko-baranjska","vrsta":"Udruga ili centar","opis":"Radionice za umirovljenike, rad na vlastitom mobitelu, društvene mreže.","kada":"Povremeno","link":"https://www.mirovina.hr/novosti/vijesti/80852/umirovljenici-uce-o-facebooku-ovdje-nema-stisni-ovo-stisni-ono-sve-nam-zeljka-pokaze/vijest"},
- {"naziv":"Europski talent centar Hrvatska – digitalna pismenost za umirovljenike","grad":"Varaždin","adresa":"","zupanija":"Varaždinska","vrsta":"Škola ili tečaj","opis":"Besplatne radionice: internet, e-Građani, e-pošta, e-bankarstvo i društvene mreže.","kada":"Povremeno","link":"https://terra-croatia.eu/umirovljenici-za-racunalima-odrzane-prve-besplatne-radionice-digitalne-pismenosti/"}
+ {
+  "naziv": "Knjižnice grada Zagreba – Sat informatičke pismenosti i Mala škola mobitela",
+  "grad": "Zagreb",
+  "adresa": "",
+  "zupanija": "Grad Zagreb",
+  "vrsta": "Knjižnica",
+  "opis": "Besplatne radionice za umirovljenike: računalo, internet i kako se služiti pametnim mobitelom.",
+  "kada": "Informatika utorkom i četvrtkom u 13:30, mobitel petkom u 13 h",
+  "link": "https://www.kgz.hr/hr/dogadjanja/stalne-aktivnosti-za-umirovljenike/50908"
+ },
+ {
+  "naziv": "„Zlatne godine uz sigurne financije“ – Hrvatska udruga banaka i Matica umirovljenika grada Zagreba",
+  "grad": "Zagreb i Sesvete",
+  "adresa": "Knjižnice grada Zagreba (npr. Knjižnica Knežija, Albaharijeva 7)",
+  "zupanija": "Grad Zagreb",
+  "vrsta": "Udruga ili centar",
+  "opis": "Besplatne radionice o sigurnom bankarstvu i financijama za umirovljenike.",
+  "kada": "U ciklusima, termini na poveznici",
+  "link": "https://hub.hr/hr/nastavljaju-se-radionice-za-umirovljenike-zlatne-godine-uz-sigurne-financije-provjerite-nove"
+ },
+ {
+  "naziv": "Centar za kulturu Jastrebarsko – „Informatika za treću životnu dob“",
+  "grad": "Jastrebarsko",
+  "adresa": "",
+  "zupanija": "Zagrebačka",
+  "vrsta": "Škola ili tečaj",
+  "opis": "Besplatan tečaj za umirovljenike: računalo, sigurno snalaženje na internetu, e-pošta i pametni telefon.",
+  "kada": "U ciklusima, uz prijavu",
+  "link": "https://www.czk-jastrebarsko.hr/2026/09/25/besplatne-informaticke-radionice-za-umirovljenike/"
+ },
+ {
+  "naziv": "Gradska knjižnica „Ivan Goran Kovačić“ – Digitalni kutak",
+  "grad": "Karlovac",
+  "adresa": "",
+  "zupanija": "Karlovačka",
+  "vrsta": "Knjižnica",
+  "opis": "Besplatne individualne radionice za umirovljenike, i pomoć na vlastitom mobitelu, tabletu ili laptopu.",
+  "kada": "Srijedom od 9 do 10 h",
+  "link": "https://gkka.hr/besplatne-radionice-informatickog-i-informacijskog-opismenjivanja-osoba-trece-zivotne-dobi/"
+ },
+ {
+  "naziv": "CTK Rijeka – Zlatni val",
+  "grad": "Rijeka",
+  "adresa": "Matica umirovljenika grada Rijeke, Kružna 5",
+  "zupanija": "Primorsko-goranska",
+  "vrsta": "Udruga ili centar",
+  "opis": "Besplatne radionice za umirovljenike i osobe 55+: rad na računalu, informatička pismenost, mobitel.",
+  "kada": "Svaki mjesec novi kalendar, obavezna prijava",
+  "link": "https://ctk-rijeka.hr/projekti/zlatni-val/zlatni-val-u-rujnu-2026/"
+ },
+ {
+  "naziv": "Gradska knjižnica i čitaonica Pula – osnove informatike za umirovljenike",
+  "grad": "Pula",
+  "adresa": "Čitaonica Kluba umirovljenika, Giardini 14",
+  "zupanija": "Istarska",
+  "vrsta": "Knjižnica",
+  "opis": "Besplatne radionice za potpune početnike. Treba biti član knjižnice, prijave obavezne.",
+  "kada": "U ciklusima, ponedjeljkom u 10 h",
+  "link": "https://www.vodnjanski.info/pula-besplatne-informaticke-radionice-za-umirovljenike/"
+ },
+ {
+  "naziv": "Gradska knjižnica Novigrad i udruga iNovigrad",
+  "grad": "Novigrad",
+  "adresa": "Rivarela 7",
+  "zupanija": "Istarska",
+  "vrsta": "Knjižnica",
+  "opis": "Besplatne informatičke radionice i druženja za umirovljenike, bez prijave.",
+  "kada": "Povremeno",
+  "link": "https://www.knjiznicanovigrad.hr/hr/informaticke-radionice/"
+ },
+ {
+  "naziv": "Udruga MI – „Kako izbjeći prijevare u digitalnom svijetu?“",
+  "grad": "Split",
+  "adresa": "Centar Zlatno doba, Branimirova obala 1",
+  "zupanija": "Splitsko-dalmatinska",
+  "vrsta": "Udruga ili centar",
+  "opis": "Radionice o digitalnim prijevarama za umirovljenike i osobe starije od 55 godina.",
+  "kada": "U ciklusima, uz prijavu",
+  "link": "https://dalmatinskiportal.hr/kako-se-zastititi-od-prijevara-u-digitalnom-svijetu-otvorene-su-prijave-za-radionice-za-osobe-starije-od-55-godina"
+ },
+ {
+  "naziv": "Digitalna Dalmacija – e-Umirovljenik",
+  "grad": "Split, Sinj, Imotski",
+  "adresa": "Županijski tehnološki hub Digitalna Dalmacija, Split 3",
+  "zupanija": "Splitsko-dalmatinska",
+  "vrsta": "Škola ili tečaj",
+  "opis": "Besplatne radionice: e-Građani, mobilno bankarstvo, komunikacija s obitelji.",
+  "kada": "Povremeno, provjerite nove cikluse",
+  "link": "https://www.mirovina.hr/novosti/uspjesno-provedena-edukacija-e-umirovljenik-sve-opet-krece-na-jesen/"
+ },
+ {
+  "naziv": "„Digitalne vještine i zlatna dob“ – Grad Osijek",
+  "grad": "Osijek",
+  "adresa": "",
+  "zupanija": "Osječko-baranjska",
+  "vrsta": "Udruga ili centar",
+  "opis": "Radionice za umirovljenike, rad na vlastitom mobitelu, društvene mreže.",
+  "kada": "Povremeno",
+  "link": "https://www.mirovina.hr/novosti/vijesti/80852/umirovljenici-uce-o-facebooku-ovdje-nema-stisni-ovo-stisni-ono-sve-nam-zeljka-pokaze/vijest"
+ },
+ {
+  "naziv": "Europski talent centar Hrvatska – digitalna pismenost za umirovljenike",
+  "grad": "Varaždin",
+  "adresa": "",
+  "zupanija": "Varaždinska",
+  "vrsta": "Škola ili tečaj",
+  "opis": "Besplatne radionice: internet, e-Građani, e-pošta, e-bankarstvo i društvene mreže.",
+  "kada": "Povremeno",
+  "link": "https://terra-croatia.eu/umirovljenici-za-racunalima-odrzane-prve-besplatne-radionice-digitalne-pismenosti/"
+ }
 ]
