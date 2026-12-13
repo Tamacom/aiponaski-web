@@ -620,7 +620,7 @@ const titula=r=>r>=1?'Oko sokolovo':r>=.8?'Lukava lisica':r>=.6?'Mudra sova':'De
 const izUrl=k=>location.origin+location.pathname+'#izazov-'+k;
 async function izApi(body,kod){
   try{const r=await fetch('/api/izazov'+(kod?'?kod='+encodeURIComponent(kod):''),body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});
-    if(!(r.headers.get('content-type')||'').includes('json'))throw 0;if(r.status===404)return null;if(!r.ok)throw 0;return await r.json()}
+    if(!(r.headers.get('content-type')||'').includes('json'))throw 0;if(r.status===404)return null;if(r.status===429||r.status===400)return {error:(await r.json()).error||'Pokušajte ponovo.'};if(!r.ok)throw 0;return await r.json()}
   catch(e){/* pregled bez servera: grupa se čuva samo na ovom uređaju */
     let G={};try{G=JSON.parse(localStorage.getItem('izLok')||'{}')}catch(_){}
     const spremi=()=>{try{localStorage.setItem('izLok',JSON.stringify(G))}catch(_){}};
@@ -996,12 +996,12 @@ const V={
 document.addEventListener('submit',async e=>{const f=e.target;
   if(f.matches('[data-izform]')){e.preventDefault();const g=f.g.value.trim(),i=f.i.value.trim();if(!g||!i)return;f.querySelector('button').disabled=true;
     IZ.moje=i;try{localStorage.setItem('izIme',i)}catch(_){}
-    const r=await izApi({akcija:'nova',ime:g});if(!r){alert('Grupa se nije spremila. Pokušajte ponovo.');f.querySelector('button').disabled=false;return}
+    const r=await izApi({akcija:'nova',ime:g});if(!r||r.error){alert(r&&r.error||'Izazov se nije spremio. Pokušajte ponovo.');f.querySelector('button').disabled=false;return}
     IZ.kod=r.kod;IZ.ime=r.ime;IZ.lista=r.lista||[];IZ.forma=false;try{localStorage.setItem('izKod',IZ.kod)}catch(_){}
-    const n=quizList().length;if(Q.i>=n){const r2=await izApi({akcija:'rezultat',kod:IZ.kod,igrac:i,ok:Q.ok,n});if(r2){IZ.lista=r2.lista;IZ.upisan=true}}
+    const n=quizList().length;if(Q.i>=n){const r2=await izApi({akcija:'rezultat',kod:IZ.kod,igrac:i,ok:Q.ok,n});if(r2&&!r2.error){IZ.lista=r2.lista;IZ.upisan=true}}
     route();setTimeout(()=>{const s=document.querySelector('.izsh,.izban');s&&s.scrollIntoView({behavior:'smooth',block:'center'})},50);return}
   if(f.matches('[data-izres]')){e.preventDefault();const i=f.i.value.trim();if(!i)return;IZ.moje=i;try{localStorage.setItem('izIme',i)}catch(_){}
-    const n=quizList().length;const r=await izApi({akcija:'rezultat',kod:IZ.kod,igrac:i,ok:Q.ok,n});if(r){IZ.lista=r.lista;IZ.upisan=true}route();return}
+    const n=quizList().length;const r=await izApi({akcija:'rezultat',kod:IZ.kod,igrac:i,ok:Q.ok,n});if(r&&r.error){alert(r.error);return}if(r){IZ.lista=r.lista;IZ.upisan=true}route();return}
 });
 setTimeout(izUcitaj,0);
 function route(){window._rt=Date.now();azurInfo();
