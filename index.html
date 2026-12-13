@@ -92,6 +92,8 @@ nav.main a.on,nav.main a:hover{background:#fff}
    <p class="small" id="popMsg" style="margin-top:8px"></p><button class="lnk" id="popNo">Ne sada</button></div></div></div>
 
 <style>
+/* bilten privremeno isključen */
+form.nl,.nlband,.nlmsg,#nlMsg,[data-nl],#nlPop,.nloff{display:none!important}
 footer{background:var(--navy);color:#dbe3f3;padding:50px 0 30px;font-size:.9em}
 footer a{color:#fff}
 footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
@@ -107,7 +109,7 @@ footer ul{list-style:none;padding:0}footer li{margin:6px 0}
       <div style="font-size:1.5em;font-weight:900;color:#fff"><span style="color:var(--orange)">AI</span> po naški</div>
       <p style="margin-top:8px">Umjetna inteligencija i zaštita od prijevara – za naše ljude, jednostavno i bez mudrovanja.</p>
       <p style="margin-top:14px;background:#ffffff14;border-radius:12px;padding:10px 14px">Prevareni ste? Nazovite banku (broj s poleđine kartice), zatim policiju <a href="tel:192"><b>192</b></a>. <a href="#pomoc">Više</a></p>
-      <h4 style="margin-top:22px">Tjedno po naški – besplatni bilten</h4>
+      <h4 class="nloff" style="margin-top:22px">Tjedno po naški – besplatni bilten</h4>
       <form class="nl" id="nlForm" name="upozorenja" method="POST" data-netlify="true" netlify-honeypot="bot">
         <input type="hidden" name="form-name" value="upozorenja"><input type="hidden" name="izvor" value="podnozje"><input type="hidden" name="bot">
         <input type="email" name="email" placeholder="vaša@email.adresa" required aria-label="E-pošta">
@@ -842,7 +844,7 @@ function poll(){const moj=ls('anketa');if(moj===null||moj===undefined)return `<d
   const C=(D.anketa&&D.anketa.glasovi)||ANK.map((_,i)=>String(i)===moj?1:0);const tot=C.reduce((a,b)=>a+b,0)||1;const mx=Math.max(...C);
   return `<div class="bars">${ANK.map((a,i)=>({a,i,n:C[i]||0})).sort((x,y)=>y.n-x.n).map(o=>`<div class="brow ${o.n===mx&&o.n?'top':''} ${String(o.i)===moj?'mine':''}"><div class="t">${esc(o.a)}</div><div class="tr"><i data-w="${o.n/tot*100}"></i></div><div class="n">${Math.round(o.n/tot*100)}%</div></div>`).join('')}</div>
   <p class="small muted" style="margin-top:8px">${D.anketa?`Glasalo je ${tot} ${tot===1?'osoba':'osoba'}.`:'Ukupni rezultati vidjet će se kad stranica bude na aiponaski.com.'}</p>
-  <div class="card" style="margin-top:16px"><p><b>A što kažu podaci policije?</b> Otkrivamo u sljedećem biltenu Tjedno po naški.</p><p style="margin-top:12px"><button class="btn" data-nl="anketa" data-nlh="Saznajte odgovor u biltenu">Pošaljite mi odgovor</button></p></div>`}
+  <div class="card nloff" style="margin-top:16px"><p><b>A što kažu podaci policije?</b> Otkrivamo u sljedećem biltenu Tjedno po naški.</p><p style="margin-top:12px"><button class="btn" data-nl="anketa" data-nlh="Saznajte odgovor u biltenu">Pošaljite mi odgovor</button></p></div>`}
 function growBars(){requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelectorAll('.tr i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%')))}
 function kUpd(){const a=$('#kmap'),b=$('#ksum'),c=$('#klist');if(a)a.innerHTML=kMap();if(b)b.innerHTML=kSum();if(c)c.innerHTML=kList();
   app.querySelectorAll('[data-kan]').forEach(x=>x.classList.toggle('on',x.dataset.kan===KF.kanal));app.querySelectorAll('[data-dana]').forEach(x=>x.classList.toggle('on',+x.dataset.dana===KF.dana));
@@ -1029,9 +1031,7 @@ const V={
     <div class="omcit">„Mama, ako netko žuri i traži novac – to je trik. Prvo popij kavu, pa me nazovi.“</div>
     <div class="card"><h3>Što možete naći kod mene</h3><ul class="omlist">
      <li><a href="#klik-ili-trik">Klik ili trik? – videoteka i kviz</a></li><li><a href="#knjige">Knjige AI po naški</a></li><li><a href="#bilten">Tjedni bilten</a></li></ul></div>
-    <div class="card"><h3>Javite mi se</h3><p style="margin-top:6px">Pitanje, sumnjiva poruka ili prijedlog teme – pišite mi.</p>
-     <form id="kForm" class="rep"><input type="hidden" name="form-name" value="kontakt"><label>Vaše ime<input name="ime" maxlength="60" required></label><label>Vaš e-mail (da vam mogu odgovoriti)<input name="email" type="email" maxlength="100" required></label><label>Poruka<textarea name="poruka" rows="4" maxlength="2000" required></textarea></label><input name="bot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" type="submit">Pošalji</button><p class="small" id="kMsg" style="margin-top:8px"></p></form>
-     <p class="small muted" style="margin-top:8px">Ili izravno na <a href="mailto:kontakt@aiponaski.com">kontakt@aiponaski.com</a></p></div>
+    <div class="card"><h3>Imate prijedlog ili pitanje?</h3><p style="margin-top:6px">Javite mi se na <a href="mailto:kontakt@aiponaski.com"><b>kontakt@aiponaski.com</b></a></p></div>
    </aside></div>
  </div></section>`},
  nema(){return `<section><div class="wrap"><h2>Stranica nije pronađena</h2><p style="margin-top:12px"><a href="#pocetna">← Na početnu</a></p></div></section>`}
@@ -1112,7 +1112,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)closeNL
 $('#popForm').addEventListener('submit',async e=>{e.preventDefault();if(await nlSubmit(e.target,$('#popMsg')))setTimeout(()=>{pop.hidden=true},1800)});
 function maybePop(){if(popShown||ls('nlDone')==='1')return;const l=+ls('nlLater')||0;if(Date.now()-l<14*864e5)return;
   try{if(sessionStorage.getItem('popSeen'))return;sessionStorage.setItem('popSeen','1')}catch(e){}openNL()}
-setTimeout(maybePop,25000);
+/* bilten privremeno isključen: setTimeout(maybePop,25000); */
 addEventListener('scroll',()=>{if(!popShown&&Date.now()-(window._rt||0)>3000&&scrollY>(document.body.scrollHeight-innerHeight)*.6&&scrollY>600)maybePop()},{passive:true});
 
 /* vrpca koja teče (početna) */
