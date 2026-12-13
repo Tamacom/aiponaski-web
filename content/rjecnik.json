@@ -91,7 +91,7 @@
  {
   "id": "kloniranje-glasa",
   "pojam": "Kloniranje glasa",
-  "kratko": "AI iz nekoliko sekundi snimke napravi glas koji zvuči kao vaše dijete ili unuk.",
+  "kratko": "AI iz kratke snimke glasa – npr. videa s društvenih mreža – napravi glas koji zvuči kao vaše dijete ili unuk.",
   "pazite": "Pomaže obiteljska lozinka. Tko je ne zna, nije vaš – koliko god zvučao isto.",
   "veza": "#savjet-obiteljska-lozinka"
  },
@@ -164,7 +164,7 @@
  {
   "id": "qr-kod",
   "pojam": "QR-kod",
-  "izgovor": "ku-er kod",
+  "izgovor": "kju-ar ili ku-er kod",
   "kratko": "Kvadratić od crnih točkica. Kad ga snimite mobitelom, otvori se stranica ili podaci za plaćanje.",
   "pazite": "Ne skenirajte QR-kodove s letaka i naljepnica nepoznatog porijekla, osobito na parkiralištima."
  },
@@ -193,8 +193,17 @@
  {
   "id": "wifi",
   "pojam": "Wi-Fi",
-  "izgovor": "vaj-faj",
+  "izgovor": "vaj-faj ili vi-fi",
   "kratko": "Bežični internet. Kod kuće je vaš, u kafiću ili na aerodromu je javni.",
   "pazite": "Na javnom Wi-Fi-ju ne ulazite u bankarstvo. Pričekajte da dođete kući ili koristite mobilne podatke."
+ },
+ {
+  "id": "skinovi",
+  "pojam": "Skinovi (u igricama)",
+  "izgovor": "engleski: skins",
+  "kratko": "Izgled lika u igrici – odjeća, frizura, oružje. Djeca ih često kupuju za pravi novac.",
+  "primjer": "Poruka „Besplatni skinovi – samo upiši lozinku od igre“.",
+  "pazite": "Besplatni skinovi preko poveznice su trik za krađu lozinke ili podataka roditeljske kartice. Razgovarajte s djecom o tome.",
+  "veza": "#obitelj"
  }
 ]

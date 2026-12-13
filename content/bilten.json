@@ -1,1 +1,13 @@
-[]
+[
+ {"broj":1,"datum":"2026-12-13","naslov":"Lažni e-Građani, obiteljska lozinka i paket od 1,99 €",
+  "uvod":"Dobro došli u prvi broj Tjedno po naški! Svaki tjedan: jedno novo upozorenje, jedan koristan savjet i jedan Klik ili trik? za provjeru. Pet minuta, uz kavu.",
+  "dijelovi":[
+   {"tip":"broj","broj":"1.203","tekst":"kibernetička incidenta zabilježio je Nacionalni CERT od siječnja do rujna. Više od trećine su lažne poruke."},
+   {"tip":"upozorenje","naslov":"Poruke „od e-Građana“","tekst":["Kruže poruke koje oponašaju e-Građane i državne institucije, i sve više poruka stiže s tuđih, preuzetih WhatsApp računa."],"primjer":{"posiljatelj":"e-Građani","tekst":"Poštovani, Vaš e-Građani račun bit će zaključan. Potvrdite identitet: <u>e-gradjani-provjera.com</u>"},"savjet":"Na e-Građane idite samo tako da sami upišete gov.hr. Nikad preko poveznice iz poruke."},
+   {"tip":"savjet","naslov":"Obiteljska lozinka","tekst":["Danas se uz pomoć umjetne inteligencije može lažirati i glas. Dogovorite s djecom i unucima jednu tajnu riječ – nešto neobično i smiješno, a ne ime psa ili datum rođenja.","Ako vas „član obitelji“ traži novac, mora reći lozinku. Ne zna je? Prekidate. Zna je? Svejedno prekinite i sami nazovite na broj koji već imate."]},
+   {"tip":"rijec","rijec":"Phishing","izgovor":"fišing","tekst":"Lažna poruka koja „peca“ vaše podatke – izgleda kao da je od banke, pošte ili države.","link":"#pojam-phishing"},
+   {"tip":"dobro","naslov":"Jedan poziv spasio je ušteđevinu","tekst":["U Makarskoj je bliska osoba posumnjala na prijevaru i javila policiji – dvojica lažnih policajaca uhićena su prije nego što su starijoj ženi uzeli 30.000 €."],"link":"https://www.tportal.hr/vijesti/clanak/uhiceni-lazni-policajci-koji-su-od-starije-zene-htjeli-uzeti-30-000-eura-20260318"},
+   {"tip":"klik","posiljatelj":"Dostava","tekst":"Vaša pošiljka ne može biti dostavljena. Platite 1,99 € na poveznici: <u>hr-paket-dostava.info</u>"},
+   {"tip":"kraj","tekst":["Ako vam je ovo bilo korisno, proslijedite bilten nekome kome bi dobro došao – mami, tati, susjedi. Tako se najbolje širi.","Do sljedećeg tjedna, uz kavu."]}
+  ]}
+]
