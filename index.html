@@ -380,11 +380,12 @@ ul.check li{padding-left:22px}ul.check li:before{content:"";width:10px;height:3p
 .alert2 .phone .bub{font-size:.92em}
 .alert2 .sv{background:var(--navy);color:#fff;border-radius:4px;padding:10px 14px;margin-top:12px;font-size:.95em}
 .uhead{display:flex;gap:20px;align-items:center}.uhead img{width:96px;flex:none;transform:rotate(-6deg)}
-.hero2{padding-bottom:150px}
+.hero2{padding-bottom:210px}
+.ribbon canvas{position:absolute;inset:0;z-index:1;pointer-events:none}
 .ribbon{inset:0!important;height:auto!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important}
 .stol{position:absolute;left:0;right:0;bottom:0;height:70px;border-top:1px solid #f3dcc6;background:repeating-linear-gradient(90deg,rgba(239,108,0,.07) 0 16px,transparent 16px 32px),repeating-linear-gradient(0deg,rgba(239,108,0,.07) 0 16px,transparent 16px 32px),#fffaf5}
-.scena{position:absolute;bottom:22px;left:calc(57% - 70px);width:230px;height:120px}
-@media(max-width:900px){.hero2{padding-top:318px;padding-bottom:56px}.ribbon{inset:0 0 auto 0!important;height:290px!important}.scena{left:calc(50% - 90px);width:200px;height:104px;bottom:14px}.stol{height:56px}}
+.scena{position:absolute;bottom:0;left:calc(58% - 118px);width:320px;height:190px}
+@media(max-width:900px){.hero2{padding-top:318px;padding-bottom:56px}.ribbon{inset:0 0 auto 0!important;height:290px!important}.scena{left:calc(50% - 103px);width:280px;height:166px;bottom:0}}
 @keyframes tick{to{transform:translateX(-50%)}}
 .ticker a.t-dobro b{color:#a5d6a7}.ticker a.t-dobro:before{background:#66bb6a}.ticker a.t-knjiga b{color:#ffcc80}.ticker a.t-savjet b{color:#90caf9}.ticker a.t-savjet:before{background:#90caf9}.ticker a.t-upozorenje b{color:#ffab91}.ticker a.t-novo b{color:#fff}.ticker .tkin{animation-duration:150s}
 @media (prefers-reduced-motion:reduce){.ticker .tk{overflow-x:auto}}
@@ -594,15 +595,17 @@ const V={
  pocetna(){
   const P=quizList().filter(p=>!p.tocno);const f=P[Math.floor(Date.now()/864e5)%Math.max(P.length,1)];const U=D.upozorenja||[];
   const S=(D.savjeti||[]).filter(x=>x.rubrika!=='obitelj').slice(0,3);
-  return `<section class="hero2"><div class="ribbon" aria-hidden="true"><canvas id="rib"></canvas><div class="stol"></div>
-<svg class="scena" viewBox="0 0 230 120" aria-hidden="true"><ellipse cx="70" cy="112" rx="62" ry="7" fill="#13306b" opacity=".1"/>
-<path id="salica" d="M18 22h104v42a36 36 0 0 1-36 36H54a36 36 0 0 1-36-36z" fill="#fdf3e6" stroke="#13306b" stroke-width="5" stroke-linejoin="round"/>
-<ellipse cx="70" cy="22" rx="52" ry="9" fill="#8a5a3c" stroke="#13306b" stroke-width="5"/>
-<path d="M122 34h8a17 17 0 0 1 0 34h-11" fill="none" stroke="#13306b" stroke-width="5"/>
-<path d="M28 52h84" stroke="#ef6c00" stroke-width="6" stroke-linecap="round"/>
-<g transform="rotate(10 186 60)"><rect x="162" y="16" width="48" height="90" rx="9" fill="#fff" stroke="#13306b" stroke-width="5"/>
-<text x="186" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#13306b" font-family="Fira Sans,sans-serif">Kviz</text>
-<rect x="170" y="62" width="32" height="15" rx="4" fill="#ef6c00"/><text x="186" y="73" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Fira Sans,sans-serif">Igraj</text></g></svg></div><div class="wrap">
+  return `<section class="hero2"><div class="ribbon" aria-hidden="true"><svg class="scena" viewBox="0 0 320 190" aria-hidden="true"><defs><pattern id="gh" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fffaf5"/><rect width="8" height="16" fill="#ef6c00" opacity=".09"/><rect width="16" height="8" fill="#ef6c00" opacity=".09"/></pattern></defs>
+<rect x="26" y="146" width="9" height="42" rx="2" fill="#13306b"/><rect x="285" y="146" width="9" height="42" rx="2" fill="#13306b"/>
+<path d="M44 92 L276 92 L310 122 L10 122 Z" fill="url(#gh)" stroke="#13306b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M10 122 L310 122 L310 148 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 Z" fill="url(#gh)" stroke="#13306b" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="118" cy="112" rx="66" ry="11" fill="#fff" stroke="#13306b" stroke-width="4"/><ellipse cx="118" cy="111" rx="40" ry="6" fill="none" stroke="#13306b" stroke-width="2" opacity=".35"/>
+<path d="M74 50h88v30a32 32 0 0 1-32 32h-24a32 32 0 0 1-32-32z" fill="#fdf3e6" stroke="#13306b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M162 60h6a14 14 0 0 1 0 28h-9" fill="none" stroke="#13306b" stroke-width="4"/>
+<path d="M82 76h72" stroke="#ef6c00" stroke-width="5" stroke-linecap="round"/>
+<ellipse id="kafa" cx="118" cy="50" rx="44" ry="8" fill="#8a5a3c" stroke="#13306b" stroke-width="4"/>
+<g transform="rotate(-10 238 78)"><rect x="214" y="36" width="48" height="82" rx="8" fill="#1d4e9e"/><rect x="219" y="44" width="38" height="66" rx="4" fill="#fff"/><rect x="219" y="50" width="38" height="8" fill="#ef6c00"/>
+<text x="238" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#13306b" font-family="Fira Sans,sans-serif">KVIZ</text><rect x="225" y="86" width="26" height="4" rx="2" fill="#cfd6e4"/><rect x="225" y="94" width="20" height="4" rx="2" fill="#cfd6e4"/></g></svg><canvas id="rib"></canvas></div><div class="wrap">
    <div class="htxt"><h1>Uz kavu, po naški.</h1><p class="sub">Mobitel, internet i AI – sigurno.</p>
    <p class="lead">O tehnologiji i sigurnom snalaženju na mobitelu pišem onako kako razgovaram sa svojom mamom: polako, jednostavno i bez mudrovanja. Za vas i vaše najmilije, po naški.</p>
       <div class="btns"><a class="btn" href="#kviz">Riješite kviz</a><a class="btn out" href="#klik-ili-trik">Pogledajte videe</a></div></div>
@@ -789,12 +792,12 @@ function startRibbon(){cancelAnimationFrame(ribRAF);const cv=document.getElement
   const B=[{c:'#13306b',w:.07,a:.45,f:1.1,s:.9,p:0},{c:'#1d4e9e',w:.06,a:.45,f:1.4,s:-.7,p:2},{c:'#8fb6ef',w:.09,a:.55,f:.9,s:1.1,p:4},{c:'#ffcc80',w:.045,a:.75,f:1.2,s:-1,p:1},{c:'#ef6c00',w:.016,a:.9,f:1.3,s:1.3,p:3}];
   let W=0,H=0,cx=0,base=0;
   function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-    const cup=document.getElementById('salica'),c=cv.getBoundingClientRect();if(cup){const r=cup.getBoundingClientRect();cx=r.left+r.width/2-c.left;base=r.top-c.top+6}else{cx=W*.6;base=H*.8}}
+    const cup=document.getElementById('kafa'),c=cv.getBoundingClientRect();if(cup){const r=cup.getBoundingClientRect();cx=r.left+r.width/2-c.left;base=r.top+r.height/2-c.top}else{cx=W*.6;base=H*.8}}
   function draw(t){if(!cv.isConnected)return;if(cv.clientWidth!==W||cv.clientHeight!==H)size();ctx.clearRect(0,0,W,H);const T=t/1000,S=Math.min(W,700);
-    B.forEach(b=>{const gr=ctx.createLinearGradient(0,0,0,base);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,b.c);gr.addColorStop(1,b.c);ctx.fillStyle=gr;ctx.globalAlpha=b.a;
+    B.forEach(b=>{const gr=ctx.createLinearGradient(0,0,0,base);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,b.c);gr.addColorStop(.97,b.c);gr.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gr;ctx.globalAlpha=b.a;
       const u=y=>1-y/base;
       const xf=(y,o)=>cx+(Math.sin(y/H*Math.PI*2*b.f+T*.5*b.s+b.p+o)*S*.13+Math.sin(y/H*Math.PI*.8-T*.3*b.s+b.p)*S*.06)*(.05+u(y)*.95);
-      const wd=y=>S*b.w*(.25+u(y)*1.9);
+      const wd=y=>S*b.w*(.15+u(y)*1.9);
       ctx.beginPath();for(let y=base;y>=0;y-=6)ctx.lineTo(xf(y,0)-wd(y)/2,y);for(let y=0;y<=base;y+=6)ctx.lineTo(xf(y,.5)+wd(y)/2,y);ctx.closePath();ctx.fill()});
     ctx.globalAlpha=1;if(!still&&!document.hidden)ribRAF=requestAnimationFrame(draw)}
   size();if(still)draw(4000);else ribRAF=requestAnimationFrame(draw);
