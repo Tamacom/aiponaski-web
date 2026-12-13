@@ -77,6 +77,7 @@ nav.main a.on,nav.main a:hover{background:#fff}
 
 <main id="app"></main>
 <div id="sayMsg" role="status"></div>
+<form name="ucenje-uzivo" data-netlify="true" netlify-honeypot="bot" hidden><input name="naziv"><input name="mjesto"><input name="zupanija"><input name="vrsta"><textarea name="opis"></textarea><input name="link"><input name="bot"></form>
 <form name="prijava-prijevare" data-netlify="true" netlify-honeypot="bot" hidden><input name="zupanija"><input name="kanal"><input name="vrsta"><textarea name="poruka"></textarea><input name="suglasnost"><input name="bot"></form>
 <div id="nlPop" class="pop" role="dialog" aria-modal="true" aria-labelledby="popH" hidden>
  <div class="popbox"><button class="popx" id="popX" aria-label="Zatvori">×</button>
@@ -112,7 +113,8 @@ footer ul{list-style:none;padding:0}footer li{margin:6px 0}
     <div><h4>Stranica</h4><ul><li><a href="#kviz">Kviz Klik ili trik?</a></li><li><a href="#klik-ili-trik">Video serija</a></li><li><a href="#upozorenja">Upozorenja</a></li><li><a href="#savjeti">AI savjeti</a></li><li><a href="#rjecnik">Rječnik pojmova</a></li><li><a href="#obitelj">Za obitelj</a></li><li><a href="#karta">Karta prijevara</a></li><li><a href="#pomoc">Prevareni ste? Gdje prijaviti</a></li><li><a href="#preporuke">Kako se zaštititi</a></li></ul></div>
     <div><h4>Kontakt</h4><ul><li><a href="mailto:kontakt@aiponaski.com">kontakt@aiponaski.com</a></li><li class="socli" data-socs></li><li><a href="#o-meni">O meni</a></li><li><a href="#knjige">Knjige</a></li><li><a href="#bilten">Bilten – arhiva</a></li></ul></div>
   </div>
-  <p class="small" style="margin-top:34px;opacity:.75">AI po naški ne može vas zaštititi od prijevara, ali vam može pomoći da ih na vrijeme prepoznate i znate što napraviti. Sadržaj je informativan i ne zamjenjuje savjet banke, liječnika ili odvjetnika. Primjeri poruka su izmišljeni i služe samo za učenje. Neke poveznice su partnerske i jasno su označene. © 2026 Tamara Jørgensen</p>
+  <p class="small" data-azur style="margin-top:34px"></p>
+  <p class="small" style="margin-top:10px;opacity:.75">AI po naški ne može vas zaštititi od prijevara, ali vam može pomoći da ih na vrijeme prepoznate i znate što napraviti. Sadržaj je informativan i ne zamjenjuje savjet banke, liječnika ili odvjetnika. Primjeri poruka su izmišljeni i služe samo za učenje. Neke poveznice su partnerske i jasno su označene. © 2026 Tamara Jørgensen</p>
 </div></footer>
 
 <style>
@@ -176,10 +178,29 @@ footer ul{list-style:none;padding:0}footer li{margin:6px 0}
 .izf.row{grid-template-columns:1fr auto;align-items:end}.izf .btn{justify-self:start}
 .izsh{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .wabtn{display:inline-flex;align-items:center;background:#1fa855;color:#fff;font-weight:700;border-radius:12px;padding:12px 20px;text-decoration:none}.wabtn:hover{background:#178c46}
-.izl{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid #e6e9f0}.izl li{display:grid;grid-template-columns:30px 1fr auto auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid #e6e9f0}
-.izl li.ja{background:#fff6ec}.izm{color:#8a94ab;font-weight:700}.izt{font-size:.88em;color:#1b7a3a;font-weight:600}.izs{font-weight:700;color:var(--navy)}
+.izl{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid #e6e9f0}.izl li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid #e6e9f0}
+.izl li.ja{background:#fff6ec}.izm{color:#8a94ab;font-weight:700}.izn{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.izt{font-size:.88em;color:#1b7a3a;font-weight:600}.izs{font-weight:700;color:var(--navy)}
+.izban+.izcard{margin:-8px 0 24px}
+.qwrap .izprim{grid-template-columns:1fr}.qwrap .izprim .waph{justify-self:center;width:100%}.izn b{line-height:1.25}
+.kith{display:flex;align-items:center;gap:16px}.kith img{width:84px;height:84px;flex:none;transform:rotate(-8deg)}@media(max-width:560px){.kith img{width:60px;height:60px}}
+.umj .pill{justify-self:start}
+.umj{display:grid;gap:3px;padding:12px 0;border-top:1px solid #e6e9f0}.card h3+.umj,.umj:first-child{border-top:0}
+.izprim{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start;margin-top:22px}.cap{font-weight:700;color:var(--navy);margin:0 0 8px;font-size:.95em}
+.ljph{background:#fff;border:1px solid #e3e7ef;border-radius:18px;padding:14px 14px 12px;box-shadow:0 10px 30px #13306b14}.ljbar{padding:2px 4px 6px}.ljbar b{display:block;font-size:1.15em;color:var(--navy)}.ljph .lbl{display:block;color:#1b7a3a;font-weight:700;font-size:.78em;text-transform:uppercase;letter-spacing:.04em}
+.wabtn.vb{background:#7360f2}.wabtn.vb:hover{background:#5e4bd6}
+@media(max-width:760px){.izprim{grid-template-columns:1fr}.izprim .waph{justify-self:center}}
+.izgrid{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}
+.waph{background:#efe7dd;border-radius:22px;overflow:hidden;border:6px solid #1b2433;box-shadow:0 10px 30px #13306b22;font-size:.88em;max-width:300px}
+.wabar{display:flex;gap:9px;align-items:center;background:#075e54;color:#fff;padding:10px 12px}.wabar small{display:block;opacity:.8;font-size:.8em}.wabar>span:first-child{font-size:1.4em}
+.wav{width:32px;height:32px;border-radius:50%;background:#f9d56e;color:#075e54;display:flex;align-items:center;justify-content:center;font-weight:800}
+.wachat{padding:12px 10px;display:grid;gap:7px}
+.wam{background:#fff;border-radius:10px;padding:7px 10px 16px;max-width:86%;position:relative;line-height:1.35;color:#1d1d1d;box-shadow:0 1px 1px #0001}
+.wam b{display:block;font-size:.88em;margin-bottom:2px}.wam i{position:absolute;right:8px;bottom:3px;font-style:normal;font-size:.68em;color:#8a8a8a}
+.wam.me{background:#d9fdd3;justify-self:end}
+.walink{display:block;background:#f0f2f5;border-left:3px solid #1fa855;border-radius:6px;padding:6px 8px;margin-top:6px;font-size:.92em;color:#555}.walink b{color:#1d1d1d;margin:0}
+@media(max-width:760px){.izgrid{grid-template-columns:1fr}.waph{justify-self:center}}
 .izleg{font-size:.88em;color:#5a6785;margin:10px 0 0}.iztit{font-family:Poppins,sans-serif;font-weight:700;color:var(--navy);font-size:1.2em;margin:0 0 6px}
-@media(max-width:560px){.izban{flex-direction:column;align-items:flex-start}.izf.row{grid-template-columns:1fr}.izl li{grid-template-columns:24px 1fr auto}.izt{grid-column:2}}
+@media(max-width:560px){.izban{flex-direction:column;align-items:flex-start}.izf.row{grid-template-columns:1fr}.izl li{grid-template-columns:24px 1fr auto}.izn{flex-direction:column;gap:0}}
 .bozbar{display:block;text-align:center;background:#1b5e20;color:#fff;border-top:4px solid #c62828;border-bottom:4px solid #c62828;box-shadow:inset 0 -2px 0 #f9d56e,inset 0 2px 0 #f9d56e;padding:11px 16px;font-size:1.02em;text-decoration:none;line-height:1.5}.bozbar span{background:#c62828;color:#fff;border-radius:99px;padding:2px 10px;font-weight:700;margin-right:8px;font-size:.9em}.bozbar u{margin-left:10px;font-weight:700;white-space:nowrap;text-decoration:none;background:#c62828;border-radius:99px;padding:3px 12px}.bozbar:hover{filter:brightness(1.08)}.bozbar b{color:#ffe9a8}
 .omtop>div:last-child{max-width:600px}.omstrip .lbl{color:var(--orange);font-weight:700;font-size:.85em;text-transform:uppercase;letter-spacing:.04em}
 .omtop h1{font-size:clamp(2em,4vw,2.8em);margin:4px 0 10px}
@@ -230,7 +251,7 @@ ol.tips{margin:14px 0 22px;padding-left:24px}ol.tips li{margin:8px 0}ol.tips li.
 .soft2{background:linear-gradient(180deg,#f6f1e7,#fdf6ea)}
 .mapwrap{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}@media(max-width:900px){.mapwrap{grid-template-columns:1fr}}
 .hrmap{width:100%;height:auto}.hrmap path{stroke:#fff;stroke-width:2;transition:fill .2s}.hrmap path:hover{fill:var(--blue)!important}
-.rep label{display:block;font-weight:700;font-size:.9em;margin-top:12px}.rep select,.rep textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--navy)}
+.rep label{display:block;font-weight:700;font-size:.9em;margin-top:12px}.rep select,.rep textarea,.rep label>input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--navy)}
 .rep .chk{font-weight:400;display:flex;gap:10px;align-items:flex-start}.rep .chk input{width:22px;height:22px;margin-top:2px;flex:none}.rep .btn{margin-top:14px}
 </style>
 <style>
@@ -502,6 +523,9 @@ nav.main a{padding:10px 9px;white-space:nowrap}
 /* ====== POVEZNICE – ovdje promijenite ====== */
 const GUMROAD="https://aiponaski.gumroad.com/l/ai-i-digitalne-prijevare/bozic30"; /* od 7. 1. maknite /bozic30 */
 const CITAONICA="https://citaonica-aiponaski.netlify.app";
+/* Kad promijenite stranicu, upišite datum ovdje (najnoviji datum iz upozorenja ili biltena uzima se sam) */
+const AZURIRANO='2026-12-13';
+const azurirano=()=>[AZURIRANO,...(D.upozorenja||[]).map(u=>u.datum||''),...(D.bilten||[]).map(b=>b.datum||'')].filter(Boolean).sort().pop();
 const FACEBOOK="https://www.facebook.com/aiponaski"
 /* Profili na stranici O meni – upišite poveznice; prazni se ne prikazuju */
 const PROFILI={linkedin:'https://www.linkedin.com/in/tamara-j%C3%B8rgensen-529119b/',igOsobni:'',igAi:'https://www.instagram.com/aiponaski'};
@@ -532,7 +556,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=d=>{if(!d)return'';const[y,m,dd]=d.split('-');return dd?`${+dd}. ${+m}. ${y}.`:m?`${+m}/${y}.`:`${y}.`};
 let D={};
 async function load(){
-  const names=['rjecnik','traka','bilten','prijevare','upozorenja','savjeti','preporuke','pomoc','recenzije','karta','prijave'];
+  const names=['rjecnik','traka','bilten','prijevare','upozorenja','savjeti','preporuke','pomoc','recenzije','karta','prijave','ucenje'];
   const r=await Promise.all(names.map(n=>fetch('content/'+n+'.json').then(x=>x.json()).catch(()=>null)));
   names.forEach((n,i)=>D[n]=r[i]);
   D.zive=[];
@@ -541,6 +565,7 @@ async function load(){
   D.anketa=await fetch('/api/anketa').then(x=>x.ok?x.json():null).catch(()=>null);
 }
 document.querySelectorAll('[data-socs]').forEach(a=>{a.innerHTML=socAi()});
+function azurInfo(){document.querySelectorAll('[data-azur]').forEach(e=>{e.innerHTML=`<b>Zadnje ažuriranje: ${fmt(azurirano())}</b> · Upozorenja provjeravamo i dopunjujemo svaki tjedan, a bilten izlazi jednom tjedno.`})}
 
 /* veća slova */
 const root=document.documentElement;
@@ -591,7 +616,7 @@ const Q={i:0,ok:0,done:{}};
 /* Obiteljski izazov: grupa za kviz koju obitelj dijeli na WhatsAppu */
 const IZ={kod:'',ime:'',lista:[],moje:'',upisan:false,forma:false};
 try{IZ.moje=localStorage.getItem('izIme')||'';IZ.kod=localStorage.getItem('izKod')||''}catch(e){}
-const titula=r=>r>=1?'Sokolovo oko':r>=.8?'Lukava lisica':r>=.6?'Mudra sova':'Detektiv u pokušaju';
+const titula=r=>r>=1?'Oko sokolovo':r>=.8?'Lukava lisica':r>=.6?'Mudra sova':'Detektiv u pokušaju';
 const izUrl=k=>location.origin+location.pathname+'#izazov-'+k;
 async function izApi(body,kod){
   try{const r=await fetch('/api/izazov'+(kod?'?kod='+encodeURIComponent(kod):''),body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});
@@ -603,23 +628,34 @@ async function izApi(body,kod){
     if(body.akcija==='nova'){const k=Math.random().toString(36).slice(2,9);G[k]={kod:k,ime:body.ime,lista:[]};spremi();return G[k]}
     if(body.akcija==='rezultat'){const g=G[body.kod];if(!g)return null;const i=g.lista.findIndex(x=>x.igrac.toLowerCase()===body.igrac.toLowerCase());const z={igrac:body.igrac,ok:body.ok,n:body.n,t:Date.now()};if(i<0)g.lista.push(z);else if(z.ok>=g.lista[i].ok)g.lista[i]=z;spremi();return g}
     return null}}
-function izWa(){const t=`${IZ.moje||'Netko iz obitelji'} vas izaziva na kviz Klik ili trik? Grupa „${IZ.ime}“ – tko će imati sve točno i postati Sokolovo oko? `;return 'https://wa.me/?text='+encodeURIComponent(t+izUrl(IZ.kod))}
+
+function waPrimjer(){const m=(who,t,c,me,tm)=>`<div class="wam ${me?'me':''}">${who?`<b style="color:${c}">${who}</b>`:''}${t}<i>${me?'18:12 ✓✓':tm}</i></div>`;
+  return `<div class="waph" aria-label="Primjer: tako izgleda izazov u WhatsAppu"><div class="wabar"><span>‹</span><span class="wav">K</span><div><b>Kavica kod bake</b><small>Baka Vesna, Luka, Ana, Ti</small></div></div><div class="wachat">
+   ${m('Baka Vesna','Izazivam vas na kviz Klik ili trik? Obiteljski izazov „Kavica kod bake“ – tko će imati sve točno i postati Oko sokolovo?<span class="walink"><b>Klik ili trik? – Obiteljski izazov</b>aiponaski.com</span>','#c2185b',0,'17:48')}
+   ${m('Luka','Riješio! 12 od 13 – Lukava lisica','#1565c0',0,'17:59')}
+   ${m('Ana','A ja 13 od 13 – Oko sokolovo!','#2e7d32',0,'18:07')}
+   ${m('','Bravo djeco! Nova runda u nedjelju, uz kavu.','',1)}</div></div>`}
+function ljPrimjer(){const L=[['Ana',13],['Luka',12],['Baka Vesna',9],['Djed Ivo',7]];
+  return `<div class="ljph"><div class="ljbar"><span class="lbl">Obiteljski izazov</span><b>Kavica kod bake</b></div><ol class="izl">${L.map(([i,o],j)=>`<li class="${i==='Baka Vesna'?'ja':''}"><span class="izm">${j+1}.</span><span class="izn"><b>${i}</b><span class="izt">${titula(o/13)}</span></span><span class="izs">${o} / 13</span></li>`).join('')}</ol><p class="small muted" style="margin:10px 4px 0">Novi rezultati se dodaju kad god netko riješi kviz.</p></div>`}
+function izPrimjeri(){return `<div class="izprim"><div><p class="cap">Ovako izgleda u WhatsAppu</p>${waPrimjer()}</div><div><p class="cap">Ovako izgleda ljestvica na stranici</p>${ljPrimjer()}</div></div>`}
 function izForma(){return `<form class="izf" data-izform>
-  <label>Ime grupe<input name="g" maxlength="40" required placeholder="npr. Kavica kod bake, Obitelj Horvat" autocomplete="off"></label>
+  <label>Ime izazova<input name="g" maxlength="40" required placeholder="npr. Kavica kod bake, Obitelj Horvat" autocomplete="off"></label>
   <label>Vaše ime<input name="i" maxlength="24" required placeholder="npr. Baka Vesna" value="${esc(IZ.moje)}" autocomplete="off"></label>
-  <button class="btn">Napravite grupu</button><p class="small" style="margin:0">Ime grupe vide samo oni kojima pošaljete poveznicu.</p></form>`}
-function izDijeli(){return `<div class="izsh"><a class="wabtn" href="${izWa()}" target="_blank" rel="noopener">Pošaljite na WhatsApp</a><button class="btn out" data-izcopy>Kopirajte poveznicu</button></div>`}
+  <button class="btn">Napravite obiteljski izazov</button><p class="small" style="margin:0">Svatko igra na svom mobitelu ili računalu, kad stigne – rezultati se skupljaju na zajedničkoj ljestvici. Poveznicu pošaljete u svoju obiteljsku WhatsApp ili Viber grupu, ili pojedinačno. Ime izazova vide samo oni koji dobiju poveznicu.</p></form>`}
+function izWaRez(){const n=quizList().length;const t=`${Q.ok} od ${n} – ${titula(Q.ok/n)}! Možete li bolje? Obiteljski izazov „${IZ.ime}“: `;return 'https://wa.me/?text='+encodeURIComponent(t+izUrl(IZ.kod))}
+function izTekst(){return `${IZ.moje||'Netko iz obitelji'} vas izaziva na kviz Klik ili trik? Obiteljski izazov „${IZ.ime}“ – tko će imati sve točno i postati Oko sokolovo? `}
+function izDijeli(){const t=izTekst()+izUrl(IZ.kod);return `<div class="izsh"><a class="wabtn" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp</a><a class="wabtn vb" href="viber://forward?text=${encodeURIComponent(t)}">Viber</a>${navigator.share?'<button class="btn out" data-izshare>Pošaljite…</button>':''}<button class="btn out" data-izcopy>Kopirajte poveznicu</button></div>`}
 function izLjestvica(){const L=[...IZ.lista].sort((a,b)=>b.ok/b.n-a.ok/a.n||a.t-b.t);
-  const leg='<p class="izleg">Titule: <b>Sokolovo oko</b> – sve točno · <b>Lukava lisica</b> – 80 % i više · <b>Mudra sova</b> – 60 % i više · <b>Detektiv u pokušaju</b> – ispod toga</p>';
-  return (L.length?`<ol class="izl">${L.map((x,j)=>`<li class="${x.igrac.toLowerCase()===IZ.moje.toLowerCase()?'ja':''}"><span class="izm">${j+1}.</span><b>${esc(x.igrac)}</b><span class="izt">${titula(x.ok/x.n)}</span><span class="izs">${x.ok} / ${x.n}</span></li>`).join('')}</ol>`:'<p>Još nitko nije upisao rezultat – budite prvi!</p>')+leg}
+  const leg='<p class="izleg">Titule: <b>Oko sokolovo</b> – sve točno · <b>Lukava lisica</b> – 80 % i više · <b>Mudra sova</b> – 60 % i više · <b>Detektiv u pokušaju</b> – ispod toga</p>';
+  return (L.length?`<ol class="izl">${L.map((x,j)=>`<li class="${x.igrac.toLowerCase()===IZ.moje.toLowerCase()?'ja':''}"><span class="izm">${j+1}.</span><span class="izn"><b>${esc(x.igrac)}</b><span class="izt">${titula(x.ok/x.n)}</span></span><span class="izs">${x.ok} / ${x.n}</span></li>`).join('')}</ol>`:'<p>Još nitko nije upisao rezultat – budite prvi!</p>')+leg}
 function izStart(){
-  if(IZ.kod&&IZ.ime)return `<div class="izban"><div><span class="lbl">Obiteljski izazov</span><b>${esc(IZ.ime)}</b><span>Riješite kviz – na kraju se upisujete na ljestvicu grupe.</span></div><button class="lnk" data-izout>Izađi iz grupe</button></div>`;
-  return `<div class="izban"><div><span class="lbl">Obiteljski izazov</span><b>Igrajte s obitelji na WhatsAppu</b><span>Napravite grupu, pošaljite poveznicu i vidite tko je najbolji. Tko ima sve točno, postaje Sokolovo oko!</span></div><button class="btn out" data-iznew>${IZ.forma?'Zatvori':'Napravite grupu'}</button></div>${IZ.forma?`<div class="card izcard">${izForma()}</div>`:''}`}
+  if(IZ.kod&&IZ.ime)return `<div class="izban"><div><span class="lbl">Obiteljski izazov</span><b>${esc(IZ.ime)}</b><span>Riješite kviz – na kraju se upisujete na zajedničku ljestvicu.</span></div><button class="lnk" data-izout>Izađi iz izazova</button></div>`;
+  return `<div class="izban"><div><span class="lbl">Obiteljski izazov</span><b>Igrajte s obitelji i prijateljima</b><span>Napravite izazov, pošaljite poveznicu na WhatsApp ili Viber i vidite tko je najbolji. Tko ima sve točno, postaje Oko sokolovo!</span></div><button class="btn out" data-iznew>${IZ.forma?'Zatvori':'Napravite obiteljski izazov'}</button></div>${IZ.forma?`<div class="card izcard">${izForma()}${izPrimjeri()}</div>`:''}`}
 function izKraj(ok,n){
   if(IZ.kod&&IZ.ime){
     const upis=IZ.upisan?'':`<form class="izf row" data-izres><label>Vaše ime<input name="i" maxlength="24" required value="${esc(IZ.moje)}" placeholder="npr. Djed Ivo" autocomplete="off"></label><button class="btn">Upišite me na ljestvicu</button></form>`;
-    return `<div class="card izcard"><span class="lbl">Obiteljski izazov</span><h3>${esc(IZ.ime)}</h3>${upis}${izLjestvica()}${izDijeli()}</div>`}
-  return `<div class="card izcard"><span class="lbl">Obiteljski izazov</span><h3>Izazovite obitelj na WhatsAppu</h3><p>Vaš rezultat: <b>${ok} / ${n} – ${titula(ok/n)}</b>. Napravite grupu, pošaljite je djeci i unucima i vidite tko je bolji.</p>${izForma()}</div>`}
+    return `<div class="card izcard"><span class="lbl">Obiteljski izazov</span><h3>${esc(IZ.ime)}</h3>${upis}${izLjestvica()}${IZ.upisan?`<p class="small" style="margin-top:16px">Javite svoj rezultat obitelji:</p><div class="izsh"><a class="wabtn" href="${izWaRez()}" target="_blank" rel="noopener">WhatsApp</a><a class="wabtn vb" href="${izWaRez().replace('https://wa.me/?text=','viber://forward?text=')}">Viber</a></div>`:''}<p class="small" style="margin-top:16px">Pozovite još nekoga:</p>${izDijeli()}</div>`}
+  return `<div class="card izcard"><span class="lbl">Obiteljski izazov</span><h3>Izazovite obitelj i prijatelje</h3><p>Vaš rezultat: <b>${ok} / ${n} – ${titula(ok/n)}</b>. Napravite obiteljski izazov, pošaljite ga obitelji i prijateljima i vidite tko je bolji.</p>${izForma()}${izPrimjeri()}</div>`}
 async function izUcitaj(){if(!IZ.kod)return;const g=await izApi(null,IZ.kod);if(!g){IZ.kod='';try{localStorage.removeItem('izKod')}catch(e){};return}IZ.ime=g.ime;IZ.lista=g.lista||[];if(['#kviz'].includes(location.hash))route()}
 
 function quizHTML(p,id,extra){
@@ -636,6 +672,7 @@ function quizHTML(p,id,extra){
   <div class="btns" style="margin-top:12px;justify-content:space-between;align-items:center">${extra||''}<button class="lnk" data-share="${esc(p.id)}">Pošaljite roditeljima</button></div></div>`;
 }
 app.addEventListener('click',e=>{
+  const ig=e.target.closest('[data-izgo]');if(ig){e.preventDefault();IZ.forma=true;Q.i=0;Q.ok=0;Q.done={};if(location.hash==='#kviz')route();else location.hash='#kviz';setTimeout(()=>{const f=document.querySelector('.izban');f&&f.scrollIntoView({behavior:'smooth',block:'start'})},120);return}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.bk){const box=b.closest('.bb-klik');box.querySelector('.ans').style.display='none';box.querySelector('.bkres').hidden=false;return}
   if(b.dataset.reg){window._reg=b.dataset.reg;app.innerHTML=V.upozorenja();return}
@@ -659,6 +696,7 @@ app.addEventListener('click',e=>{
   if(b.dataset.restart!==undefined){Q.i=0;Q.ok=0;Q.done={};IZ.upisan=false;app.innerHTML=V.kviz();window.scrollTo(0,0);return}
   if(b.dataset.iznew!==undefined){IZ.forma=!IZ.forma;route();return}
   if(b.dataset.izout!==undefined){IZ.kod='';IZ.ime='';IZ.lista=[];IZ.upisan=false;try{localStorage.removeItem('izKod')}catch(e){}route();return}
+  if(b.dataset.izshare!==undefined){navigator.share({title:'Klik ili trik? – Obiteljski izazov',text:izTekst(),url:izUrl(IZ.kod)}).catch(()=>{});return}
   if(b.dataset.izcopy!==undefined){const u=izUrl(IZ.kod);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent='Kopirano!'}).catch(()=>prompt('Kopirajte poveznicu:',u));return}
   if(b.dataset.nl!==undefined){openNL(b.dataset.nl,b.dataset.nlh);return}
   if(b.dataset.yt){b.outerHTML=`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0" title="${esc(b.dataset.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;return}
@@ -686,7 +724,7 @@ const nlBand=()=>`<section><div class="wrap"><div class="nlband"><div><h2>Tjedno
  <div><form class="nl nlf"><input type="hidden" name="form-name" value="upozorenja"><input type="hidden" name="izvor" value="stranica"><input type="hidden" name="bot"><input type="email" name="email" placeholder="vaša@email.adresa" required aria-label="E-pošta"><button class="btn" type="submit">Prijavi me</button></form><p class="small nlmsg" style="margin-top:8px;opacity:.85">Odjava jednim klikom. Vašu adresu ne dajemo nikome. <a href="#bilten" style="color:#fff">Svi brojevi</a></p></div></div></div></section>`;
 const TIPS=['Je li ovo prijevara?','Objasni mi pismo','Pročitaj sitna slova','Prevedi','Napiši čestitku ili poruku','Kuhaj od onoga što imaš','Pripremi se za liječnika','Pomoć s mobitelom','Planiraj izlet','Uspomene, učenje i razbibriga'];
 const usporedba=()=>`<section><div class="wrap"><div class="kick" style="text-align:center">Stranica i vodič</div><h2>Što je ovdje, a što u vodiču</h2>
- <div class="grid g2 cmp" style="margin-top:26px"><div class="card"><h3>Besplatno na stranici</h3><p class="muted small" style="margin:4px 0 10px">Prepoznajte i reagirajte</p><ul class="check"><li>Kviz „Klik ili trik?“ i kratki videi</li><li>Upozorenja i karta prijevara</li><li>Gdje prijaviti prijevaru</li><li>Obiteljska lozinka</li></ul></div>
+ <div class="grid g2 cmp" style="margin-top:26px"><div class="card"><h3>Besplatno na stranici</h3><p class="muted small" style="margin:4px 0 10px">Prepoznajte i reagirajte</p><ul class="check"><li>Kviz „Klik ili trik?“ i kratka videa</li><li>Upozorenja i karta prijevara</li><li>Gdje prijaviti prijevaru</li><li>Obiteljska lozinka</li></ul></div>
  <div class="card hl"><h3>U vodiču</h3><p class="small" style="margin:4px 0 10px;opacity:.85">Naučite i koristite</p><ul class="check"><li>Sve crvene zastavice za 10 prijevara i što napraviti, korak po korak</li><li>10 svakodnevnih AI savjeta s rečenicama koje samo prepišete</li><li>Prvi koraci s AI-jem, korak po korak</li><li>Popis za prvi zajednički sat s roditeljima</li><li>Podsjetnik za hladnjak i stranice za ispis</li><li>Velika slova na mobitelu, za vas i još dvoje</li><li>Ažuriranja kroz godinu dana</li></ul><a class="btn lt" href="${GUMROAD}" target="_blank" rel="noopener">Pogledajte vodič</a></div></div></div></section>`;
 const primjer=()=>`<section id="primjer" class="white"><div class="wrap det" style="align-items:start"><div><div class="kick">Iz vodiča</div><h2>10 načina kako vam AI može pomoći svaki dan</h2><p style="margin-top:12px">U vodiču je uz svaki savjet rečenica koju samo prepišete u ChatGPT, Gemini ili drugi AI – i upozorenje na što paziti. Evo jednog primjera:</p>
   <div class="card" style="margin-top:20px;background:#fff"><span class="tag">Savjet 2</span><h3>Objasni mi pismo</h3><p style="margin-top:8px">Pismo iz banke, osiguranja, Porezne uprave ili općine? Pročitajte ga AI-ju naglas ili prepišite važan dio.</p>
@@ -711,6 +749,33 @@ const quizId=v=>{const p=(D.prijevare||[]).find(x=>x.naziv===v);return p&&p.id};
 const mojaZ=()=>ls('mojaZ')||'';
 const istoMine=()=>{try{return JSON.parse(ls('isto')||'[]')}catch(e){return[]}};
 const brojP=n=>n===1?'prijava':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'prijave':'prijava';
+/* Karta: gdje učiti uživo (mjesta iz content/ucenje.json; prijedlozi stižu u Netlify Forms na pregled) */
+const UF={z:''};const UVR=['Knjižnica','Klub umirovljenika','Udruga ili centar','Policija','Škola ili tečaj','Nešto drugo'];
+function uMjesta(z){return (D.ucenje||[]).filter(m=>!z||m.zupanija===z||!m.zupanija)}
+function uMap(){const K=D.karta;if(!K)return'';const c={};(D.ucenje||[]).forEach(m=>{if(m.zupanija)c[m.zupanija]=(c[m.zupanija]||0)+1});const mx=Math.max(1,...Object.values(c));
+  const col=n=>!n?'#e9e2d3':`rgba(46,125,50,${0.3+0.7*n/mx})`;
+  return `<svg viewBox="0 0 ${K.w} ${K.h}" class="hrmap" role="img" aria-label="Karta mjesta za učenje uživo">${K.z.map(z=>`<path d="${z.d}" fill="${col(c[z.n])}" data-uz="${esc(z.n)}" class="${UF.z===z.n?'sel':''}"><title>${esc(z.n)}: ${c[z.n]||0} ${(c[z.n]||0)===1?'mjesto':'mjesta'}</title></path>`).join('')}</svg>`}
+function uItem(m){return `<div class="umj"><span class="pill" style="margin:0 0 6px">${esc(m.vrsta||'')}</span><b>${m.link?`<a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.naziv)}</a>`:esc(m.naziv)}</b><span class="small"><b>${esc(m.grad||m.mjesto||'')}</b>${m.adresa?' · '+esc(m.adresa):''}</span>${m.kada?`<span class="small muted">${esc(m.kada)}</span>`:''}<p style="margin:4px 0 0">${esc(m.opis||'')}</p></div>`}
+function uList(){const M=uMjesta(UF.z);return `<h3 style="margin-bottom:10px">${UF.z?esc(UF.z):'Cijela Hrvatska'}</h3>${M.length?(UF.z?M:M.filter(m=>!m.zupanija)).map(uItem).join(''):''}${!UF.z?'<p class="muted" style="margin-top:10px">Kliknite županiju na karti ili pogledajte popis svih mjesta ispod karte.</p>':''}${UF.z&&!M.filter(m=>m.zupanija).length?'<p class="muted" style="margin-top:10px">Za ovu županiju još nemamo nijedno mjesto. Znate li neko? Javite nam ga ispod.</p>':''}`}
+function uUpd(){const a=$('#umap'),b=$('#ulist'),s=$('#uzSel');if(a)a.innerHTML=uMap();if(b)b.innerHTML=uList();if(s)s.value=UF.z}
+function uciView(){const K=D.karta;if(!K)return'';if(!UF.init){UF.init=1;UF.z=mojaZ()||''}const Z=K.z.map(z=>z.n).sort((a,b)=>a.localeCompare(b,'hr'));
+  return `<section><div class="wrap"><h2>Gdje učiti uživo?</h2><p style="margin:10px 0 22px;max-width:720px">Radionice, predavanja i tečajevi za mobitel, računalo i internet – uz nekoga strpljivog. Kliknite svoju županiju. Znate mjesto koje nije na karti? Javite nam ga – pregledamo i dodamo.</p>
+  <div class="mapwrap"><div><label class="klbl" for="uzSel" style="display:block">Županija</label><select id="uzSel" class="kz"><option value="">Cijela Hrvatska</option>${Z.map(n=>`<option>${esc(n)}</option>`).join('')}</select>
+   <div class="card" style="padding:14px"><div id="umap">${uMap()}</div><div class="legend"><span><i style="background:#e9e2d3"></i>Još nema mjesta</span><span><i style="background:#2e7d32"></i>Ima mjesta za učenje</span></div></div></div>
+  <div><div class="card" id="ulist" style="background:#fff">${uList()}</div>
+   <div class="card" style="background:#fff;margin-top:18px"><h3>Javite mjesto za učenje</h3><p class="small" style="margin-top:6px">Knjižnica, klub, udruga ili tečaj koji poznajete. Prije objave provjerimo podatke.</p>
+   <form id="uForm" class="rep"><input type="hidden" name="form-name" value="ucenje-uzivo">
+    <label>Naziv<input name="naziv" required maxlength="80" placeholder="npr. Gradska knjižnica – radionice za starije"></label>
+    <label>Mjesto<input name="mjesto" required maxlength="60" placeholder="npr. Rijeka"></label>
+    <label>Županija<select name="zupanija" required><option value="">Odaberite…</option>${Z.map(n=>`<option ${n===UF.z?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+    <label>Vrsta<select name="vrsta">${UVR.map(v=>`<option>${v}</option>`).join('')}</select></label>
+    <label>Što se tamo uči, kada i kako se prijaviti?<textarea name="opis" rows="3" maxlength="500"></textarea></label>
+    <label>Poveznica ili kontakt (ako znate)<input name="link" maxlength="200"></label>
+    <input name="bot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button class="btn" type="submit">Pošalji</button><p class="small" id="uMsg" style="margin-top:8px"></p></form></div></div></div></div></section>
+  <section class="white"><div class="wrap"><h2>Sva mjesta po županijama</h2><p style="margin-top:8px;max-width:720px">Termini se mijenjaju, zato prije odlaska nazovite ili pogledajte poveznicu. Većina radionica je besplatna, ali traži prijavu.</p>
+  <div class="grid g3" style="margin-top:20px">${(()=>{const M=D.ucenje||[];const zs=[...new Set(M.map(m=>m.zupanija||'Cijela Hrvatska'))].sort((a,b)=>a==='Cijela Hrvatska'?-1:b==='Cijela Hrvatska'?1:a.localeCompare(b,'hr'));return zs.map(z=>`<div class="card"><h3>${esc(z)}</h3>${M.filter(m=>(m.zupanija||'Cijela Hrvatska')===z).map(uItem).join('')}</div>`).join('')})()}</div>
+  <p class="small muted" style="margin-top:16px">Popis provjeren: prosinac 2026. Znate još neko mjesto ili nešto više ne vrijedi? Javite nam putem obrasca iznad.</p></div></section>`}
 function kMap(){const K=D.karta;const P=filt('');const c={};P.forEach(p=>c[p.zupanija]=(c[p.zupanija]||0)+1);const mx=Math.max(1,...Object.values(c));
   const nova=new Set(allRep().filter(p=>age(p.datum)<=3).map(p=>p.zupanija));
   const col=n=>!n?'#e9e2d3':`rgba(239,108,0,${0.25+0.75*n/mx})`;
@@ -770,7 +835,7 @@ const V={
   return `${akc?`<a class="bozbar" href="${GUMROAD}" target="_blank" rel="noopener"><span>🎄 Božićna akcija</span> Knjiga <b>AI i digitalne prijevare</b> uz kod <b>${AKCIJA.kod}</b> – 30 % popusta, poklon za cijelu obitelj <u>Pogledajte knjigu →</u></a>`:''}<section class="hero2"><div class="wrap">
    <div class="htxt"><h1>Uz kavu, po naški.</h1><p class="sub">Mobitel, internet i AI – sigurno.</p>
    <p class="lead">O tehnologiji i sigurnom snalaženju na mobitelu pišem onako kako razgovaram sa svojom mamom: polako, jednostavno i bez mudrovanja. Za vas i vaše najmilije, po naški.</p>
-      <div class="btns"><a class="btn" href="#kviz">Riješite kviz</a><a class="btn out" href="#klik-ili-trik">Pogledajte videe</a></div></div>
+      <div class="btns"><a class="btn" href="#kviz">Riješite kviz</a><a class="btn out" href="#klik-ili-trik">Pogledajte videa</a></div></div>
    <div class="hq"><div class="kar" id="kar" role="img" aria-label="Obitelj na različitim mjestima šalje si pitanja Klik ili trik i odgovore, svatko uz svoju šalicu kave."><div id="kscn"></div><canvas id="kveo"></canvas><svg class="kbubs" viewBox="0 0 360 230" aria-hidden="true"><g id="kdb" opacity="0"><rect id="kdbr" rx="10" height="24" y="0" fill="#fff" stroke="#13306b" stroke-width="2"/><path id="kdbt" d="" fill="#fff" stroke="#13306b" stroke-width="2"/><text id="kdbx" x="0" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#13306b" font-family="Fira Sans,sans-serif"></text></g><g id="kbub" opacity="0"><rect id="kbubr" rx="12" height="24" y="0"/><text id="kbubt" x="0" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Fira Sans,sans-serif"></text></g></svg></div><div class="kq" id="kq" hidden><canvas id="kqveo" aria-hidden="true"></canvas><div class="hero-q">${f?quizHTML(f,'h'):''}</div><p class="small" style="margin-top:12px;position:relative;z-index:1">Kviz dana. <a href="#kviz">Riješite cijeli kviz</a> · <button class="lnk" id="kreplay" type="button" style="padding:0;min-height:auto">Pogledajte ponovo</button></p></div><img class="kstk" src="img/klik-ili-trik.png" alt="Klik ili trik?"><div class="kdots" id="kdots"></div></div>
   </div></section>
   ${tickerHTML()}
@@ -779,7 +844,7 @@ const V={
     <a href="#kviz"><h3>Prepoznati prijevaru</h3><p>Kviz od 13 pitanja: stvarne vrste poruka, a vi odlučite – klik ili trik?</p></a>
     <a href="#savjeti"><h3>Upoznati AI</h3><p>Što je AI, koji odabrati i što mu nikad ne upisivati.</p></a>
     <a href="#obitelj"><h3>Zaštititi obitelj</h3><p>Lažni „unuk“ na telefonu, obiteljska lozinka i gdje učiti uživo.</p></a>
-    <a href="#pomoc"><h3>Prijaviti prijevaru</h3><p>Prave adrese i brojevi – i što napraviti odmah.</p></a>
+    <a href="#pomoc"><h3>Prijaviti prijevaru</h3><p>Adrese i brojevi – i što napraviti odmah.</p></a>
    </div></div></section>
   ${(()=>{const z=mojaZ();if(!z)return `<section style="padding-bottom:0"><div class="wrap"><div class="moja"><div><b>Što stiže ljudima u vašem kraju?</b><br>Pogledajte kartu prijevara i odaberite svoju županiju.</div><a class="btn out" href="#karta">Karta prijevara</a></div></div></section>`;
    const P=allRep().filter(p=>p.zupanija===z),n7=P.filter(p=>age(p.datum)<=7).length,n30=P.filter(p=>age(p.datum)<=30).length;
@@ -804,17 +869,17 @@ const V={
  kviz(){const P=quizList(),n=P.length;
   if(Q.i>=n){const r=Q.ok/n;return `<section><div class="wrap qwrap" style="text-align:center"><h2>Gotovo!</h2><div class="score">${Q.ok} / ${n}</div><p class="iztit">${titula(r)}</p>
    <p style="font-size:1.15em">${r>=.85?'Odlično! Teško vas je prevariti. Pošaljite kviz nekome kome bi dobro došao.':r>=.6?'Dobro! Nekoliko trikova vas je ipak zbunilo – baš zato vrijedi ponoviti.':'Prevaranti su vješti i nasjedaju i stručnjaci. Ponovite kviz za nekoliko dana – drugi put ide lakše.'}</p>
-   <div class="btns" style="justify-content:center;margin-top:22px"><button class="btn" data-restart>Ponovi kviz</button><a class="btn out" href="#klik-ili-trik">Pogledajte videe</a></div>
+   <div class="btns" style="justify-content:center;margin-top:22px"><button class="btn" data-restart>Ponovi kviz</button><a class="btn out" href="#klik-ili-trik">Pogledajte videa</a></div>
    ${izKraj(Q.ok,n)}
    <div class="card" style="margin-top:34px;text-align:left"><h3>Želite znati sve crvene zastavice?</h3><p style="margin-top:8px">U knjizi „AI i digitalne prijevare“ za svaku od 10 prijevara ima sve znakove, što napraviti korak po korak i podsjetnik za hladnjak.</p><p style="margin-top:12px"><a href="#vodic"><b>Više o knjizi</b></a></p></div></div></section>${nlBand()}`}
   const p=P[Q.i],last=Q.i===n-1;
   return `<section><div class="wrap qwrap"><h2 style="margin-bottom:6px">Kviz: Klik ili trik?</h2><p style="margin-bottom:22px">Neke poruke su prijevare, a neke sasvim obične. Možete li ih razlikovati?</p>${Q.i===0&&!Q.done[0]||IZ.kod?izStart():''}
    <div class="prog"><span>Pitanje ${Q.i+1} od ${n}</span><span>Točno: ${Q.ok}</span></div><div class="pbar"><i style="width:${Q.i/n*100}%"></i></div>
    <div class="hero-q" style="border:1px solid #d9dde6">${quizHTML(p,'k',`<button class="btn" data-next>${last?'Pogledajte rezultat':'Sljedeće pitanje'}</button>`)}</div></div></section>`},
- 'klik-ili-trik'(){return `<section><div class="wrap"><h2>Klik ili trik? – video serija</h2><p style="margin:10px 0 26px;max-width:700px">Kratki videi, minuta po epizodu. Pogledate poruku ili poziv, odlučite – klik ili trik? – i saznate po čemu se prepoznaje. Svaki tjedan nova epizoda.</p>
+ 'klik-ili-trik'(){return `<section><div class="wrap"><h2>Klik ili trik? – video serija</h2><p style="margin:10px 0 26px;max-width:700px">Kratka videa, minuta po epizodu. Pogledate poruku ili poziv, odlučite – klik ili trik? – i saznate po čemu se prepoznaje. Svaki tjedan nova epizoda.</p>
   <div class="pratite" style="margin-bottom:28px"><b>Pratite nas</b>${socAi()}</div>
   <div class="vids">${vidCards()}</div>
-  <p style="margin-top:28px">Radije sami? <a href="#kviz"><b>Riješite kviz</b></a></p></div></section>${nlBand()}`},
+  <p style="margin-top:28px">Radije sami? <a href="#kviz"><b>Riješite kviz</b></a></p></div></section>`},
  knjige(){const RV=D.recenzije||[];const rk=RV.length?`<section class="white"><div class="wrap"><h2 style="text-align:center">Što kažu čitatelji</h2><div class="rk" id="rk"><div class="rkt" id="rkt">${RV.map(r=>`<div class="rv"><p>„${esc(r.tekst)}“</p><div class="small" style="color:var(--green);font-weight:700;margin-top:10px">Kupac knjige</div></div>`).join('')}</div><button class="rkb l" data-rk="-1" aria-label="Prethodno mišljenje">‹</button><button class="rkb r" data-rk="1" aria-label="Sljedeće mišljenje">›</button><div class="rkd">${RV.map((_,j)=>`<span class="${j?'':'on'}"></span>`).join('')}</div></div></div></section>`:'';return `<section><div class="wrap"><h2>Knjige AI po naški</h2><p style="margin:10px 0 0;max-width:700px">Praktični vodiči velikim slovima, pisani jednostavno i bez mudrovanja. Čitaju se na mobitelu, tabletu i računalu.</p>
   <div class="books">${KNJIGE.map(bookHTML).join('')}</div></div></section>${rk}`},
  'u-vodicu'(){return V.vodic()},
@@ -837,11 +902,11 @@ const V={
    <div><span class="stamp">TRIK</span><h3>${esc(a.naslov)}</h3><p style="margin-top:6px">${esc(a.tekst)}</p><div class="sv"><b>Što napraviti:</b> ${esc(a.savjet)}</div>${a.link?`<p class="small" style="margin-top:8px"><a href="${esc(a.link)}" target="_blank" rel="noopener">Izvor: ${esc(a.izvor)}</a></p>`:''}</div>
    <div>${a.primjer?`<p class="small muted" style="margin-bottom:6px">Ovako to može izgledati (izmišljeni primjer):</p><div class="phone"><div class="bar"><span>‹</span>${esc(a.primjer.posiljatelj)}</div><div class="msgs"><div class="bub sms">${a.primjer.tekst}</div></div></div>`:''}</div></div>`;
   const dobro=g=>`<div class="alert2" style="grid-template-columns:1fr"><div><span class="stamp ok">SPRIJEČENO</span><p style="font-size:1.1em">${esc(g.tekst)}</p>${g.link?`<p class="small" style="margin-top:8px"><a href="${esc(g.link)}" target="_blank" rel="noopener">Pročitajte vijest</a></p>`:''}</div></div>`;
-  return `<section><div class="wrap"><div class="uhead"><img src="img/klik-ili-trik.png" alt=""><div><h2>Klik ili trik? Što se trenutno događa</h2><p style="margin-top:8px;max-width:680px">Nove prijevare s izvorom i savjetom što napraviti – i dobre vijesti o prijevarama koje su ljudi na vrijeme prepoznali.</p></div></div>
+  return `<section><div class="wrap"><div class="uhead"><img src="img/klik-ili-trik.png" alt=""><div><h2>Klik ili trik? Što se trenutno događa</h2><p style="margin-top:8px;max-width:680px">Nove prijevare s izvorom i savjetom što napraviti – i dobre vijesti o prijevarama koje su ljudi na vrijeme prepoznali.</p><p class="small muted" style="margin-top:6px">Ažurirano ${fmt(azurirano())} · dopunjujemo svaki tjedan</p></div></div>
   <div class="tabs2" style="margin-top:22px;flex-wrap:wrap"><button data-reg="hr" class="${t==='hr'?'on':''}">Hrvatska</button><button data-reg="svijet" class="${t==='svijet'?'on':''}">Iz svijeta</button><button data-reg="dobro" class="${t==='dobro'?'on':''}">Dobre vijesti</button></div>
   ${t==='dobro'?(G.map(dobro).join('')||'<p class="muted">Uskoro.</p>'):(U.filter(u=>(u.regija||'hr')===t).map(card).join('')||'<p class="muted">Uskoro.</p>')}
   <p style="margin-top:24px">Možete li sami prepoznati trik? <a href="#kviz"><b>Riješite kviz</b></a></p></div></section>`},
- obitelj(){const S=(D.savjeti||[]).filter(x=>x.rubrika==='obitelj');return `<section><div class="wrap"><h2>Za obitelj</h2><p style="margin:12px 0 0;max-width:720px">Kako zaštititi roditelje, bake i djedove – i gdje se može učiti uživo, uz nekoga strpljivog.</p></div></section>
+ obitelj(){const S=(D.savjeti||[]).filter(x=>x.rubrika==='obitelj');return `<section><div class="wrap"><h2>Za obitelj</h2><p style="margin:12px 0 0;max-width:720px">Kako zaštititi roditelje, bake i djedove – i gdje se može učiti uživo, uz nekoga strpljivog.</p><p style="margin-top:14px"><a class="btn out" href="#uciti">Karta: gdje učiti uživo</a></p></div></section>
   <section class="white" id="lazni-unuk"><div class="wrap det" style="align-items:start"><div>
    <h2>Zove „unuk“, „sin“ ili „kći“ – a nije on</h2>
    <p style="margin-top:12px;font-size:1.1em">Jedna od najčešćih prijevara: netko vas zove ili piše i predstavlja se kao vaše dijete ili unuk. U nevolji je i <b>hitno treba novac</b>.</p>
@@ -854,11 +919,8 @@ const V={
   <section><div class="wrap det" style="align-items:start"><div><h2>Ako je mama ili tata prevaren</h2>${S.filter(x=>x.id==='roditelj-prevaren').map(x=>`<p style="margin-top:12px">${esc(x.uvod)}</p>`).join('')}<p style="margin-top:14px"><a class="btn out" href="#savjet-roditelj-prevaren">Što napraviti</a></p><p style="margin-top:14px">Prevareni ste upravo sada? <a href="#pomoc"><b>Brojevi za hitne slučajeve</b></a></p></div>
    <div><h2>Kad su unuci na internetu</h2><p style="margin-top:12px">Djeca su na internetu sve ranije. Razgovarajte s njima bez prijetnji i zabrana, neka znaju da vam smiju reći ako ih netko uznemirava – i ne dijelite javno njihove slike bez pitanja roditelja.</p>
    <div class="card" style="margin-top:16px"><h3>Centar za sigurniji internet</h3><p style="margin-top:8px">Savjeti za roditelje, bake i djedove i besplatna linija za pomoć.</p><p style="margin-top:10px;font-size:1.4em;font-weight:900"><a href="tel:0800606606" style="text-decoration:none">0800 606 606</a></p><p style="margin-top:8px"><a href="https://www.csi.hr" target="_blank" rel="noopener">csi.hr</a></p></div></div></div></section>
-  <section class="white"><div class="wrap"><h2>Učiti uživo</h2><div class="grid g3" style="margin-top:22px">
-   <div class="card"><h3>Knjižnice</h3><p style="margin-top:8px">Gradske knjižnice sve češće drže predavanja i radionice za starije – od e-Građana do mobitela. Pitajte u svojoj knjižnici.</p></div>
-   <div class="card"><h3>Klubovi umirovljenika i policija</h3><p style="margin-top:8px">Policija u sklopu kampanje Web heroj drži predavanja o prijevarama u klubovima umirovljenika. Klub ih može pozvati.</p><p style="margin-top:8px"><a href="https://webheroj.hr" target="_blank" rel="noopener">webheroj.hr</a></p></div>
-   <div class="card"><h3>Centri i udruge u vašem gradu</h3><p style="margin-top:8px">Centri tehničke kulture, matice umirovljenika i udruge organiziraju digitalne radionice. U Rijeci, na primjer, program „Zlatni val“.</p></div>
-  </div></div></section>`},
+  <section class="white"><div class="wrap"><h2>Učiti uživo</h2><p style="margin-top:10px;max-width:700px">Knjižnice, klubovi umirovljenika, udruge i policija sve češće drže radionice i predavanja za starije. Pogledajte na karti što ima u vašoj županiji – ili javite mjesto koje znate.</p><p style="margin-top:16px"><a class="btn" href="#uciti">Otvorite kartu</a></p></div></section>`},
+ uciti(){return uciView()},
  karta(){const K=D.karta;if(!K)return'';if(!KF.init){KF.init=1;KF.z=mojaZ()}
   return `<section><div class="wrap"><h2>Što stiže ljudima u vašem kraju?</h2><p style="margin:10px 0 22px;max-width:700px">Na karti su upozorenja policije i poruke čitatelja koje smo provjerili. Dobili ste nešto sumnjivo? Pošaljite nam – pregledat ćemo i, ako pomaže drugima, dodati na kartu bez vaših podataka.</p>
   <div class="klbl">Kako je stiglo</div><div class="kbar"><button class="chip" data-kan="">Sve</button>${KAN.map(k=>`<button class="chip" data-kan="${esc(k)}">${esc(k)}</button>`).join('')}</div>
@@ -894,7 +956,7 @@ const V={
  preporuke(){const R=D.preporuke;if(!R)return'';const G=R.grupe||[{naslov:'',stavke:R.stavke||[]}];
   const it=x=>{const a=x.aff||'',l=a||x.link,ext=/^https?:/.test(l);return `<div class="card"><h3>${esc(x.naziv)}</h3><p style="margin-top:8px">${esc(x.opis)}</p><p class="small muted" style="margin-top:8px">${esc(x.cijena)}</p>
    <p style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn ${a?'':'out'}" href="${esc(l)}" ${ext?`target="_blank" rel="noopener${a?' sponsored':''}"`:''}>${ext?'Pogledajte':'Više'}</a>${a?'<span class="pill" style="margin:0">Partnerska poveznica</span>':''}</p></div>`};
-  return `<section><div class="wrap"><h2>Kako se zaštititi: što stvarno pomaže</h2><div class="disc">${esc(R.napomena)}</div>
+  return `<section><div class="wrap"><h2>Alati i postavke koje stvarno pomažu</h2><div class="disc">${esc(R.napomena)}</div>
   ${G.map(g=>`<h3 style="margin-top:34px;font-size:1.5em">${esc(g.naslov)}</h3>${g.uvod?`<p style="margin-top:6px;max-width:700px">${esc(g.uvod)}</p>`:''}<div class="grid g3" style="margin-top:16px">${g.stavke.map(it).join('')}</div>`).join('')}
   <p class="small muted" style="margin-top:34px">Proizvođači nam ne plaćaju da ih spomenemo. Imate dobro iskustvo s nečim što nije ovdje? Javite na kontakt@aiponaski.com.</p></div></section>`},
  vodic(){return `<section><div class="wrap det" style="align-items:center"><img src="img/vodic.jpg" alt="Naslovnica vodiča" style="max-width:400px;justify-self:center;border-radius:10px;box-shadow:0 20px 40px #0003"><div><div class="kick">E-knjiga</div><h2>AI i digitalne prijevare</h2><p style="margin-top:12px">Praktičan vodič za sigurno snalaženje na mobitelu i internetu. Velika slova, jasne upute, bez mudrovanja.</p>
@@ -925,7 +987,7 @@ const V={
    <aside class="omside">
     <div class="omcit">„Mama, ako netko žuri i traži novac – to je trik. Prvo popij kavu, pa me nazovi.“</div>
     <div class="card"><h3>Što možete naći kod mene</h3><ul class="omlist">
-     <li><a href="#klik-ili-trik">Klik ili trik? – videi i kviz</a></li><li><a href="#knjige">Knjige AI po naški</a></li><li><a href="#bilten">Tjedni bilten</a></li></ul></div>
+     <li><a href="#klik-ili-trik">Klik ili trik? – videa i kviz</a></li><li><a href="#knjige">Knjige AI po naški</a></li><li><a href="#bilten">Tjedni bilten</a></li></ul></div>
     <div class="card"><h3>Javite mi se</h3><p style="margin-top:6px">Pitanje, sumnjiva poruka ili prijedlog teme – pišite mi.</p><p style="margin-top:10px"><a class="btn" href="mailto:kontakt@aiponaski.com">kontakt@aiponaski.com</a></p></div>
    </aside></div>
  </div></section>`},
@@ -942,7 +1004,7 @@ document.addEventListener('submit',async e=>{const f=e.target;
     const n=quizList().length;const r=await izApi({akcija:'rezultat',kod:IZ.kod,igrac:i,ok:Q.ok,n});if(r){IZ.lista=r.lista;IZ.upisan=true}route();return}
 });
 setTimeout(izUcitaj,0);
-function route(){window._rt=Date.now();
+function route(){window._rt=Date.now();azurInfo();
   const h=(location.hash||'#pocetna').slice(1)||'pocetna';
   let html;
   if(h.startsWith('izazov-')){IZ.kod=h.slice(7);IZ.ime='';IZ.upisan=false;Q.i=0;Q.ok=0;Q.done={};try{localStorage.setItem('izKod',IZ.kod)}catch(e){}location.replace('#kviz');izUcitaj();return}
@@ -951,9 +1013,10 @@ function route(){window._rt=Date.now();
   else if(h.startsWith('pojam-')){html=V.rjecnik();setTimeout(()=>{const d=document.getElementById(h);d&&d.scrollIntoView()},30)}
   else if(h.startsWith('bilten-')){const b=(D.bilten||[]).find(x=>String(x.broj)===h.slice(7));html=b?biltenBroj(b):V.nema()}
   else html=(V[h]||V.nema)();
-  if(['kviz','klik-ili-trik','obitelj'].includes(h)||h.startsWith('prijevara-'))html=`<section class="kithead"><div class="wrap"><h2>Klik ili trik?</h2><p style="margin-top:8px;max-width:700px">Kratki videi, kviz i savjeti za obitelj – kako na vrijeme prepoznati trik.</p><nav class="kittabs" aria-label="Klik ili trik?">${[['klik-ili-trik','Videi'],['kviz','Kviz'],['obitelj','Za obitelj']].map(([k,l])=>`<a href="#${k}" class="${h===k||(k==='kviz'&&h.startsWith('prijevara-'))?'on':''}">${l}</a>`).join('')}</nav></div></section>`+html;
+  if(['preporuke','obitelj','uciti'].includes(h))html=`<section class="kithead"><div class="wrap"><h2>Kako se zaštititi</h2><p style="margin-top:8px;max-width:700px">Alati i postavke koje stvarno pomažu, savjeti za obitelj i gdje učiti uživo.</p><nav class="kittabs" aria-label="Kako se zaštititi">${[['preporuke','Alati i postavke'],['obitelj','Za obitelj'],['uciti','Učiti uživo']].map(([k,l])=>`<a href="#${k}" class="${h===k?'on':''}">${l}</a>`).join('')}</nav></div></section>`+html;
+  if(['kviz','klik-ili-trik'].includes(h)||h.startsWith('prijevara-'))html=`<section class="kithead"><div class="wrap"><h2 class="kith"><img src="img/klik-ili-trik.png" alt="">Klik ili trik?</h2><p style="margin-top:8px;max-width:700px">Kratka videa i kviz – kako na vrijeme prepoznati trik. Igrajte i s obitelji i prijateljima.</p><nav class="kittabs" aria-label="Klik ili trik?">${[['klik-ili-trik','Videa'],['kviz','Kviz']].map(([k,l])=>`<a href="#${k}" class="${h===k||(k==='kviz'&&h.startsWith('prijevara-'))?'on':''}">${l}</a>`).join('')}</nav></div></section>`+html;
   app.innerHTML=html;
-  document.querySelectorAll('nav.main a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.classList.toggle('on',h===t||(t==='klik-ili-trik'&&(h==='kviz'||h==='obitelj'||h.startsWith('prijevara-')))||(t==='savjeti'&&h.startsWith('savjet-'))||(t==='knjige'&&(h==='vodic'||h==='u-vodicu'))||(t==='bilten'&&h.startsWith('bilten-'))||(t==='rjecnik'&&h.startsWith('pojam-')))});
+  document.querySelectorAll('nav.main a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.classList.toggle('on',h===t||(t==='klik-ili-trik'&&(h==='kviz'||h.startsWith('prijevara-')))||(t==='preporuke'&&(h==='obitelj'||h==='uciti'))||(t==='savjeti'&&h.startsWith('savjet-'))||(t==='knjige'&&(h==='vodic'||h==='u-vodicu'))||(t==='bilten'&&h.startsWith('bilten-'))||(t==='rjecnik'&&h.startsWith('pojam-')))});
   $('#nav').classList.remove('open');
   window.scrollTo(0,0);
   pageVeil(h);
@@ -1099,7 +1162,7 @@ const zaStolom=()=>{const fc=(gl,dx)=>`<circle cx="${-9+dx}" cy="2" r="2.6" fill
  const room=`<rect width="360" height="230" fill="#fdf6ec"/><rect x="138" y="14" width="84" height="60" fill="#eaf3fb" stroke="${O}" stroke-width="3"/><path d="M180 14v60M138 44h84" stroke="${O}" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${146+i*13}" cy="${22+(i*17)%46}" r="2" fill="#fff"/>`).join('')}<path d="M14 24q34 18 68 0M278 24q34 18 68 0" fill="none" stroke="#2f5d3a" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<circle cx="${22+i*13}" cy="${29+Math.round(8-Math.abs(2-i)*3)}" r="3.5" fill="${i%2?'#ef6c00':'#ffcc80'}"/><circle cx="${286+i*13}" cy="${29+Math.round(8-Math.abs(2-i)*3)}" r="3.5" fill="${i%2?'#ffcc80':'#ef6c00'}"/>`).join('')}`;
  const tbl=`<defs><pattern id="kg2" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fffaf5"/><rect width="7" height="14" fill="#ef6c00" opacity=".1"/><rect width="14" height="7" fill="#ef6c00" opacity=".1"/></pattern></defs><rect x="104" y="196" width="7" height="34" fill="${O}"/><rect x="249" y="196" width="7" height="34" fill="${O}"/><path d="M110 160h140l14 12H96z" fill="url(#kg2)" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><path d="M96 172h168v22${'q-7 6-14 0'.repeat(12)}z" fill="url(#kg2)" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>`;
  return room+`<g transform="translate(100 88)"><circle r="17" fill="none" stroke="#2f5d3a" stroke-width="9"/><circle r="17" fill="none" stroke="#3e6b4a" stroke-width="4" stroke-dasharray="3 5"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${Math.round(17*Math.cos(i*1.05))}" cy="${Math.round(17*Math.sin(i*1.05))}" r="2.6" fill="${i%2?'#ef6c00':'#c62828'}"/>`).join('')}<path d="M-6 14l6 8l6-8l-6 3z" fill="#c62828"/></g><g transform="translate(258 66)"><rect x="-16" y="-12" width="32" height="26" fill="#fff" stroke="#8a5a3c" stroke-width="3"/><path d="M-13 10l9-10l6 6l5-5l7 9z" fill="#8fb6ef"/><circle cx="7" cy="-4" r="3" fill="#ffcc80"/></g><g transform="translate(58 128) scale(.78)">${baka}</g><g transform="translate(286 138) scale(.66)">${unuk}</g><g transform="translate(336 142) scale(.62)">${unuka}</g>`+tbl+`<g transform="translate(173 166)"><ellipse cx="0" cy="3" rx="16" ry="4.5" fill="#fff" stroke="${O}" stroke-width="2"/><circle cx="-7" cy="0" r="4.5" fill="#c08a64" stroke="#8a5a3c" stroke-width="1"/><circle cx="3" cy="-1" r="4.5" fill="#d9a066" stroke="#8a5a3c" stroke-width="1"/><path d="M10 -5l1.6 3.2h3.4l-2.7 2l1 3.3l-3.3-2l-3.3 2l1-3.3l-2.7-2h3.4z" fill="#f2b705" stroke="#8a5a3c" stroke-width=".8"/><circle cx="-2" cy="-5" r="4" fill="#c08a64" stroke="#8a5a3c" stroke-width="1"/><circle cx="-8" cy="-1" r=".9" fill="#5c3a1e"/><circle cx="2" cy="-2" r=".9" fill="#5c3a1e"/><circle cx="-2" cy="-6" r=".9" fill="#5c3a1e"/></g><g transform="translate(140 152) scale(.66)">${c1}</g><g transform="translate(206 154) scale(.6)">${c2}</g><g transform="translate(234 156) scale(.58)">${c3}</g>`};
-const DLG=[[58,'Ha! Pobijedio sam te u kvizu!',286],[18,'Ali ovaj tjedan sam ja Lisica!',58],[46,'A ja Sokolovo oko – 5 od 5!',336],[18,'Nova runda? Idemo!',58]];
+const DLG=[[58,'Ha! Pobijedio sam te u kvizu!',286],[18,'Ali ovaj tjedan sam ja Lukava lisica!',58],[46,'A ja Oko sokolovo – sve točno!',336],[18,'Nova runda? Idemo!',58]];
 const akc=new Date()<=new Date(AKCIJA.do+'T23:59:59');
 const kugle=()=>[[294,22,'#ffffff'],[312,44,'#ef6c00'],[330,16,'#ffcc80'],[346,36,'#8fb6ef']].map(([x,l,c])=>`<path d="M${x} 0v${l}" stroke="#ffcc80" stroke-width="1"/><circle cx="${x}" cy="${l+6}" r="6" fill="${c}"/><rect x="${x-2}" y="${l-1}" width="4" height="3" fill="#d6d6d6"/><circle cx="${x-2}" cy="${l+4}" r="1.6" fill="#fff" opacity=".7"/>`).join('');
 const promo=()=>`<a class="kpromo" href="${GUMROAD}" target="_blank" rel="noopener" aria-label="Pogledajte knjigu AI i digitalne prijevare">${akc?`<svg viewBox="284 0 72 64" class="kugle" aria-hidden="true">${kugle()}</svg>`:''}<img src="img/vodic.jpg" alt=""><span class="kpt">${akc?'<span class="kpa">Božićna akcija</span>':''}<b>Knjiga za cijelu obitelj</b>${akc?`<span class="kpk">Kod: ${AKCIJA.kod}</span>`:''}<span class="kpb">Pogledajte knjigu</span></span></a>`;
@@ -1172,6 +1235,9 @@ function startRibbon(){cancelAnimationFrame(ribRAF);const cv=document.getElement
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.getElementById('rib')&&!still){cancelAnimationFrame(ribRAF);ribRAF=requestAnimationFrame(draw)}})}
 
 app.addEventListener('submit',async e=>{
+  if(e.target.id==='uForm'){e.preventDefault();const f=e.target,msg=document.getElementById('uMsg'),btn=f.querySelector('button[type=submit]');btn.disabled=true;msg.textContent='Šaljem…';
+    try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;f.reset();msg.textContent='Hvala! Provjerit ćemo podatke i dodati mjesto na kartu.'}
+    catch(x){msg.textContent='Slanje će raditi kad stranica bude na aiponaski.com.'}btn.disabled=false;return}
   if(e.target.id!=='repForm')return;e.preventDefault();const f=e.target,msg=document.getElementById('repMsg'),btn=f.querySelector('button[type=submit]');
   btn.disabled=true;msg.textContent='Šaljem…';
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
@@ -1190,7 +1256,8 @@ app.addEventListener('input',e=>{if(e.target.id!=='rq')return;const q=e.target.v
   app.querySelectorAll('.pojam').forEach(d=>{const ok=!q||d.dataset.t.includes(q);d.style.display=ok?'':'none';if(ok)n++});$('#rnone').style.display=n?'none':'block'});
 app.addEventListener('click',e=>{const a=e.target.closest('a[data-slovo]');if(!a)return;e.preventDefault();const q=$('#rq');if(q&&q.value){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}))}
   const d=app.querySelector(`.pojam[data-l="${a.dataset.slovo}"]`);d&&d.scrollIntoView({behavior:'smooth'})});
-app.addEventListener('change',e=>{if(e.target.id==='kzSel'){KF.z=e.target.value;kUpd()}});
+app.addEventListener('change',e=>{if(e.target.id==='kzSel'){KF.z=e.target.value;kUpd()}if(e.target.id==='uzSel'){UF.z=e.target.value;uUpd()}});
+app.addEventListener('click',e=>{const p=e.target.closest('path[data-uz]');if(p){UF.z=UF.z===p.dataset.uz?'':p.dataset.uz;uUpd()}});
 load().then(route);
 }
 </script>
