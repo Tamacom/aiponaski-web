@@ -6,7 +6,11 @@
   "tekst": "Više od trećine prijava odnosi se na lažne poruke (phishing). Kruže poruke koje oponašaju sustav e-Građani i državne institucije, a sve je više poruka s preuzetih WhatsApp računa.",
   "savjet": "Na e-Građane se prijavljujte samo upisivanjem adrese gov.hr, nikad preko poveznice iz poruke.",
   "link": "https://www.cert.hr",
-  "regija": "hr"
+  "regija": "hr",
+  "primjer": {
+   "posiljatelj": "e-Građani",
+   "tekst": "Poštovani, Vaš e-Građani račun bit će zaključan. Potvrdite identitet: <u>e-gradjani-provjera.com</u>"
+  }
  },
  {
   "datum": "2026-03-05",
@@ -15,7 +19,11 @@
   "tekst": "Prevaranti se telefonom i preko aplikacija predstavljaju kao posrednici, brokeri, stručnjaci za kripto ulaganja ili predstavnici financijskih institucija i nagovaraju na uplate.",
   "savjet": "Ulaganje nikad na temelju poziva ili oglasa. Provjerite na hanfa.hr smije li netko uopće nuditi ulaganja.",
   "link": "https://webheroj.hr",
-  "regija": "hr"
+  "regija": "hr",
+  "primjer": {
+   "posiljatelj": "📞 Poziv · nepoznat broj",
+   "tekst": "„Dobar dan, zovem iz investicijske tvrtke. Uz samo 250 € ulaganja u kripto već za mjesec dana možete zaraditi dvostruko. Instalirat ću vam aplikaciju da vam pomognem.“"
+  }
  },
  {
   "datum": "",
@@ -24,7 +32,11 @@
   "tekst": "Kruže poruke u ime MUP-a koje traže uplatu za navodni prometni prekršaj ili tvrde da je protiv vas pokrenut postupak.",
   "savjet": "Policija ne naplaćuje kazne preko poveznice u SMS-u. Poruku obrišite, ne otvarajte privitke i ništa ne plaćajte.",
   "link": "https://mup.gov.hr",
-  "regija": "hr"
+  "regija": "hr",
+  "primjer": {
+   "posiljatelj": "MUP",
+   "tekst": "Imate neplaćenu prometnu kaznu od 45 €. Platite danas da izbjegnete sudski postupak: <u>mup-kazne.info</u>"
+  }
  },
  {
   "regija": "svijet",
@@ -33,7 +45,11 @@
   "naslov": "Lažni glasovi i lica sada ciljaju obične ljude",
   "tekst": "Interpol je pokrenuo kampanju o „deepfake“ prijevarama: umjetnom inteligencijom lažiraju se glas i lice prijatelja, kolega i članova obitelji – za lažna ulaganja, lažne ljubavi i ucjene.",
   "savjet": "Ako vas poznati glas ili lice traži novac, prekinite i nazovite tu osobu na broj koji već imate. Pomaže i obiteljska lozinka.",
-  "link": "https://www.interpol.int"
+  "link": "https://www.interpol.int",
+  "primjer": {
+   "posiljatelj": "📞 Poziv · „Sin“",
+   "tekst": "„Mama, ja sam! Imao sam nesreću, ne mogu sad pričati. Hitno mi pošalji novac, objasnit ću ti poslije.“"
+  }
  },
  {
   "regija": "svijet",

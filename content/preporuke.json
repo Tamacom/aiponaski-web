@@ -1,10 +1,20 @@
 {
- "napomena":"Neke poveznice na ovoj stranici mogu biti partnerske: ako kupite preko njih, AI po naški dobiva malu proviziju, a vi ne plaćate ništa više. Preporučujemo samo ono što bismo dali i svojoj mami.",
- "stavke":[
-  {"kategorija":"Besplatno – najvažnije","naziv":"Provjera u dva koraka u WhatsAppu i Viberu","opis":"Najbolja zaštita od krađe računa preko koda iz SMS-a. Uključite je zajedno s nekim od svojih – traje dvije minute.","cijena":"Besplatno","link":"https://faq.whatsapp.com","partnerska":false},
-  {"kategorija":"Besplatno – najvažnije","naziv":"Obiteljska lozinka","opis":"Jedna tajna riječ koju zna samo obitelj. Ne košta ništa, a štiti od lažnih poziva „djece“ i lažnih glasova.","cijena":"Besplatno","link":"#savjet-obiteljska-lozinka","partnerska":false},
-  {"kategorija":"Zaštita uređaja","naziv":"Antivirusna zaštita (npr. ESET)","opis":"Štiti računalo i mobitel od zlonamjernih programa i opasnih stranica. Ne štiti od prijevara u kojima sami predate podatke – za to su ovdje crvene zastavice.","cijena":"Godišnja pretplata","link":"https://www.eset.com/hr/","partnerska":false},
-  {"kategorija":"Jednostavni mobiteli","naziv":"Mobiteli za starije (npr. Doro)","opis":"Velike tipke, glasan zvuk i tipka za pomoć koja šalje poruku obitelji. Za one kojima je običan pametni telefon previše.","cijena":"Ovisi o modelu","link":"https://www.doro.com","partnerska":false},
-  {"kategorija":"Naši vodiči","naziv":"Vodič „AI i digitalne prijevare“","opis":"E-knjiga velikim slovima: prvi koraci s AI-jem, deset najčešćih prijevara i podsjetnik za hladnjak. Jedna kupnja – za vas i još dvoje.","cijena":"E-knjiga","link":"GUMROAD","partnerska":false}
+ "napomena":"Neke poveznice na ovoj stranici su partnerske i jasno su označene. Ako kupite preko njih, AI po naški dobiva malu proviziju, a vi ne plaćate ništa više. Preporučujemo samo ono što bismo dali i svojoj mami – i uvijek prvo kažemo što je besplatno.",
+ "grupe":[
+  {"naslov":"Besplatno i najvažnije","uvod":"Prije nego što išta kupite – ovo ne košta ništa, a štiti najviše.","stavke":[
+   {"naziv":"Provjera u dva koraka u WhatsAppu i Viberu","opis":"Najbolja zaštita od krađe računa preko koda iz SMS-a. Uključite je zajedno s nekim od svojih – traje dvije minute.","cijena":"Besplatno","link":"https://faq.whatsapp.com","aff":""},
+   {"naziv":"Obiteljska lozinka","opis":"Jedna tajna riječ koju zna samo obitelj. Štiti od lažnih poziva „djece“ i lažnih glasova.","cijena":"Besplatno","link":"#savjet-obiteljska-lozinka","aff":""},
+   {"naziv":"Bitwarden – besplatni upravitelj lozinki","opis":"Pamti sve lozinke umjesto vas, a vi pamtite samo jednu. Besplatna verzija je dovoljna za jednu osobu.","cijena":"Besplatno","link":"https://bitwarden.com","aff":""}
+  ]},
+  {"naslov":"Zaštita mobitela i računala","uvod":"Antivirus štiti od opasnih programa i stranica. Ne štiti od prijevara u kojima sami predate podatke – za to su crvene zastavice.","stavke":[
+   {"naziv":"ESET zaštita","opis":"Europski proizvođač, ima hrvatsku stranicu i podršku. Jedna pretplata za mobitel i računalo.","cijena":"Godišnja pretplata","link":"https://www.eset.com/hr/","aff":""},
+   {"naziv":"NordPass – upravitelj lozinki","opis":"Za one kojima besplatni Bitwarden nije dovoljno jednostavan. Javlja i ako je neka vaša lozinka procurila.","cijena":"Godišnja pretplata","link":"https://nordpass.com","aff":""}
+  ]},
+  {"naslov":"Jednostavniji mobiteli i oprema","uvod":"Za one kojima je običan pametni telefon previše.","stavke":[
+   {"naziv":"Mobiteli za starije (npr. Doro, Emporia)","opis":"Velike tipke, glasan zvuk i tipka za pomoć koja šalje poruku obitelji.","cijena":"Ovisi o modelu","link":"https://www.doro.com","aff":""}
+  ]},
+  {"naslov":"Naše knjige","uvod":"","stavke":[
+   {"naziv":"„AI i digitalne prijevare“","opis":"E-knjiga velikim slovima: prvi koraci s AI-jem, deset najčešćih prijevara i podsjetnik za hladnjak. Jedna kupnja – za vas i još dvoje.","cijena":"E-knjiga","link":"#vodic","aff":""}
+  ]}
  ]
 }
