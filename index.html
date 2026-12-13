@@ -386,6 +386,25 @@ ul.check li{padding-left:22px}ul.check li:before{content:"";width:10px;height:3p
 .stol{position:absolute;left:0;right:0;bottom:0;height:70px;border-top:1px solid #f3dcc6;background:repeating-linear-gradient(90deg,rgba(239,108,0,.07) 0 16px,transparent 16px 32px),repeating-linear-gradient(0deg,rgba(239,108,0,.07) 0 16px,transparent 16px 32px),#fffaf5}
 .scena{position:absolute;bottom:0;left:calc(58% - 118px);width:320px;height:190px}
 @media(max-width:900px){.hero2{padding-top:318px;padding-bottom:56px}.ribbon{inset:0 0 auto 0!important;height:290px!important}.scena{left:calc(50% - 103px);width:280px;height:166px;bottom:0}}
+.hero2{padding:56px 0 64px!important}
+.hq{position:relative}
+.kar{position:relative;border-radius:24px;overflow:hidden;background:#fff;aspect-ratio:360/230;transition:opacity .8s;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.kq{position:relative;animation:kqin .9s ease}.kq[hidden]{display:none}.kq .hero-q{position:relative;z-index:1;background:#fff;border:1px solid #d9dde6;box-shadow:0 24px 60px #13306b26}
+.kq .hero-q .qt{padding:0 64px 0 0;text-align:left}
+#kqveo{position:absolute;left:-30%;right:-30%;top:-25%;bottom:-12%;width:160%;height:137%;z-index:0;pointer-events:none}
+@keyframes kqin{from{opacity:0;transform:translateY(12px)}}
+#kscn{transition:opacity .5s;height:100%}#kscn svg{width:100%;height:100%}
+#kveo,.kbubs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kstk{position:absolute;width:96px;right:-18px;top:-40px;z-index:3;transform:rotate(10deg);z-index:2;filter:drop-shadow(0 4px 8px #0003)}
+.kpromo{display:flex;align-items:center;gap:6%;height:100%;background:var(--navy);color:#fff;text-decoration:none;padding:4% 6%;position:relative}
+.kpromo img{height:86%;transform:rotate(-4deg);border-radius:3px;box-shadow:0 8px 20px #0006;position:relative;z-index:1}
+.kpromo .kpt{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.kpromo b{font-family:Poppins,sans-serif;font-size:clamp(18px,2.2vw,24px);line-height:1.15}
+.kpa{color:#ffcc80;font-size:.85em}.kpk{border:2px dashed #ffcc80;color:#ffcc80;font-weight:800;border-radius:6px;padding:4px 10px;align-self:flex-start}
+.kpb{background:var(--orange);font-weight:800;border-radius:6px;padding:8px 14px;align-self:flex-start}
+.kpromo:hover .kpb{filter:brightness(1.1)}
+#kscn .kugle{position:absolute;right:2%;top:0;width:20%;height:auto}
+@media(max-width:900px){.hero2{padding-top:36px!important}.kstk{width:76px;right:-6px;top:-30px}.hq{margin-top:20px}}
 @keyframes tick{to{transform:translateX(-50%)}}
 .ticker a.t-dobro b{color:#a5d6a7}.ticker a.t-dobro:before{background:#66bb6a}.ticker a.t-knjiga b{color:#ffcc80}.ticker a.t-savjet b{color:#90caf9}.ticker a.t-savjet:before{background:#90caf9}.ticker a.t-upozorenje b{color:#ffab91}.ticker a.t-novo b{color:#fff}.ticker .tkin{animation-duration:150s}
 @media (prefers-reduced-motion:reduce){.ticker .tk{overflow-x:auto}}
@@ -564,7 +583,7 @@ function kSum(){const P=filt(KF.z),n=P.length,v=mode(P.map(p=>p.vrsta&&p.vrsta!=
   ${KF.z?`<div class="btns" style="margin-top:12px">${mz===KF.z?`<span class="small" style="font-weight:700;color:var(--green);align-self:center">Ovo je vaša županija</span>`:`<button class="btn out" data-moja="${esc(KF.z)}">Ovo je moja županija</button>`}<button class="lnk" data-kz="">Cijela Hrvatska</button></div>`:`<p class="small muted" style="margin-top:8px">Kliknite županiju na karti ili je odaberite gore.</p>`}</div>`}
 function kList(){const P=filt(KF.z),I=D.isto||{},M=istoMine();if(!P.length)return'';
   return `<h3 style="margin-top:30px">${KF.z?'Slučajevi: '+esc(KF.z):'Slučajevi po županijama'}</h3>${P.map(p=>{const q=p.vrsta&&quizId(p.vrsta),n=I[p.id]||0,mine=M.includes(p.id);
-  return `<div class="alert"><div><div class="d">${fmt(p.datum)}</div><div class="small muted">${esc(p.zupanija)} · ${esc(p.kanal)}</div></div><div><span class="tag">${p.tip==='policija'?'Upozorenje policije':'Prijava čitatelja'}</span><p>${esc(p.poruka)}</p>
+  return `<div class="alert"><div><div class="d">${fmt(p.datum)}</div><div class="small muted">${esc(p.zupanija)} · ${esc(p.kanal)}</div></div><div><span class="tag">${p.tip==='policija'?'Upozorenje policije':'Iskustvo čitatelja'}</span><p>${esc(p.poruka)}</p>
   ${p.tip==='citatelj'&&p.vrsta&&p.vrsta!=='Ne znam'?`<p class="small muted" style="margin-top:6px">Vrsta: ${esc(p.vrsta)}</p>`:''}
   ${q?`<p class="small" style="margin-top:6px"><a href="#prijevara-${q}"><b>Riješite primjer ove prijevare</b></a></p>`:''}
   ${p.link?`<p class="small" style="margin-top:6px"><a href="${esc(p.link)}" target="_blank" rel="noopener">Izvor: ${esc(p.izvor)}</a></p>`:''}
@@ -595,21 +614,11 @@ const V={
  pocetna(){
   const P=quizList().filter(p=>!p.tocno);const f=P[Math.floor(Date.now()/864e5)%Math.max(P.length,1)];const U=D.upozorenja||[];
   const S=(D.savjeti||[]).filter(x=>x.rubrika!=='obitelj').slice(0,3);
-  return `<section class="hero2"><div class="ribbon" aria-hidden="true"><svg class="scena" viewBox="0 0 320 190" aria-hidden="true"><defs><pattern id="gh" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fffaf5"/><rect width="8" height="16" fill="#ef6c00" opacity=".09"/><rect width="16" height="8" fill="#ef6c00" opacity=".09"/></pattern></defs>
-<rect x="26" y="146" width="9" height="42" rx="2" fill="#13306b"/><rect x="285" y="146" width="9" height="42" rx="2" fill="#13306b"/>
-<path d="M44 92 L276 92 L310 122 L10 122 Z" fill="url(#gh)" stroke="#13306b" stroke-width="3" stroke-linejoin="round"/>
-<path d="M10 122 L310 122 L310 148 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 q-10 9 -20 0 Z" fill="url(#gh)" stroke="#13306b" stroke-width="3" stroke-linejoin="round"/>
-<ellipse cx="118" cy="112" rx="66" ry="11" fill="#fff" stroke="#13306b" stroke-width="4"/><ellipse cx="118" cy="111" rx="40" ry="6" fill="none" stroke="#13306b" stroke-width="2" opacity=".35"/>
-<path d="M74 50h88v30a32 32 0 0 1-32 32h-24a32 32 0 0 1-32-32z" fill="#fdf3e6" stroke="#13306b" stroke-width="4" stroke-linejoin="round"/>
-<path d="M162 60h6a14 14 0 0 1 0 28h-9" fill="none" stroke="#13306b" stroke-width="4"/>
-<path d="M82 76h72" stroke="#ef6c00" stroke-width="5" stroke-linecap="round"/>
-<ellipse id="kafa" cx="118" cy="50" rx="44" ry="8" fill="#8a5a3c" stroke="#13306b" stroke-width="4"/>
-<g transform="rotate(-10 238 78)"><rect x="214" y="36" width="48" height="82" rx="8" fill="#1d4e9e"/><rect x="219" y="44" width="38" height="66" rx="4" fill="#fff"/><rect x="219" y="50" width="38" height="8" fill="#ef6c00"/>
-<text x="238" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#13306b" font-family="Fira Sans,sans-serif">KVIZ</text><rect x="225" y="86" width="26" height="4" rx="2" fill="#cfd6e4"/><rect x="225" y="94" width="20" height="4" rx="2" fill="#cfd6e4"/></g></svg><canvas id="rib"></canvas></div><div class="wrap">
+  return `<section class="hero2"><div class="wrap">
    <div class="htxt"><h1>Uz kavu, po naški.</h1><p class="sub">Mobitel, internet i AI – sigurno.</p>
    <p class="lead">O tehnologiji i sigurnom snalaženju na mobitelu pišem onako kako razgovaram sa svojom mamom: polako, jednostavno i bez mudrovanja. Za vas i vaše najmilije, po naški.</p>
       <div class="btns"><a class="btn" href="#kviz">Riješite kviz</a><a class="btn out" href="#klik-ili-trik">Pogledajte videe</a></div></div>
-   <div class="hq">${f?`<div class="hero-q">${quizHTML(f,'h')}</div>`:''}<p class="small muted" style="margin-top:10px">Kviz dana. <a href="#kviz">Riješite cijeli kviz</a></p></div>
+   <div class="hq"><div class="kar" id="kar" role="img" aria-label="Obitelj na različitim mjestima šalje si pitanja Klik ili trik i odgovore, svatko uz svoju šalicu kave."><div id="kscn"></div><canvas id="kveo"></canvas><svg class="kbubs" viewBox="0 0 360 230" aria-hidden="true"><g id="kdb" opacity="0"><rect id="kdbr" rx="10" height="24" y="0" fill="#fff" stroke="#13306b" stroke-width="2"/><path id="kdbt" d="" fill="#fff" stroke="#13306b" stroke-width="2"/><text id="kdbx" x="0" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#13306b" font-family="Fira Sans,sans-serif"></text></g><g id="kbub" opacity="0"><rect id="kbubr" rx="12" height="24" y="0"/><text id="kbubt" x="0" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Fira Sans,sans-serif"></text></g></svg></div><div class="kq" id="kq" hidden><canvas id="kqveo" aria-hidden="true"></canvas><div class="hero-q">${f?quizHTML(f,'h'):''}</div><p class="small" style="margin-top:12px;position:relative;z-index:1">Kviz dana. <a href="#kviz">Riješite cijeli kviz</a> · <button class="lnk" id="kreplay" type="button" style="padding:0;min-height:auto">Pogledajte ponovo</button></p></div><img class="kstk" src="img/klik-ili-trik.png" alt="Klik ili trik?"></div>
   </div></section>
   ${tickerHTML()}
   <section class="white" id="krenimo"><div class="wrap"><h2>Odakle želite krenuti?</h2>
@@ -695,13 +704,13 @@ const V={
    <div class="card"><h3>Centri i udruge u vašem gradu</h3><p style="margin-top:8px">Centri tehničke kulture, matice umirovljenika i udruge organiziraju digitalne radionice. U Rijeci, na primjer, program „Zlatni val“.</p></div>
   </div></div></section>`},
  karta(){const K=D.karta;if(!K)return'';if(!KF.init){KF.init=1;KF.z=mojaZ()}
-  return `<section><div class="wrap"><h2>Što stiže ljudima u vašem kraju?</h2><p style="margin:10px 0 22px;max-width:700px">Dobili ste sumnjivu poruku ili poziv? Prijavite je ovdje i upozorite susjede. Prijava se odmah pojavi na karti i u popisu ispod nje.</p>
+  return `<section><div class="wrap"><h2>Što stiže ljudima u vašem kraju?</h2><p style="margin:10px 0 22px;max-width:700px">Dobili ste sumnjivu poruku ili poziv? Podijelite je ovdje i upozorite susjede – pojavi se odmah na karti i u popisu ispod nje. <b>Ovo nije službena prijava policiji.</b></p>
   <div class="klbl">Kako je stiglo</div><div class="kbar"><button class="chip" data-kan="">Sve</button>${KAN.map(k=>`<button class="chip" data-kan="${esc(k)}">${esc(k)}</button>`).join('')}</div>
   <div class="klbl">Kada</div><div class="kbar"><button class="chip" data-dana="7">Zadnjih 7 dana</button><button class="chip" data-dana="30">Zadnjih 30 dana</button><button class="chip" data-dana="0">Sve</button></div>
   <div class="mapwrap" style="margin-top:18px"><div><label class="klbl" for="kzSel" style="display:block">Županija</label><select id="kzSel" class="kz"><option value="">Cijela Hrvatska</option>${K.z.map(z=>z.n).sort((a,b)=>a.localeCompare(b,'hr')).map(n=>`<option>${esc(n)}</option>`).join('')}</select>
    <div class="card" style="padding:14px"><div id="kmap"></div><div class="legend"><span><i style="background:#e9e2d3"></i>Nema prijava</span><span><i style="background:rgba(239,108,0,.45)"></i>Nekoliko</span><span><i style="background:#ef6c00"></i>Najviše</span><span>Pulsira: nova prijava u zadnja 3 dana</span></div>
    <p class="small muted" style="margin-top:8px">Na karti su javna upozorenja policijskih uprava iz 2026. i prijave čitatelja.</p></div></div>
-  <div><div id="ksum"></div><div class="card" style="background:#fff"><h3>Prijavite sumnjivu poruku</h3>
+  <div><div id="ksum"></div><div class="card" style="background:#fff"><h3>Upozorite susjede</h3><p class="small" style="margin-top:6px;background:#fff3e0;border-radius:4px;padding:8px 10px">Ovo <b>nije službena prijava</b>. Poruka se objavi samo ovdje, na karti AI po naški. Ako želite službeno prijaviti prijevaru, nazovite policiju <a href="tel:192"><b>192</b></a> ili pogledajte <a href="#pomoc"><b>gdje prijaviti</b></a>.</p>
   <form id="repForm" class="rep"><input type="hidden" name="form-name" value="prijava-prijevare">
    <label>Županija<select name="zupanija" required><option value="">Odaberite…</option>${K.z.map(z=>z.n).sort((a,b)=>a.localeCompare(b,'hr')).map(n=>`<option ${n===KF.z?'selected':''}>${esc(n)}</option>`).join('')}<option>Inozemstvo</option></select></label>
    <label>Kako je stiglo?<select name="kanal" required><option value="">Odaberite…</option>${KAN.map(k=>`<option>${esc(k)}</option>`).join('')}</select></label>
@@ -710,7 +719,7 @@ const V={
    <label class="chk"><input type="checkbox" name="suglasnost" required> Pristajem da se prijava, bez osobnih podataka, objavi na karti.</label>
    <input name="bot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
    <p class="small muted" style="margin-top:10px">Brojeve telefona, kartica i kodove, poveznice i e-mail adrese stranica sama uklanja prije objave.</p>
-   <button class="btn" type="submit">Pošalji prijavu</button><p class="small" id="repMsg" style="margin-top:8px"></p></form></div>
+   <button class="btn" type="submit">Objavi na karti</button><p class="small" id="repMsg" style="margin-top:8px"></p></form></div>
    <p class="small muted" style="margin-top:12px">Ako ste već platili ili dali podatke, ovo nije dovoljno – <a href="#pomoc">odmah nazovite banku i policiju</a>.</p></div></div>
   <div id="klist"></div></div></section>
   <section class="white"><div class="wrap grid g2" style="gap:48px;align-items:start">
@@ -753,11 +762,12 @@ function route(){window._rt=Date.now();
   document.querySelectorAll('nav.main a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.classList.toggle('on',h===t||(t==='kviz'&&h.startsWith('prijevara-'))||(t==='savjeti'&&h.startsWith('savjet-'))||(t==='knjige'&&(h==='vodic'||h==='u-vodicu'))||(t==='bilten'&&h.startsWith('bilten-'))||(t==='rjecnik'&&h.startsWith('pojam-')))});
   $('#nav').classList.remove('open');
   window.scrollTo(0,0);
-  if(h==='pocetna')startRibbon();
+  if(h==='pocetna')startKar();
   if(h==='karta'){kUpd();growBars()}
   if(h==='u-vodicu')setTimeout(()=>{const e=document.getElementById('primjer');e&&e.scrollIntoView()},30);
 }
 window.addEventListener('hashchange',route);
+document.querySelector('header .logo').addEventListener('click',e=>{if((location.hash||'#pocetna')==='#pocetna'){e.preventDefault();route()}});
 
 /* bilten Tjedno po naški (Netlify Forms) */
 async function nlSubmit(f,msg){
@@ -787,6 +797,120 @@ addEventListener('scroll',()=>{if(!popShown&&Date.now()-(window._rt||0)>3000&&sc
 
 /* vrpca koja teče (početna) */
 let ribRAF=0;
+/* karusel na naslovnici: obitelj na različitim mjestima, svatko sa svojom šalicom */
+const AKCIJA={kod:'BOZIC',do:'2027-01-06'};
+let karRAF=0,kqRAF=0;
+function startKqVeil(){cancelAnimationFrame(kqRAF);const cv=document.getElementById('kqveo');if(!cv)return;const ctx=cv.getContext('2d');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const B=[{c:'#13306b',w:.16,a:.45,f:1.1,s:.9,p:0},{c:'#1d4e9e',w:.13,a:.45,f:1.4,s:.7,p:2},{c:'#8fb6ef',w:.2,a:.55,f:.9,s:1.1,p:4},{c:'#ffcc80',w:.1,a:.75,f:1.2,s:1,p:1},{c:'#ef6c00',w:.035,a:.9,f:1.3,s:1.3,p:3}];
+ let W=0,H=0;
+ function draw(t){if(!cv.isConnected||cv.closest('[hidden]'))return;if(cv.clientWidth!==W||cv.clientHeight!==H){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+  ctx.clearRect(0,0,W,H);const T=t/1000,cx=W*.4,base=H,S=W*.62;
+  B.forEach(b=>{const gr=ctx.createLinearGradient(0,0,0,base);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.22,b.c);gr.addColorStop(.92,b.c);gr.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gr;ctx.globalAlpha=b.a;
+   const u=y=>1-y/base,xf=(y,o)=>cx+(Math.sin((base-y)/H*Math.PI*2*b.f-T*.8*b.s+b.p+o)*S*.24+Math.sin((base-y)/H*Math.PI*.8-T*.4*b.s+b.p)*S*.1)*(.25+u(y)*.75),wd=y=>S*b.w*(.5+u(y)*1.6);
+   ctx.beginPath();for(let y=base;y>=0;y-=6)ctx.lineTo(xf(y,0)-wd(y)/2,y);for(let y=0;y<=base;y+=6)ctx.lineTo(xf(y,.5)+wd(y)/2,y);ctx.closePath();ctx.fill()});
+  ctx.globalAlpha=1;if(!still)kqRAF=requestAnimationFrame(draw)}
+ kqRAF=requestAnimationFrame(draw)}
+function startKar(){cancelAnimationFrame(karRAF);const kar=document.getElementById('kar');if(!kar)return;
+const SK='#f2c9a0',Dk='#222',O='#13306b';
+const face=gl=>`<circle cx="-9" cy="2" r="2.6" fill="${Dk}"/><circle cx="9" cy="2" r="2.6" fill="${Dk}"/>${gl?`<circle cx="-9" cy="2" r="7" fill="none" stroke="${Dk}" stroke-width="2.5"/><circle cx="9" cy="2" r="7" fill="none" stroke="${Dk}" stroke-width="2.5"/><path d="M-2 2h4" stroke="${Dk}" stroke-width="2.5"/>`:''}<circle cx="-17" cy="12" r="4.5" fill="#f3a6a6"/><circle cx="17" cy="12" r="4.5" fill="#f3a6a6"/><path d="M-7 15q7 6 14 0" fill="none" stroke="${Dk}" stroke-width="2.5" stroke-linecap="round"/>`;
+const P={
+ djed:`<path d="M-38 100c0-40 16-64 38-64s38 24 38 64z" fill="#3e6fb0"/><circle r="26" fill="${SK}"/><circle cx="-24" cy="-4" r="9" fill="#d6d6d6"/><circle cx="24" cy="-4" r="9" fill="#d6d6d6"/>${face(1)}<path d="M-10 10q10-6 20 0" fill="#d6d6d6"/>`,
+ mama:`<path d="M-28 -6a28 28 0 0 1 56 0v34h-56z" fill="#8b4a1f"/><path d="M-38 100c0-40 16-64 38-64s38 24 38 64z" fill="#e07b3e"/><circle r="26" fill="${SK}"/><path d="M-26 -4a26 26 0 0 1 52 0z" fill="#8b4a1f"/>${face(0)}`,
+ tata:`<path d="M-38 100c0-40 16-64 38-64s38 24 38 64z" fill="#2e7d32"/><circle r="26" fill="${SK}"/><path d="M-26 -6a26 26 0 0 1 52 0z" fill="#5c3a1e"/>${face(0)}`,
+ unuk:`<path d="M-38 100c0-40 16-64 38-64s38 24 38 64z" fill="#2a8f86"/><circle r="26" fill="${SK}"/><path d="M-27 -2a27 27 0 0 1 54 0l-6-4c-10-10-32-10-42 0z" fill="#222"/><path d="M-30 0a30 30 0 0 1 60 0" fill="none" stroke="#ef6c00" stroke-width="4"/><rect x="-33" y="-4" width="8" height="14" rx="3" fill="#ef6c00"/><rect x="25" y="-4" width="8" height="14" rx="3" fill="#ef6c00"/>${face(0)}`,
+ sin:`<path d="M-34 100c0-40 14-64 34-64s34 24 34 64z" fill="#7f77dd"/><path d="M-22 44l10 56M22 44l-10 56" stroke="#ef6c00" stroke-width="6"/><circle r="26" fill="${SK}"/><path d="M-26 -6a26 26 0 0 1 52 0z" fill="#c62828"/><path d="M20 -8h16a4 4 0 0 1 0 6h-18z" fill="#c62828"/>${face(0)}`,
+ mala:`<path d="M-34 100c0-40 14-64 34-64s34 24 34 64z" fill="#f2b705"/><circle r="26" fill="${SK}"/><path d="M-26 -4a26 26 0 0 1 52 0z" fill="#e0b060"/><circle cx="-30" cy="0" r="7" fill="#e0b060"/><circle cx="30" cy="0" r="7" fill="#e0b060"/>${face(0)}`
+};
+const CUP={
+ djed:id=>`<ellipse cx="0" cy="20" rx="24" ry="5" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M-14 2h28v8a12 12 0 0 1-12 10h-4a12 12 0 0 1-12-10z" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M-13 6h26" stroke="#1d4e9e" stroke-width="2"/><path d="M14 5h3a5 5 0 0 1 0 10h-4" fill="none" stroke="${O}" stroke-width="2.5"/><ellipse id="${id}" cx="0" cy="2" rx="14" ry="3.2" fill="#8a5a3c" stroke="${O}" stroke-width="2.5"/>`,
+ mama:id=>`<rect x="-13" y="-6" width="26" height="30" rx="4" fill="#ef6c00" stroke="${O}" stroke-width="2.5"/><path d="M-13 6h26" stroke="#fff" stroke-width="3" opacity=".8"/><path d="M13 2h4a6 6 0 0 1 0 14h-4" fill="none" stroke="${O}" stroke-width="2.5"/><ellipse id="${id}" cx="0" cy="-6" rx="13" ry="3" fill="#8a5a3c" stroke="${O}" stroke-width="2.5"/>`,
+ tata:id=>`<rect x="-14" y="-8" width="28" height="32" rx="5" fill="#1d4e9e" stroke="${O}" stroke-width="2.5"/><circle cx="0" cy="9" r="5" fill="#fff"/><path d="M14 0h5a6 6 0 0 1 0 16h-5" fill="none" stroke="${O}" stroke-width="2.5"/><ellipse id="${id}" cx="0" cy="-8" rx="14" ry="3" fill="#8a5a3c" stroke="${O}" stroke-width="2.5"/>`,
+ unuk:id=>`<path d="M-12 -4h24l-3 28h-18z" fill="#fff" stroke="${O}" stroke-width="2.5"/><rect x="-11" y="6" width="22" height="9" fill="#2a8f86"/><rect x="-14" y="-9" width="28" height="6" rx="2" fill="#5e5e5e" stroke="${O}" stroke-width="2"/><ellipse id="${id}" cx="4" cy="-9" rx="3" ry="1.5" fill="#5e5e5e"/>`,
+ sin:id=>`<rect x="-12" y="-2" width="24" height="24" rx="5" fill="#7f77dd" stroke="${O}" stroke-width="2.5"/><path d="M0 4l2 4h4l-3 3l1 4l-4-2l-4 2l1-4l-3-3h4z" fill="#ffcc80"/><path d="M12 3h3a5 5 0 0 1 0 10h-3" fill="none" stroke="${O}" stroke-width="2.5"/><ellipse id="${id}" cx="0" cy="-2" rx="12" ry="2.8" fill="#c08a64" stroke="${O}" stroke-width="2.5"/>`,
+ mala:id=>`<rect x="-11" y="0" width="22" height="22" rx="6" fill="#fff" stroke="${O}" stroke-width="2.5"/><circle cx="-4" cy="9" r="2.5" fill="#e0559c"/><circle cx="5" cy="15" r="2.5" fill="#f2b705"/><circle cx="4" cy="6" r="2" fill="#5b8fe0"/><path d="M11 5h3a5 5 0 0 1 0 10h-3" fill="none" stroke="${O}" stroke-width="2.5"/><ellipse id="${id}" cx="0" cy="0" rx="11" ry="2.6" fill="#c08a64" stroke="${O}" stroke-width="2.5"/>`
+};
+const BG={
+ more:(x,w)=>`<rect x="${x}" y="0" width="${w}" height="230" fill="#eaf3fb"/><rect x="${x}" y="104" width="${w}" height="70" fill="#5b8fe0"/><path d="M${x+w*.45} 104c${w*.12}-14 ${w*.3}-16 ${w*.55}-6v6z" fill="#8fb6ef"/><circle cx="${x+6}" cy="-4" r="28" fill="#5f8f3e"/>${[0,1,2,3,4].map(i=>`<circle cx="${x+8+i*11}" cy="${8+(i%2)*10}" r="6" fill="${i%2?'#d6338a':'#e0559c'}"/>`).join('')}`,
+ gk:(x,w)=>`<rect x="${x}" y="0" width="${w}" height="230" fill="#eef3f6"/><path d="M${x} 110l${w*.25}-46l${w*.22}30l${w*.25}-40l${w*.28}56v70h-${w}z" fill="#9db0cf"/><path d="M${x} 134c${w*.3}-22 ${w*.6}-22 ${w} -6v50h-${w}z" fill="#4f7f5a"/>${[.1,.26,.74,.9].map(f=>`<path d="M${x+w*f} 92l10 30h-20z" fill="#2f5d3a"/><path d="M${x+w*f} 106l12 30h-24z" fill="#2f5d3a"/>`).join('')}`,
+ grad:(x,w)=>`<rect x="${x}" y="0" width="${w}" height="230" fill="#f1f4fa"/>${[[.02,60,.2],[.24,44,.16],[.42,74,.14],[.58,50,.2],[.8,66,.2]].map(([f,h,ww])=>`<rect x="${x+w*f}" y="${172-h-30}" width="${w*ww}" height="${h+30}" fill="#c9d3e6"/><rect x="${x+w*f+6}" y="${172-h-20}" width="6" height="8" fill="#fff"/><rect x="${x+w*f+16}" y="${172-h-20}" width="6" height="8" fill="#ffcc80"/>`).join('')}`,
+ kuca:(x,w)=>`<rect x="${x}" y="0" width="${w}" height="230" fill="#fdf6ec"/><rect x="${x+w*.38}" y="18" width="${w*.24}" height="76" fill="#eaf3fb" stroke="${O}" stroke-width="3"/><path d="M${x+w*.5} 18v76M${x+w*.38} 56h${w*.24}" stroke="${O}" stroke-width="2"/>${[0,1,2,3,4,5,6].map(i=>`<circle cx="${x+w*.4+i*12}" cy="${28+(i*17)%50}" r="2" fill="#fff"/>`).join('')}<path d="M${x+14} 26q34 18 68 0M${x+w-82} 26q34 18 68 0" fill="none" stroke="#2f5d3a" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<circle cx="${x+22+i*13}" cy="${31+Math.round(8-Math.abs(2-i)*3)}" r="3.5" fill="${i%2?'#ef6c00':'#ffcc80'}"/><circle cx="${x+w-74+i*13}" cy="${31+Math.round(8-Math.abs(2-i)*3)}" r="3.5" fill="${i%2?'#ffcc80':'#ef6c00'}"/>`).join('')}<path d="M${x+w-40} 80l22 70h-44z" fill="#2f5d3a"/><path d="M${x+w-40} 62l16 44h-32z" fill="#3e6b4a"/><path d="M${x+w-40} 54l3 6h6l-5 4l2 6l-6-4l-6 4l2-6l-5-4h6z" fill="#ffcc80"/>${[[-50,110,'#ef6c00'],[-30,124,'#8fb6ef'],[-44,138,'#ffcc80'],[-34,96,'#fff']].map(([dx,y,c])=>`<circle cx="${x+w+dx}" cy="${y}" r="3.5" fill="${c}"/>`).join('')}`,
+ skola:(x,w)=>`<rect x="${x}" y="0" width="${w}" height="230" fill="#fbf4e4"/><rect x="${x+w*.12}" y="26" width="${w*.76}" height="60" rx="3" fill="#2f5d3a" stroke="#8a5a3c" stroke-width="5"/><text x="${x+w*.22}" y="54" font-size="15" style="fill:#fff" font-family="sans-serif">ABC</text><text x="${x+w*.5}" y="74" font-size="12" style="fill:#fff" font-family="sans-serif">2+2=4</text><rect x="${x+w*.12}" y="96" width="${w*.76}" height="4" fill="#8a5a3c"/>`
+};
+const TP={more:['<rect width="24" height="10" fill="#fffdf8"/><rect width="4" height="10" fill="#1d4e9e" opacity=".5"/>',24,10],gk:['<rect width="14" height="14" fill="#fff"/><rect width="7" height="14" fill="#c62828" opacity=".14"/><rect width="14" height="7" fill="#c62828" opacity=".14"/>',14,14],grad:['<rect width="10" height="10" fill="#fdf3e6"/>',10,10],skola:['<rect width="12" height="12" fill="#e8c9a0"/><path d="M0 6h12" stroke="#c9a578" stroke-width="1"/>',12,12],kuca:['<rect width="16" height="16" fill="#fffaf5"/><rect width="8" height="16" fill="#ef6c00" opacity=".09"/><rect width="16" height="8" fill="#ef6c00" opacity=".09"/>',16,16]};
+const tab=(id,b,x,w)=>`<defs><pattern id="${id}" width="${TP[b][1]}" height="${TP[b][2]}" patternUnits="userSpaceOnUse">${TP[b][0]}</pattern></defs><rect x="${x}" y="172" width="${w}" height="58" fill="url(#${id})"/><path d="M${x} 172h${w}" stroke="${O}" stroke-width="2.5"/>`;
+const pill=(x,cap)=>`<rect x="${x+6}" y="206" width="${cap.length*5.8+14}" height="18" rx="9" fill="#fff" opacity=".92"/><text x="${x+13}" y="219" font-size="10" style="fill:${O}" font-family="Fira Sans,sans-serif">${cap}</text>`;
+const W=360,H=230,half=180;
+const small=k=>k==='mala'||k==='sin';
+const side=(k,b,cap,x,n)=>`<defs><clipPath id="kc${n}"><rect x="${x}" y="0" width="${half}" height="${H}"/></clipPath></defs><g clip-path="url(#kc${n})">${BG[b](x,half)}<g transform="translate(${x+90} ${small(k)?136:128}) scale(${small(k)?.85:1})">${P[k]}</g>${tab('kt'+n,b,x,half)}<g transform="translate(${x+(x?54:126)} 158)">${CUP[k]('kk'+n)}</g>${pill(x,cap)}</g>`;
+const divider=`<path d="M180 0v${H}" stroke="${O}" stroke-width="4"/><path d="M180 0v${H}" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6"/>`;
+const zajedno=()=>{const strips=[['more',0,120],['gk',120,60],['skola',180,60],['grad',240,120]];
+ const ppl=[['djed',30,'more'],['tata',90,'more'],['mala',150,'gk'],['sin',210,'skola'],['mama',270,'grad'],['unuk',330,'grad']];
+ return strips.map(([b,x,w],n)=>`<defs><clipPath id="kz${n}"><rect x="${x}" y="0" width="${w}" height="${H}"/></clipPath></defs><g clip-path="url(#kz${n})">${BG[b](x,w)}</g>`).join('')+
+ strips.slice(1).map(([,x])=>`<path d="M${x} 0v172" stroke="${O}" stroke-width="3"/><path d="M${x} 0v172" stroke="#fff" stroke-width="1" stroke-dasharray="5 5"/>`).join('')+
+ ppl.map(([k,x])=>`<g transform="translate(${x} ${small(k)?140:132}) scale(${small(k)?.56:.64})">${P[k]}</g>`).join('')+tab('ktz','kuca',0,W)+
+ ppl.map(([k,x],j)=>`<g transform="translate(${x+17} 164) scale(.7)">${CUP[k]('kk'+j)}</g>`).join('')+
+ `<rect x="82" y="196" width="196" height="26" rx="13" fill="${O}"/><text x="180" y="213" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff" font-family="Fira Sans,sans-serif">Sa svih strana – uvijek zajedno</text>`};
+const zaStolom=()=>{const fc=(gl,dx)=>`<circle cx="${-9+dx}" cy="2" r="2.6" fill="${Dk}"/><circle cx="${9+dx}" cy="2" r="2.6" fill="${Dk}"/>${gl?`<circle cx="${-9+dx}" cy="2" r="7" fill="none" stroke="${Dk}" stroke-width="2.5"/><circle cx="${9+dx}" cy="2" r="7" fill="none" stroke="${Dk}" stroke-width="2.5"/><path d="M${-2+dx} 2h4" stroke="${Dk}" stroke-width="2.5"/>`:''}<circle cx="${-17+dx}" cy="12" r="4.5" fill="#f3a6a6"/><circle cx="${17+dx}" cy="12" r="4.5" fill="#f3a6a6"/><path d="M${-8+dx} 14q8 8 16 0" fill="none" stroke="${Dk}" stroke-width="2.5" stroke-linecap="round"/>`;
+ const ph=dx=>`<g transform="translate(${dx} 54) rotate(${dx>0?-12:12})"><rect x="-10" y="-17" width="20" height="34" rx="4" fill="#1d4e9e"/><rect x="-7" y="-13" width="14" height="26" rx="2" fill="#fff"/><rect x="-7" y="-10" width="14" height="4" fill="#ef6c00"/><rect x="-5" y="-2" width="10" height="2.5" fill="#cfd6e4"/><rect x="-5" y="3" width="8" height="2.5" fill="#cfd6e4"/></g><circle cx="${dx-10}" cy="60" r="6" fill="${SK}"/><circle cx="${dx+10}" cy="60" r="6" fill="${SK}"/>`;
+ const baka=`<path d="M-38 100c0-40 16-64 38-64s38 24 38 64z" fill="#b65c9e"/><circle r="26" fill="${SK}"/><path d="M-26 -4a26 26 0 0 1 52 0z" fill="#d6d6d6"/><circle cx="-14" cy="-26" r="10" fill="#d6d6d6"/>${fc(1,5)}${ph(10)}`;
+ const unuk=`<path d="M-34 100c0-40 14-64 34-64s34 24 34 64z" fill="#7f77dd"/><circle r="26" fill="${SK}"/><path d="M-26 -6a26 26 0 0 1 52 0z" fill="#c62828"/><path d="M-20 -8h-16a4 4 0 0 0 0 6h18z" fill="#c62828"/>${fc(0,-5)}${ph(-10)}`;
+ const unuka=`<path d="M-34 100c0-40 14-64 34-64s34 24 34 64z" fill="#f2b705"/><circle r="26" fill="${SK}"/><path d="M-26 -4a26 26 0 0 1 52 0z" fill="#e0b060"/><circle cx="-30" cy="0" r="7" fill="#e0b060"/><circle cx="30" cy="0" r="7" fill="#e0b060"/>${fc(0,-5)}${ph(-10)}`;
+ const c1=`<ellipse cx="0" cy="20" rx="22" ry="5" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M-14 2h28v8a12 12 0 0 1-12 10h-4a12 12 0 0 1-12-10z" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M-13 6h26" stroke="#b65c9e" stroke-width="2"/><path d="M14 5h3a5 5 0 0 1 0 10h-4" fill="none" stroke="${O}" stroke-width="2.5"/><ellipse id="kk0" cx="0" cy="2" rx="14" ry="3.2" fill="#8a5a3c" stroke="${O}" stroke-width="2.5"/>`;
+ const c2=`<rect x="-12" y="-2" width="24" height="24" rx="5" fill="#7f77dd" stroke="${O}" stroke-width="2.5"/><path d="M0 4l2 4h4l-3 3l1 4l-4-2l-4 2l1-4l-3-3h4z" fill="#ffcc80"/><path d="M-12 3h-3a5 5 0 0 0 0 10h3" fill="none" stroke="${O}" stroke-width="2.5"/><ellipse id="kk1" cx="0" cy="-2" rx="12" ry="2.8" fill="#c08a64" stroke="${O}" stroke-width="2.5"/>`;
+ const c3=`<rect x="-11" y="0" width="22" height="22" rx="6" fill="#fff" stroke="${O}" stroke-width="2.5"/><circle cx="-4" cy="9" r="2.5" fill="#e0559c"/><circle cx="5" cy="15" r="2.5" fill="#f2b705"/><circle cx="4" cy="6" r="2" fill="#5b8fe0"/><path d="M-11 5h-3a5 5 0 0 0 0 10h3" fill="none" stroke="${O}" stroke-width="2.5"/><ellipse id="kk2" cx="0" cy="0" rx="11" ry="2.6" fill="#c08a64" stroke="${O}" stroke-width="2.5"/>`;
+ const room=`<rect width="360" height="230" fill="#fdf6ec"/><rect x="138" y="14" width="84" height="60" fill="#eaf3fb" stroke="${O}" stroke-width="3"/><path d="M180 14v60M138 44h84" stroke="${O}" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${146+i*13}" cy="${22+(i*17)%46}" r="2" fill="#fff"/>`).join('')}<path d="M14 24q34 18 68 0M278 24q34 18 68 0" fill="none" stroke="#2f5d3a" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<circle cx="${22+i*13}" cy="${29+Math.round(8-Math.abs(2-i)*3)}" r="3.5" fill="${i%2?'#ef6c00':'#ffcc80'}"/><circle cx="${286+i*13}" cy="${29+Math.round(8-Math.abs(2-i)*3)}" r="3.5" fill="${i%2?'#ffcc80':'#ef6c00'}"/>`).join('')}`;
+ const tbl=`<defs><pattern id="kg2" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fffaf5"/><rect width="7" height="14" fill="#ef6c00" opacity=".1"/><rect width="14" height="7" fill="#ef6c00" opacity=".1"/></pattern></defs><rect x="104" y="196" width="7" height="34" fill="${O}"/><rect x="249" y="196" width="7" height="34" fill="${O}"/><path d="M110 160h140l14 12H96z" fill="url(#kg2)" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><path d="M96 172h168v22${'q-7 6-14 0'.repeat(12)}z" fill="url(#kg2)" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ return room+`<g transform="translate(100 88)"><circle r="17" fill="none" stroke="#2f5d3a" stroke-width="9"/><circle r="17" fill="none" stroke="#3e6b4a" stroke-width="4" stroke-dasharray="3 5"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${Math.round(17*Math.cos(i*1.05))}" cy="${Math.round(17*Math.sin(i*1.05))}" r="2.6" fill="${i%2?'#ef6c00':'#c62828'}"/>`).join('')}<path d="M-6 14l6 8l6-8l-6 3z" fill="#c62828"/></g><g transform="translate(258 66)"><rect x="-16" y="-12" width="32" height="26" fill="#fff" stroke="#8a5a3c" stroke-width="3"/><path d="M-13 10l9-10l6 6l5-5l7 9z" fill="#8fb6ef"/><circle cx="7" cy="-4" r="3" fill="#ffcc80"/></g><g transform="translate(58 128) scale(.78)">${baka}</g><g transform="translate(286 138) scale(.66)">${unuk}</g><g transform="translate(336 142) scale(.62)">${unuka}</g>`+tbl+`<g transform="translate(173 166)"><ellipse cx="0" cy="3" rx="16" ry="4.5" fill="#fff" stroke="${O}" stroke-width="2"/><circle cx="-7" cy="0" r="4.5" fill="#c08a64" stroke="#8a5a3c" stroke-width="1"/><circle cx="3" cy="-1" r="4.5" fill="#d9a066" stroke="#8a5a3c" stroke-width="1"/><path d="M10 -5l1.6 3.2h3.4l-2.7 2l1 3.3l-3.3-2l-3.3 2l1-3.3l-2.7-2h3.4z" fill="#f2b705" stroke="#8a5a3c" stroke-width=".8"/><circle cx="-2" cy="-5" r="4" fill="#c08a64" stroke="#8a5a3c" stroke-width="1"/><circle cx="-8" cy="-1" r=".9" fill="#5c3a1e"/><circle cx="2" cy="-2" r=".9" fill="#5c3a1e"/><circle cx="-2" cy="-6" r=".9" fill="#5c3a1e"/></g><g transform="translate(140 152) scale(.66)">${c1}</g><g transform="translate(206 154) scale(.6)">${c2}</g><g transform="translate(234 156) scale(.58)">${c3}</g>`};
+const DLG=[[58,'Ha! Pobijedio sam te u kvizu!',286],[18,'Ali ovaj tjedan sam ja Lisica!',58],[46,'A ja Sokolovo oko – 5 od 5!',336],[18,'Nova runda? Idemo!',58]];
+const akc=new Date()<=new Date(AKCIJA.do+'T23:59:59');
+const kugle=()=>[[294,22,'#ffffff'],[312,44,'#ef6c00'],[330,16,'#ffcc80'],[346,36,'#8fb6ef']].map(([x,l,c])=>`<path d="M${x} 0v${l}" stroke="#ffcc80" stroke-width="1"/><circle cx="${x}" cy="${l+6}" r="6" fill="${c}"/><rect x="${x-2}" y="${l-1}" width="4" height="3" fill="#d6d6d6"/><circle cx="${x-2}" cy="${l+4}" r="1.6" fill="#fff" opacity=".7"/>`).join('');
+const promo=()=>`<a class="kpromo" href="${GUMROAD}" target="_blank" rel="noopener" aria-label="Pogledajte knjigu AI i digitalne prijevare">${akc?`<svg viewBox="284 0 72 64" class="kugle" aria-hidden="true">${kugle()}</svg>`:''}<img src="img/vodic.jpg" alt=""><span class="kpt">${akc?'<span class="kpa">Božićna akcija</span>':''}<b>Knjiga za cijelu obitelj</b>${akc?`<span class="kpk">Kod: ${AKCIJA.kod}</span>`:''}<span class="kpb">Pogledajte knjigu</span></span></a>`;
+const S=[
+ {svg:()=>side('djed','more','Djed · Lošinj',0,0)+side('unuk','grad','Unuk · Zagreb',180,1)+divider,q:'Stigao paket?',a:'Trik! Ne klikaj.',from:'L',n:2},
+ {svg:()=>side('sin','skola','Sin · u školi',0,0)+side('tata','more','Tata · Split',180,1)+divider,q:'Besplatni skinovi za igru?',a:'Trik! Ne daj lozinku.',from:'L',n:2},
+ {svg:()=>side('mala','gk','Kći · Fužine',0,0)+side('mama','grad','Mama · Rijeka',180,1)+divider,q:'Osvojila sam mobitel!',a:'Trik! Ne upisuj ništa.',from:'L',n:2},
+ {svg:zajedno,n:6},
+ {svg:zaStolom,n:3,dlg:DLG},
+ {html:promo,n:0}
+];
+const scn=document.getElementById('kscn'),cv=document.getElementById('kveo'),ctx=cv.getContext('2d'),bg=document.getElementById('kbub'),br=document.getElementById('kbubr'),bt=document.getElementById('kbubt');
+const kdb=document.getElementById('kdb'),kdbr=document.getElementById('kdbr'),kdbt=document.getElementById('kdbt'),kdbx=document.getElementById('kdbx');
+function say(d,op){const [y,t,sx]=d;const w=t.length*5.7+24;const x=Math.max(w/2+4,Math.min(356-w/2,sx));kdbx.textContent=t;kdbr.setAttribute('width',w);kdbr.setAttribute('x',-w/2);kdbt.setAttribute('d',`M${sx-x-6} 23l6 10l6-10`);kdb.setAttribute('transform',`translate(${x} ${y})`);kdb.setAttribute('opacity',op)}
+let i=0,t0=performance.now(),busy=false,paused=false,cw=0,ch=0,last=performance.now();
+kar.onmouseenter=()=>paused=true;kar.onmouseleave=()=>paused=false;
+function render(){const s=S[i];scn.innerHTML=s.html?s.html():`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block" aria-hidden="true">${s.svg()}</svg>`;t0=performance.now()}
+function bubble(txt,col,x,y,op){const w=txt.length*6+26;bt.textContent=txt;br.setAttribute('width',w);br.setAttribute('x',-w/2);br.setAttribute('fill',col);bg.setAttribute('transform',`translate(${Math.max(w/2+4,Math.min(W-w/2-4,x))} ${y})`);bg.setAttribute('opacity',op)}
+const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+const B=[{c:'#ffffff',w:.06,a:.85,f:1.1,s:.9,p:0},{c:'#8fb6ef',w:.05,a:.6,f:1.4,s:.7,p:2},{c:'#ffcc80',w:.035,a:.8,f:1.2,s:1,p:1},{c:'#ef6c00',w:.012,a:.9,f:1.3,s:1.3,p:3}];
+function veil(T,cx,base,ph,sc){const hgt=ch*.38*sc,top=base-hgt;B.forEach(b=>{const gr=ctx.createLinearGradient(0,top,0,base);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,b.c);gr.addColorStop(1,b.c);ctx.fillStyle=gr;ctx.globalAlpha=b.a;
+ const u=y=>(base-y)/hgt,xf=(y,o)=>cx+(Math.sin((base-y)/hgt*Math.PI*2.2*b.f-T*1.6*b.s+b.p+ph+o)*cw*.045*sc)*u(y),wd=y=>cw*b.w*sc*(.06+u(y)*1.5);
+ ctx.beginPath();ctx.moveTo(cx,base);for(let y=base;y>=top;y-=3)ctx.lineTo(xf(y,0)-wd(y)/2,y);for(let y=top;y<=base;y+=3)ctx.lineTo(xf(y,.5)+wd(y)/2,y);ctx.closePath();ctx.fill()});ctx.globalAlpha=1}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function next(){scn.style.opacity=0;bubble('','#000',0,0,0);kdb.setAttribute('opacity',0);
+ if(i===S.length-1){setTimeout(()=>{kar.hidden=true;const q=document.getElementById('kq');if(q){q.hidden=false;startKqVeil()}cancelAnimationFrame(karRAF)},500);return}
+ setTimeout(()=>{i=(i+1)%S.length;render();scn.style.opacity=1;busy=false},500)}
+const rp=document.getElementById('kreplay');if(rp)rp.onclick=()=>{document.getElementById('kq').hidden=true;cancelAnimationFrame(kqRAF);kar.hidden=false;i=0;busy=false;render();scn.style.opacity=1;last=performance.now();karRAF=requestAnimationFrame(frame)};
+function frame(now){if(!kar.isConnected)return;const dt=now-last;last=now;if(paused)t0+=dt;
+ if(cv.clientWidth!==cw||cv.clientHeight!==ch){const d=Math.min(2,devicePixelRatio||1);cw=cv.clientWidth;ch=cv.clientHeight;cv.width=cw*d;cv.height=ch*d;ctx.setTransform(d,0,0,d,0,0)}
+ ctx.clearRect(0,0,cw,ch);const c=cv.getBoundingClientRect(),T=now/1000,s=S[i];
+ if(!busy)for(let j=0;j<s.n;j++){const e=document.getElementById('kk'+j);if(!e)continue;const r=e.getBoundingClientRect();veil(T,r.left+r.width/2-c.left,r.top+r.height/2-c.top,j*1.7,s.dlg?.7:s.n>2?.42:1)}
+ const t=now-t0,dur=s.q?8400:s.dlg?s.dlg.length*2600+400:(s.html?7000:6000);
+ if(s.dlg&&!busy){const n=Math.min(s.dlg.length-1,Math.floor(t/2600)),lt=t-n*2600;say(s.dlg[n],lt<250?lt/250:lt>2300?Math.max(0,(2600-lt)/300):1)}
+ if(s.q&&!busy){const fromL=s.from==='L',xa=fromL?90:270,xb=fromL?270:90;
+  if(t<800)bubble('','#000',xa,28,0);
+  else if(t<3200){const u=ease(Math.min(1,(t-800)/2000));bubble(s.q,'#ef6c00',xa+(xb-xa)*u,28,Math.min(1,(t-800)/300))}
+  else if(t<3800)bubble(s.q,'#ef6c00',xb,28,1-(t-3200)/600);
+  else if(t<6400){const u=ease(Math.min(1,(t-3800)/2000));bubble(s.a,'#1d4e9e',xb+(xa-xb)*u,56,Math.min(1,(t-3800)/300))}
+  else bubble(s.a,'#1d4e9e',xa,56,1)}
+ if(t>dur&&!busy&&!still){busy=true;next()}
+ if(!still&&!document.hidden)karRAF=requestAnimationFrame(frame)}
+render();
+if(still){S[0].q&&bubble(S[0].a,'#1d4e9e',90,56,1);frame(performance.now())}else karRAF=requestAnimationFrame(frame);
+window._karResume=()=>{if(!document.hidden&&kar.isConnected&&!still){cancelAnimationFrame(karRAF);last=performance.now();karRAF=requestAnimationFrame(frame)}};
+if(!window._karV){window._karV=1;document.addEventListener('visibilitychange',()=>window._karResume&&window._karResume())}
+}
+
 function startRibbon(){cancelAnimationFrame(ribRAF);const cv=document.getElementById('rib');if(!cv)return;const ctx=cv.getContext('2d');
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const B=[{c:'#13306b',w:.07,a:.45,f:1.1,s:.9,p:0},{c:'#1d4e9e',w:.06,a:.45,f:1.4,s:-.7,p:2},{c:'#8fb6ef',w:.09,a:.55,f:.9,s:1.1,p:4},{c:'#ffcc80',w:.045,a:.75,f:1.2,s:-1,p:1},{c:'#ef6c00',w:.016,a:.9,f:1.3,s:1.3,p:3}];
