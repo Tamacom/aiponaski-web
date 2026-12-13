@@ -64,7 +64,7 @@ nav.main a.on,nav.main a:hover{background:#fff}
 <header><div class="wrap">
   <a class="logo" href="#pocetna"><img src="img/ikona.png" alt=""><span class="lt"><span><b>AI</b> po</span><span>naški</span></span><span class="hcupw" aria-hidden="true"><canvas id="hveo"></canvas><svg class="hcup" viewBox="0 0 34 24"><path d="M6 5h24v6a10 10 0 0 1-10 10h-4A10 10 0 0 1 6 11z" fill="#fdf3e6" stroke="#13306b" stroke-width="2.5"/><path d="M30 8h1.5a4 4 0 0 1 0 8H29" fill="none" stroke="#13306b" stroke-width="2.5"/><path d="M9 13h18" stroke="#ef6c00" stroke-width="2" stroke-linecap="round"/><ellipse id="hkafa" cx="18" cy="5" rx="12" ry="2.6" fill="#8a5a3c" stroke="#13306b" stroke-width="2"/></svg></span></a>
   <nav class="main" id="nav">
-    <a href="#klik-ili-trik">Klik ili trik?</a><a href="#upozorenja">Upozorenja</a><a href="#karta">Karta</a><a href="#rjecnik">Pojmovi</a><a href="#knjige">Knjige</a><a href="#preporuke">Kako se zaštititi</a><a href="#bilten">Bilten</a><a href="#o-meni">O meni</a><a href="#pomoc" class="navhelp">Prevareni ste?</a>
+    <a href="#klik-ili-trik">Klik ili trik?</a><a href="#upozorenja">Najnovije</a><a href="#karta">Karta</a><a href="#rjecnik">Pojmovi</a><a href="#knjige">Knjige</a><a href="#preporuke">Kako se zaštititi</a><a href="#bilten">Bilten</a><a href="#o-meni">O meni</a><a href="#pomoc" class="navhelp">Prevareni ste?</a>
   </nav>
   <div class="tools">
     <button class="ib" id="sayBtn" title="Pročitaj mi ovu stranicu naglas" aria-pressed="false" aria-label="Poslušajte"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> <span class="lbl" id="sayLbl">Poslušajte</span></button>
@@ -110,7 +110,7 @@ footer ul{list-style:none;padding:0}footer li{margin:6px 0}
       </form>
       <p class="small" id="nlMsg" style="margin-top:8px">Jednom tjedno: novo upozorenje, jedan savjet i jedan „Klik ili trik?“. Bez reklama, odjava jednim klikom.</p>
     </div>
-    <div><h4>Stranica</h4><ul><li><a href="#kviz">Kviz Klik ili trik?</a></li><li><a href="#klik-ili-trik">Video serija</a></li><li><a href="#upozorenja">Upozorenja</a></li><li><a href="#savjeti">AI savjeti</a></li><li><a href="#rjecnik">Rječnik pojmova</a></li><li><a href="#obitelj">Za obitelj</a></li><li><a href="#karta">Karta prijevara</a></li><li><a href="#pomoc">Prevareni ste? Gdje prijaviti</a></li><li><a href="#preporuke">Kako se zaštititi</a></li></ul></div>
+    <div><h4>Stranica</h4><ul><li><a href="#kviz">Kviz Klik ili trik?</a></li><li><a href="#klik-ili-trik">Video serija</a></li><li><a href="#upozorenja">Najnovije</a></li><li><a href="#savjeti">AI savjeti</a></li><li><a href="#rjecnik">Rječnik pojmova</a></li><li><a href="#obitelj">Za obitelj</a></li><li><a href="#karta">Karta prijevara</a></li><li><a href="#pomoc">Prevareni ste? Gdje prijaviti</a></li><li><a href="#preporuke">Kako se zaštititi</a></li></ul></div>
     <div><h4>Kontakt</h4><ul><li><a href="mailto:kontakt@aiponaski.com">kontakt@aiponaski.com</a></li><li class="socli" data-socs></li><li><a href="#o-meni">O meni</a></li><li><a href="#knjige">Knjige</a></li><li><a href="#bilten">Bilten – arhiva</a></li></ul></div>
   </div>
   <p class="small" data-azur style="margin-top:34px"></p>
@@ -847,13 +847,6 @@ const V={
     <a href="#obitelj"><h3>Zaštititi obitelj</h3><p>Lažni „unuk“ na telefonu, obiteljska lozinka i gdje učiti uživo.</p></a>
     <a href="#pomoc"><h3>Prijaviti prijevaru</h3><p>Adrese i brojevi – i što napraviti odmah.</p></a>
    </div></div></section>
-  ${(()=>{const z=mojaZ();if(!z)return `<section style="padding-bottom:0"><div class="wrap"><div class="moja"><div><b>Što stiže ljudima u vašem kraju?</b><br>Pogledajte kartu prijevara i odaberite svoju županiju.</div><a class="btn out" href="#karta">Karta prijevara</a></div></div></section>`;
-   const P=allRep().filter(p=>p.zupanija===z),n7=P.filter(p=>age(p.datum)<=7).length,n30=P.filter(p=>age(p.datum)<=30).length;
-   return `<section style="padding-bottom:0"><div class="wrap"><div class="moja"><div><b>${esc(z)}</b><br>Zadnjih 7 dana: <b>${n7}</b> ${brojP(n7)} · zadnjih 30 dana: <b>${n30}</b> ${brojP(n30)}</div><a class="btn out" href="#karta">Pogledajte kartu</a></div></div></section>`})()}
-  <section><div class="wrap"><h2>Najnovije</h2><div class="lead2">
-   ${U[0]?`<a class="story" href="#upozorenja"><span class="lbl">Upozorenje · ${esc(U[0].izvor)}${U[0].datum?' · '+fmt(U[0].datum):''}</span><h3>${esc(U[0].naslov)}</h3><p>${esc(U[0].tekst)}</p><p style="margin-top:10px"><b>Što napraviti:</b> ${esc(U[0].savjet)}</p></a>`:''}
-   <div class="list">${U.slice(1,3).map(u=>`<a href="#upozorenja"><span class="lbl">Upozorenje · ${esc(u.izvor)}</span><b>${esc(u.naslov)}</b></a>`).join('')}${S.map(x=>`<a href="#savjet-${esc(x.id)}"><span class="lbl">Savjet · ${esc(x.oznaka)}</span><b>${esc(x.naslov)}</b></a>`).join('')}</div>
-  </div></div></section>
   <section><div class="wrap"><a class="omstrip" href="#o-meni"><div class="omfoto sm"><img src="img/tamara.jpg" alt="" onerror="this.parentNode.classList.add('nofoto');this.remove()"><span>T</span></div>
    <div><span class="lbl">Tko piše AI po naški?</span><b>Bok, ja sam Tamara.</b><p>Riječanka u Norveškoj, cijeli život u projektima i rizicima. Sve je počelo pitanjima moje 88-godišnje mame uz kavu.</p><span class="omdalje">Više o meni →</span></div></a></div></section>
   <section class="band"><div class="wrap"><img src="img/zajedno.png" alt="Djed, baka i dvoje mlađih uz mobitel"></div></section>
