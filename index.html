@@ -167,6 +167,7 @@ footer ul{list-style:none;padding:0}footer li{margin:6px 0}
 .xmas img{border-radius:16px;max-height:340px;justify-self:center}
 @media(max-width:760px){.xmas{grid-template-columns:1fr}}
 .omtop{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;margin-bottom:40px}
+.bozbar{display:block;text-align:center;background:#1b5e20;color:#fff;border-top:4px solid #c62828;border-bottom:4px solid #c62828;box-shadow:inset 0 -2px 0 #f9d56e,inset 0 2px 0 #f9d56e;padding:11px 16px;font-size:1.02em;text-decoration:none;line-height:1.5}.bozbar span{background:#c62828;color:#fff;border-radius:99px;padding:2px 10px;font-weight:700;margin-right:8px;font-size:.9em}.bozbar u{margin-left:10px;font-weight:700;white-space:nowrap;text-decoration:none;background:#c62828;border-radius:99px;padding:3px 12px}.bozbar:hover{filter:brightness(1.08)}.bozbar b{color:#ffe9a8}
 .omtop>div:last-child{max-width:600px}.omstrip .lbl{color:var(--orange);font-weight:700;font-size:.85em;text-transform:uppercase;letter-spacing:.04em}
 .omtop h1{font-size:clamp(2em,4vw,2.8em);margin:4px 0 10px}
 .omfoto{position:relative;width:190px;height:190px;border-radius:50%;overflow:hidden;background:var(--orange);box-shadow:0 0 0 8px #fff,0 10px 30px #13306b22;flex:none}
@@ -303,6 +304,7 @@ ul.check li{padding-left:22px}ul.check li:before{content:"";width:10px;height:3p
 .vid .play:after{content:"";border-left:20px solid var(--navy);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
 .vid.soon{cursor:default;background:#f4f6fa;color:var(--navy);border:1px solid #d9dde6}.vid.soon .ep{position:absolute;top:16px;left:16px;font-family:Poppins,sans-serif;font-size:2.2em;color:#13306b40;line-height:1}
 .vid.soon .vt{background:none}.vid.soon .stk2{position:absolute;top:42%;left:50%;width:58%;height:auto;transform:translate(-50%,-50%) rotate(-6deg);opacity:.9}
+.vidw{display:flex;flex-direction:column;gap:8px}.vyt{font-weight:700;font-size:.92em;color:var(--orange);text-align:center;padding:6px;border-radius:6px}.vyt:hover{background:#fff3e6}
 .vid iframe{width:100%;height:100%;border:0;display:block}
 /* kviz-stil */
 .qwrap{max-width:620px;margin:0 auto}
@@ -450,7 +452,7 @@ nav.main a.navhelp{background:#fdecea;color:var(--red)}nav.main a.navhelp:hover,
 .koraci li{counter-increment:k;background:#fff;border:1px solid #d9dde6;border-radius:6px;padding:14px 14px 14px 58px;position:relative;font-weight:600}
 .koraci li:before{content:counter(k);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
 .pgveo{position:absolute;top:0;right:0;width:42%;height:330px;pointer-events:none;z-index:0}
-.pgveo.wide{height:230px}
+.pgveo.wide{height:230px;-webkit-mask-image:linear-gradient(#000 45%,transparent 96%);mask-image:linear-gradient(#000 45%,transparent 96%)}
 .pgveo.side{width:300px;height:100%;right:auto;left:calc(50% + 230px)}
 @media(max-width:1200px){.pgveo.side{left:auto;right:0;width:24%}}
 .pgveo canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
@@ -482,14 +484,14 @@ nav.main a{padding:10px 9px;white-space:nowrap}
 <script>
 {
 /* ====== POVEZNICE – ovdje promijenite ====== */
-const GUMROAD="https://aiponaski.gumroad.com/l/ai-i-digitalne-prijevare/BOZIC"; /* od 7. 1. maknite /BOZIC */
+const GUMROAD="https://aiponaski.gumroad.com/l/ai-i-digitalne-prijevare/bozic30"; /* od 7. 1. maknite /bozic30 */
 const CITAONICA="https://citaonica-aiponaski.netlify.app";
 const FACEBOOK="https://www.facebook.com/aiponaski";
 const YOUTUBE="https://www.youtube.com/@aiponaski";
 /* Video serija Klik ili trik? – kad objavite video, upišite njegov YouTube ID (dio iza /shorts/ ili ?v=) u yt */
 const VIDEA=[
- {naslov:'Vaš paket čeka',yt:''},
- {naslov:'SMS „iz banke“',yt:''},
+ {naslov:'Vaš paket čeka',yt:'6HNrsHlwlz8'},
+ {naslov:'SMS „iz banke“',yt:'axts_ZaIdf8'},
  {naslov:'Lažni policajac',yt:''},
  {naslov:'„Bok mama, novi broj“',yt:''},
  {naslov:'„Greškom sam ti poslala kod“',yt:''},
@@ -607,7 +609,7 @@ const alertHTML=a=>`<div class="alert"><div><div class="d">${a.datum?fmt(a.datum
 const savCard=s=>`<a class="card" href="#savjet-${esc(s.id)}"><span class="tag">${esc(s.oznaka)}</span><h3>${esc(s.naslov)}</h3><p class="muted" style="margin-top:6px;font-size:.92em">${esc(s.uvod)}</p></a>`;
 const hitHTML=()=>`<div class="hit"><div><b>Hitno</b><br>${esc(D.pomoc?.hitno)}</div><div class="n"><a href="tel:192"><b>192</b>Policija</a><a href="tel:112"><b>112</b>Hitne službe</a></div></div>`;
 const vidCards=(n)=>VIDEA.slice(0,n||VIDEA.length).map((v,i)=>v.yt
-  ?`<button class="vid" data-yt="${esc(v.yt)}" data-title="${esc(v.naslov)}" aria-label="Pogledajte video: ${esc(v.naslov)}"><img src="https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vt"><small>Epizoda ${i+1}</small>${esc(v.naslov)}</span></button>`
+  ?`<div class="vidw"><button class="vid" data-yt="${esc(v.yt)}" data-title="${esc(v.naslov)}" aria-label="Pogledajte video ovdje: ${esc(v.naslov)}"><img src="https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vt"><small>Epizoda ${i+1}</small>${esc(v.naslov)}</span></button><a class="vyt" href="https://www.youtube.com/shorts/${esc(v.yt)}" target="_blank" rel="noopener">Otvorite na YouTubeu ↗</a></div>`
   :`<div class="vid soon"><img class="stk2" src="img/klik-ili-trik.png" alt=""><span class="ep">${String(i+1).padStart(2,'0')}</span><span class="vt"><small>Epizoda ${i+1} · uskoro</small>${esc(v.naslov)}</span></div>`).join('');
 const KNJIGE=[
  {naslov:'AI i digitalne prijevare',pod:'Praktičan vodič za sigurno snalaženje na mobitelu i internetu, velikim slovima.',za:'Za starije i njihove obitelji',img:'img/vodic.jpg',link:'#vodic'},
@@ -701,7 +703,8 @@ const V={
  pocetna(){
   const P=quizList().filter(p=>!p.tocno);const f=P[Math.floor(Date.now()/864e5)%Math.max(P.length,1)];const U=D.upozorenja||[];
   const S=(D.savjeti||[]).filter(x=>x.rubrika!=='obitelj').slice(0,3);
-  return `<section class="hero2"><div class="wrap">
+  const akc=new Date()<new Date(AKCIJA.do+'T23:59:59');
+  return `${akc?`<a class="bozbar" href="${GUMROAD}" target="_blank" rel="noopener"><span>🎄 Božićna akcija</span> Knjiga <b>AI i digitalne prijevare</b> uz kod <b>${AKCIJA.kod}</b> – 30 % popusta, poklon za cijelu obitelj <u>Pogledajte knjigu →</u></a>`:''}<section class="hero2"><div class="wrap">
    <div class="htxt"><h1>Uz kavu, po naški.</h1><p class="sub">Mobitel, internet i AI – sigurno.</p>
    <p class="lead">O tehnologiji i sigurnom snalaženju na mobitelu pišem onako kako razgovaram sa svojom mamom: polako, jednostavno i bez mudrovanja. Za vas i vaše najmilije, po naški.</p>
       <div class="btns"><a class="btn" href="#kviz">Riješite kviz</a><a class="btn out" href="#klik-ili-trik">Pogledajte videe</a></div></div>
@@ -920,7 +923,7 @@ addEventListener('scroll',()=>{if(!popShown&&Date.now()-(window._rt||0)>3000&&sc
 /* vrpca koja teče (početna) */
 let ribRAF=0;
 /* karusel na naslovnici: obitelj na različitim mjestima, svatko sa svojom šalicom */
-const AKCIJA={kod:'BOZIC',do:'2027-01-06'};
+const AKCIJA={kod:'BOZIC30',do:'2027-01-06'};
 let karRAF=0,kqRAF=0,rkT=0,pgRAF=0;
 function sideVeils(){const sec=app.querySelector('.bilten-broj');if(!sec)return;const cv=document.createElement('canvas');cv.className='bveo';cv.setAttribute('aria-hidden','true');sec.prepend(cv);
  const ctx=cv.getContext('2d'),still=true;
