@@ -306,7 +306,7 @@ ul.check li{padding-left:22px}ul.check li:before{content:"";width:10px;height:3p
 .doors2 h3{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:5px;margin-bottom:10px}
 .doors2 a:hover h3{color:var(--orange)}
 @media(max-width:760px){.doors2{grid-template-columns:1fr}.doors2 a+a{padding-left:0;border-left:0;border-top:1px solid #d9dde6}}
-.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:22px}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:22px}
 @media(max-width:860px){.quotes{grid-template-columns:1fr}}
 .rv{border-top:3px solid var(--orange);padding-top:16px}.rv p{font-size:1.1em}
 .rv .small{color:var(--navy)!important;font-weight:600!important;opacity:.7}
@@ -352,7 +352,7 @@ ul.check li{padding-left:22px}ul.check li:before{content:"";width:10px;height:3p
 .vid .play:after{content:"";border-left:20px solid var(--navy);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
 .vid.soon{cursor:default;background:#f4f6fa;color:var(--navy);border:1px solid #d9dde6}.vid.soon .ep{position:absolute;top:16px;left:16px;font-family:Poppins,sans-serif;font-size:2.2em;color:#13306b40;line-height:1}
 .vid.soon .vt{background:none}.vid.soon .stk2{position:absolute;top:42%;left:50%;width:58%;height:auto;transform:translate(-50%,-50%) rotate(-6deg);opacity:.9}
-.vidw{display:flex;flex-direction:column;gap:8px}.vyt{font-weight:700;font-size:.92em;color:var(--orange);text-align:center;padding:6px;border-radius:6px}.vyt:hover{background:#fff3e6}
+.vidw{display:flex;flex-direction:column;gap:8px}.vyt{font-weight:600;font-size:.88em;color:#5a6785;text-align:center;padding:6px;border-radius:6px}.vyt:hover{background:#fff3e6}
 .vid iframe{width:100%;height:100%;border:0;display:block}
 /* kviz-stil */
 .qwrap{max-width:620px;margin:0 auto}
@@ -484,6 +484,10 @@ nav.main a.navhelp{background:#fdecea;color:var(--red)}nav.main a.navhelp:hover,
 .kittabs a{font-weight:800;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:30px;padding:10px 20px;min-height:44px;text-decoration:none}
 .kittabs a.on{background:var(--navy);color:#fff}
 .kithead{padding:40px 0 0}.kithead+section{padding-top:28px}
+.vcar{position:relative;max-width:420px;margin:0 auto;padding:0 56px}.vcv{overflow:hidden}.vct{display:flex;transition:transform .45s ease}.vct>*{flex:0 0 100%;padding:0 4px}
+.vcb{position:absolute;top:42%;width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:1.6em;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}.vcb.l{left:0}.vcb.r{right:0}.vcb:disabled{opacity:.3;cursor:default}
+.vcd{display:flex;gap:8px;justify-content:center;margin-top:14px}.vcd span{width:10px;height:10px;border-radius:50%;border:2px solid var(--navy)}.vcd span.on{background:var(--navy)}
+@media(max-width:560px){.vcar{padding:0 46px}.vcb{width:38px;height:38px}}
 .kvid{display:flex;height:100%;background:#f3ece2;align-items:center;justify-content:center}.kvid video{width:100%;height:100%;object-fit:contain;display:block}
 .kdots{display:flex;justify-content:center;gap:10px;margin-top:14px;position:relative;z-index:2}
 .kdots button{width:14px;height:14px;padding:0;border-radius:50%;border:2px solid var(--navy);background:#fff;min-height:0}
@@ -753,7 +757,7 @@ const vidCards=(n)=>{const ob=VIDEA.map((v,i)=>({...v,i})).filter(v=>v.yt);const
 const KNJIGE=[
  {naslov:'AI i digitalne prijevare',pod:'Praktičan vodič za sigurno snalaženje na mobitelu i internetu, velikim slovima.',za:'Za starije i njihove obitelji',img:'img/vodic.jpg',link:'#vodic'},
  {naslov:'Zini da ti kažem',pod:'101 prompt za različite životne situacije – kopiraj, pitaj.',za:'Za one koji su već krenuli s AI-jem',nl:'knjiga-zini'},
- {naslov:'Što moje dijete radi s AI-jem',pod:'Kako razumjeti što tinejdžer radi s umjetnom inteligencijom – i kako o tome razgovarati.',za:'Za roditelje djece od 13 godina',nl:'knjiga-dijete'}
+ {naslov:'Što moje dijete radi s AI-jem',pod:'Kako razumjeti što tinejdžer radi s umjetnom inteligencijom – i kako o tome razgovarati.',za:'Za roditelje',nl:'knjiga-dijete'}
 ];
 const bookHTML=k=>`<div class="book">${k.img?`<a class="cov img" href="${k.link}"><img src="${k.img}" alt="Naslovnica: ${esc(k.naslov)}"></a>`:`<div class="cov"><b>U pripremi</b></div>`}
  <div class="st ${k.img?'':'u'}">${k.img?'Dostupno odmah':'Uskoro'}</div><h3>${k.img?esc(k.naslov):'U pripremi'}</h3><p class="small muted">${esc(k.za)}</p>${k.img?`<p style="margin-top:6px">${esc(k.pod)}</p>`:''}
@@ -912,8 +916,7 @@ const V={
    ${gotov?`<p style="margin-top:18px"><button class="lnk" data-izplay>Igrajte ponovo</button></p>`:''}</div></section>`},
  'klik-ili-trik'(){return `<section><div class="wrap"><h2>Klik ili trik? – videoteka</h2><p style="margin:10px 0 26px;max-width:700px">Kratka videa, minuta po epizodu. Pogledate poruku ili poziv, odlučite – klik ili trik? – i saznate po čemu se prepoznaje. Svaki tjedan nova epizoda.</p>
   
-  <div class="vids">${vidCards()}</div>
-  <p style="margin-top:28px">Radije sami? <a href="#kviz"><b>Riješite kviz</b></a></p></div></section>`},
+  <div class="vcar" id="vcar"><button class="vcb l" data-vc="-1" aria-label="Prethodna epizoda">‹</button><div class="vcv"><div class="vct" id="vct">${vidCards()}</div></div><button class="vcb r" data-vc="1" aria-label="Sljedeća epizoda">›</button><div class="vcd" id="vcd"></div></div></div></section>`},
  knjige(){const RV=D.recenzije||[];const rk=RV.length?`<section class="white"><div class="wrap"><h2 style="text-align:center">Što kažu čitatelji</h2><div class="rk" id="rk"><div class="rkt" id="rkt">${RV.map(r=>`<div class="rv"><p>„${esc(r.tekst)}“</p><div class="small" style="color:var(--green);font-weight:700;margin-top:10px">Kupac knjige</div></div>`).join('')}</div><button class="rkb l" data-rk="-1" aria-label="Prethodno mišljenje">‹</button><button class="rkb r" data-rk="1" aria-label="Sljedeće mišljenje">›</button><div class="rkd">${RV.map((_,j)=>`<span class="${j?'':'on'}"></span>`).join('')}</div></div></div></section>`:'';return `<section><div class="wrap"><h2>Knjige AI po naški</h2><p style="margin:10px 0 0;max-width:700px">Praktični vodiči velikim slovima, pisani jednostavno i bez mudrovanja. Čitaju se na mobitelu, tabletu i računalu.</p>
   <div class="books">${KNJIGE.map(bookHTML).join('')}</div></div></section>${rk}`},
  'u-vodicu'(){return V.vodic()},
@@ -1046,7 +1049,11 @@ document.addEventListener('submit',async e=>{const f=e.target;
 setTimeout(izUcitaj,0);
 const NATRAG={pocetna:'Naslovnica',obitelj:'Za obitelj',savjeti:'AI savjeti',karta:'Karta prijevara',preporuke:'Kako se zaštititi',upozorenja:'Najnovije',svijet:'Iz svijeta',dobro:'Dobre vijesti',kviz:'Kviz',izazov:'Obiteljski izazov',pomoc:'Prevareni ste?',uciti:'Učiti uživo',rjecnik:'Pojmovi','klik-ili-trik':'Videoteka',knjige:'Knjige',vodic:'Knjiga','o-meni':'O meni',bilten:'Bilten'};
 const natrag=(def,lbl)=>{const p=window._prev;return p&&p!==window._cur&&NATRAG[p]?`<a href="#${p}">← ${NATRAG[p]}</a>`:`<a href="${def}">← ${lbl}</a>`};
-function route(){window._rt=Date.now();azurInfo();
+function vcInit(){const t=document.getElementById('vct');if(!t)return;const n=t.children.length,d=document.getElementById('vcd');let i=0;
+  const go=k=>{i=Math.max(0,Math.min(n-1,k));t.style.transform=`translateX(-${i*100}%)`;d.innerHTML=[...Array(n)].map((_,j)=>`<span class="${j===i?'on':''}"></span>`).join('');document.querySelector('.vcb.l').disabled=i===0;document.querySelector('.vcb.r').disabled=i===n-1};
+  document.querySelectorAll('[data-vc]').forEach(b=>b.onclick=()=>go(i+Number(b.dataset.vc)));
+  let x0=null;t.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});t.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});go(0)}
+function route(){window._rt=Date.now();azurInfo();setTimeout(vcInit,0);
   const h=(location.hash||'#pocetna').slice(1)||'pocetna';
   if(window._cur!==h){window._prev=window._cur;window._cur=h}
   let html;
