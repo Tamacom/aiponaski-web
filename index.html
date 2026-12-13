@@ -70,6 +70,7 @@ nav.main a.on,nav.main a:hover{background:#fff}
     <div class="dd"><a href="#upozorenja">Najnovije</a><div class="ddm"><a href="#upozorenja">Hrvatska</a><a href="#karta">Karta prijevara</a><a href="#svijet">Iz svijeta</a><a href="#dobro">Dobre vijesti</a><a href="#bilten">Bilten</a></div></div><div class="dd"><a href="#klik-ili-trik">Klik ili trik?</a><div class="ddm"><a href="#klik-ili-trik">Videoteka</a><a href="#kviz">Kviz</a><a href="#izazov">Obiteljski izazov</a></div></div><a href="#rjecnik">Pojmovi</a><a href="#knjige">Knjige</a><div class="dd"><a href="#preporuke">Kako se zaštititi</a><div class="ddm"><a href="#preporuke">Kampanje i savjeti</a><a href="#uciti">Učiti uživo</a></div></div><div class="dd"><a href="#pomoc" class="navhelp">Prevareni ste?</a><div class="ddm"><a href="#pomoc">Što napraviti odmah</a><a href="#brojevi">Važni brojevi</a></div></div>
   </nav>
   <div class="tools">
+    <button class="ib" id="srchBtn" aria-label="Pretraži stranicu" title="Pretraži"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
     <button class="ib" id="sayBtn" title="Pročitaj mi ovu stranicu naglas" aria-pressed="false" aria-label="Poslušajte"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> <span class="lbl" id="sayLbl">Poslušajte</span></button>
     <button class="ib" id="bigBtn" title="Veća slova" aria-pressed="false">A+</button>
     <button class="ib" id="menuBtn" aria-label="Izbornik">☰</button>
@@ -207,6 +208,10 @@ footer ul{list-style:none;padding:0}footer li{margin:6px 0}
 @media(max-width:760px){.izgrid{grid-template-columns:1fr}.waph{justify-self:center}}
 .izleg{font-size:.88em;color:#5a6785;margin:10px 0 0}.iztit{font-family:Poppins,sans-serif;font-weight:700;color:var(--navy);font-size:1.2em;margin:0 0 6px}
 @media(max-width:560px){.izban{flex-direction:column;align-items:flex-start}.izf.row{grid-template-columns:1fr}.izl li{grid-template-columns:24px 1fr auto}.izn{flex-direction:column;gap:0}}
+.srch{position:fixed;inset:0;background:#13306b55;z-index:200;display:flex;justify-content:center;align-items:flex-start;padding:70px 14px 20px}.srch[hidden]{display:none}
+.srchbox{background:#fff;border-radius:18px;width:min(680px,100%);max-height:calc(100vh - 100px);display:flex;flex-direction:column;box-shadow:0 20px 50px #13306b44}
+.srchrow{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line)}.srchrow input{flex:1;font:inherit;font-size:1.1em;padding:12px 14px;border:2px solid #d9dfea;border-radius:12px}
+.sres{overflow:auto;padding:8px 14px 14px}.sres>p{margin:10px 4px}.sr{display:grid;gap:2px;padding:12px 10px;border-radius:10px;text-decoration:none;color:inherit;border-bottom:1px solid #eef1f7}.sr:hover{background:#eef1f7}.sr .lbl{color:var(--orange);font-weight:700;font-size:.8em}
 .bozbar{display:block;text-align:center;background:#e4f2e3;color:#1f4d2a;border-bottom:1px solid #cfe5cf;padding:11px 16px;font-size:1.02em;text-decoration:none;line-height:1.5}.bozbar span{background:#fff;color:#2e7d32;border:1px solid #bfdcc0;border-radius:99px;padding:2px 10px;font-weight:700;margin-right:8px;font-size:.9em}.bozbar u{margin-left:10px;font-weight:700;white-space:nowrap;text-decoration:none;background:#2e7d32;color:#fff;border-radius:99px;padding:3px 12px}.bozbar:hover{background:#d8ecd7}.bozbar b{color:#1b5e20}
 .omtop>div:last-child{max-width:600px}.omstrip .lbl{color:var(--orange);font-weight:700;font-size:.85em;text-transform:uppercase;letter-spacing:.04em}
 .omtop h1{font-size:clamp(2em,4vw,2.8em);margin:4px 0 10px}
@@ -525,6 +530,7 @@ nav.main a{padding:10px 9px;white-space:nowrap}
 .what div{padding:18px 20px 6px 0}.what div+div{padding-left:20px;border-left:1px solid #d9dde6}
 @media(max-width:760px){.what{grid-template-columns:1fr}.what div+div{padding-left:0;border-left:0;border-top:1px solid #d9dde6}}
 </style>
+<div id="srch" class="srch" hidden><div class="srchbox" role="dialog" aria-label="Pretraživanje"><div class="srchrow"><input id="sq" type="search" placeholder="Upišite bilo koju riječ, npr. paket, lozinka, AI…" autocomplete="off"><button class="ib" id="sclose" aria-label="Zatvori">✕</button></div><div id="sres" class="sres"><p class="muted">Pretražuje pojmove, savjete, upozorenja, primjere prijevara, važne brojeve i mjesta za učenje.</p></div></div></div>
 <script>
 {
 /* ====== POVEZNICE – ovdje promijenite ====== */
@@ -579,6 +585,27 @@ const root=document.documentElement;
 try{if(localStorage.getItem('big')==='1')root.classList.add('big')}catch(e){}
 $('#bigBtn').onclick=()=>{root.classList.toggle('big');const on=root.classList.contains('big');$('#bigBtn').setAttribute('aria-pressed',on);try{localStorage.setItem('big',on?'1':'0')}catch(e){}};
 $('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
+/* tražilica po cijeloj stranici */
+const nrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+function srchIndex(){const I=[];const add=(vrsta,naslov,tekst,href)=>I.push({vrsta,naslov,tekst:String(tekst||''),href,k:nrm(naslov+' '+tekst)});
+  (D.rjecnik||[]).forEach(r=>add('Pojam',r.pojam,[r.engleski,r.vrste,r.kratko,r.primjer,r.pazite].filter(Boolean).join(' '),'#pojam-'+r.id));
+  (D.savjeti||[]).forEach(x=>add('Savjet',x.naslov,[x.uvod,...(x.tekst||[])].join(' '),'#savjet-'+x.id));
+  (D.upozorenja||[]).forEach(x=>add('Najnovije',x.naslov,[x.tekst,x.savjet,x.izvor].join(' '),(x.regija==='svijet'?'#svijet':'#upozorenja')));
+  (D.prijevare||[]).forEach(x=>add('Primjer prijevare',x.naziv||x.pitanje,[x.kratko,x.pitanje,...(x.zastavice||[])].join(' '),'#prijevara-'+x.id));
+  (D.pomoc?.grupe||[]).forEach(g=>(g.stavke||[]).forEach(x=>add(g.naslov==='Kampanje i savjeti'?'Kampanja':'Važni brojevi',x.naziv,x.opis,g.naslov==='Kampanje i savjeti'?'#preporuke':'#brojevi')));
+  (D.ucenje||[]).forEach(x=>add('Učiti uživo',x.naziv,[x.grad,x.zupanija,x.opis].join(' '),'#uciti'));
+  (D.bilten||[]).forEach(b=>add('Bilten',`Broj ${b.broj}: ${b.naslov}`,JSON.stringify(b.dijelovi||b).replace(/[{}\[\]"]/g,' '),'#bilten-'+b.broj));
+  (D.traka||[]).filter(x=>x.tip==='dobro').forEach(x=>add('Dobra vijest',x.tekst.slice(0,70)+'…',x.tekst,'#dobro'));
+  [['Prevareni ste? Što napraviti odmah','prevaren prevarili ukrali novac banka blokada kartica policija 192','#pomoc'],['Važni brojevi i adrese','policija 192 112 cert hanfa hnb hakom azop prijava','#brojevi'],['Kviz Klik ili trik?','kviz pitanja test','#kviz'],['Obiteljski izazov','obitelj izazov whatsapp viber ljestvica','#izazov'],['Videoteka','video epizode youtube','#klik-ili-trik'],['Karta prijevara','karta zupanija prijava','#karta'],['Bilten Tjedno po naški','bilten newsletter email','#bilten'],['Knjige','knjiga vodic e-knjiga','#knjige'],['O meni','tamara autorica','#o-meni']].forEach(([n,t,h])=>add('Stranica',n,t,h));
+  return I}
+function srchRun(q){const box=$('#sres');const w=nrm(q).split(/\s+/).filter(x=>x.length>1);if(!w.length){box.innerHTML='<p class="muted">Pretražuje pojmove, savjete, upozorenja, primjere prijevara, važne brojeve i mjesta za učenje.</p>';return}
+  const R=srchIndex().map(x=>({x,sc:w.reduce((a,t)=>a+(nrm(x.naslov).includes(t)?3:x.k.includes(t)?1:0),0),all:w.every(t=>x.k.includes(t))})).filter(r=>r.all).sort((a,b)=>b.sc-a.sc).slice(0,20);
+  box.innerHTML=R.length?R.map(({x})=>`<a class="sr" href="${x.href}"><span class="lbl">${esc(x.vrsta)}</span><b>${esc(x.naslov)}</b><span class="small muted">${esc(x.tekst.slice(0,120))}${x.tekst.length>120?'…':''}</span></a>`).join(''):`<p>Nismo našli „${esc(q)}“. Pokušajte drugu riječ – ili nam je pošaljite na kontakt@aiponaski.com pa ćemo je objasniti.</p>`}
+const srchOpen=()=>{$('#srch').hidden=false;setTimeout(()=>$('#sq').focus(),30)},srchClose=()=>{$('#srch').hidden=true};
+$('#srchBtn').onclick=srchOpen;$('#sclose').onclick=srchClose;
+$('#srch').addEventListener('click',e=>{if(e.target.id==='srch'||e.target.closest('a.sr'))srchClose()});
+$('#sq').addEventListener('input',e=>srchRun(e.target.value));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#srch').hidden)srchClose()});
 $('#nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;$('#nav').classList.remove('open');const dd=a.closest('.dd');if(dd&&matchMedia('(min-width:1261px)').matches){dd.classList.add('shut');a.blur();dd.addEventListener('mouseleave',()=>dd.classList.remove('shut'),{once:true});setTimeout(()=>{if(!dd.matches(':hover'))dd.classList.remove('shut')},400)}});
 
 /* Poslušajte: glas iz preglednika čita sadržaj stranice */
@@ -649,10 +676,10 @@ function izPrimjeri(){return `<div class="izprim"><div><p class="cap">Ovako izgl
 function izForma(){return `<form class="izf" data-izform>
   <label>Ime izazova<input name="g" maxlength="40" required placeholder="npr. Kavica kod bake, Obitelj Horvat" autocomplete="off"></label>
   <label>Vaše ime<input name="i" maxlength="24" required placeholder="npr. Baka Vesna" value="${esc(IZ.moje)}" autocomplete="off"></label>
-  <button class="btn">Napravite obiteljski izazov</button><p class="small" style="margin:0">Svatko igra na svom mobitelu ili računalu, kad stigne – rezultati se skupljaju na zajedničkoj ljestvici. Nakon toga pošaljete poveznicu na kviz u svoju obiteljsku WhatsApp ili Viber grupu, ili pojedinačno. Ime izazova vide samo oni koji dobiju poveznicu.</p></form>`}
+  <button class="btn">Napravite obiteljski izazov</button><p class="small" style="margin:0">Ime izazova vide samo oni koji dobiju poveznicu.</p></form>`}
 function izWaRez(){const n=quizList().length;const t=`${QI.ok} od ${n} – ${titula(QI.ok/n)}! Možete li bolje? Obiteljski izazov „${IZ.ime}“: `;return 'https://wa.me/?text='+encodeURIComponent(t+izUrl(IZ.kod))}
 function izTekst(){return `${IZ.moje||'Netko iz obitelji'} vas izaziva na kviz Klik ili trik? Obiteljski izazov „${IZ.ime}“ – tko će imati sve točno i postati Oko sokolovo? `}
-function izDijeli(){const t=izTekst()+izUrl(IZ.kod);return `<p class="izshl"><b>Pošaljite poveznicu na kviz</b> obitelji i prijateljima:</p><div class="izsh"><a class="wabtn" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Pošaljite na WhatsApp</a><a class="wabtn vb" href="viber://forward?text=${encodeURIComponent(t)}">Pošaljite na Viber</a>${navigator.share?'<button class="btn out" data-izshare>Pošaljite drugačije…</button>':''}<button class="btn out" data-izcopy>Kopirajte poveznicu na kviz</button></div>`}
+function izDijeli(){const t=izTekst()+izUrl(IZ.kod);return `<p class="izshl"><b>Pošaljite poveznicu na kviz</b> obitelji i prijateljima:</p><div class="izsh"><a class="wabtn" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Pošaljite na WhatsApp</a><a class="wabtn vb" href="viber://forward?text=${encodeURIComponent(t)}">Pošaljite na Viber</a><a class="btn out" href="mailto:?subject=${encodeURIComponent('Klik ili trik? – Obiteljski izazov')}&body=${encodeURIComponent(t)}">E-mailom</a>${navigator.share?'<button class="btn out" data-izshare>Messenger i ostalo…</button>':''}<button class="btn out" data-izcopy>Kopirajte poveznicu na kviz</button></div>`}
 function izLjestvica(){const L=[...IZ.lista].sort((a,b)=>b.ok/b.n-a.ok/a.n||a.t-b.t);
   const leg='<p class="izleg">Titule: <b>Oko sokolovo</b> – sve točno · <b>Lukava lisica</b> – 80 % i više · <b>Mudra sova</b> – 60 % i više · <b>Detektiv u pokušaju</b> – ispod toga</p>';
   return (L.length?`<ol class="izl">${L.map((x,j)=>`<li class="${x.igrac.toLowerCase()===IZ.moje.toLowerCase()?'ja':''}"><span class="izm">${j+1}.</span><span class="izn"><b>${esc(x.igrac)}</b><span class="izt">${titula(x.ok/x.n)}</span></span><span class="izs">${x.ok} / ${x.n}</span></li>`).join('')}</ol>`:'<p>Još nitko nije upisao rezultat – budite prvi!</p>')+leg}
@@ -869,7 +896,7 @@ const V={
    <div class="prog"><span>Pitanje ${Q.i+1} od ${n}</span><span>Točno: ${Q.ok}</span></div><div class="pbar"><i style="width:${Q.i/n*100}%"></i></div>
    <div class="hero-q" style="border:1px solid #d9dde6">${quizHTML(p,'k',`<button class="btn" data-next>${last?'Pogledajte rezultat':'Sljedeće pitanje'}</button>`)}</div></div></section>`},
  izazov(){const P=quizList(),n=P.length;
-  const intro=`<p style="margin:8px 0 18px;max-width:700px">Kviz za cijelu obitelj i prijatelje. <b>1.</b> Napravite izazov i dajte mu ime. <b>2.</b> Pošaljite poveznicu na kviz na WhatsApp ili Viber. <b>3.</b> Svatko igra na svom mobitelu ili računalu, kad stigne – rezultati se skupljaju na zajedničkoj ljestvici. Tko ima sve točno, postaje <b>Oko sokolovo</b>.</p>`;
+  const intro=`<p style="margin:8px 0 18px;max-width:700px">Kviz za cijelu obitelj i prijatelje. <b>1.</b> Napravite izazov i dajte mu ime. <b>2.</b> Pošaljite poveznicu na kviz – na WhatsApp, Viber, Messenger, e-mailom ili kako inače razgovarate, u obiteljsku grupu ili svakom pojedinačno. <b>3.</b> Svatko igra na svom mobitelu ili računalu, kad stigne. <b>4.</b> Rezultati se vide na istoj poveznici, ovdje na stranici, na zajedničkoj ljestvici. Tko ima sve točno, postaje <b>Oko sokolovo</b>.</p>`;
   if(!IZ.kod||!IZ.ime) return `<section><div class="wrap"><h2>Obiteljski izazov</h2>${intro}<div class="izsplit"><div class="card izcard" style="margin-top:0"><h3>Napravite novi izazov</h3>${izForma()}</div><div>${izPrimjeri()}</div></div></div></section>`;
   const head=`<div class="izban"><div><span class="lbl">Obiteljski izazov</span><b>${esc(IZ.ime)}</b></div><button class="lnk" data-izout>Izađi iz izazova</button></div>`;
   if(IZ.igra&&QI.i<n){const p=P[QI.i],last=QI.i===n-1;
@@ -894,7 +921,7 @@ const V={
   return `<section><div class="wrap"><h2>Rječnik pojmova</h2><p style="margin:10px 0 20px;max-width:700px;font-size:1.1em">Phishing, kibernetički, deepfake, prompt… Što znače riječi koje stalno čujete – jednostavno, s primjerom i onim na što treba paziti.</p>
   <input class="rsrch" id="rq" type="search" placeholder="Upišite riječ, npr. phishing" aria-label="Traži pojam">
   <div class="abc">${sl.map(l=>`<a href="#rjecnik" data-slovo="${esc(l)}">${esc(l)}</a>`).join('')}</div>
-  <div id="rlist">${R.map(r=>`<div class="pojam" id="pojam-${esc(r.id)}" data-t="${esc((r.pojam+' '+(r.izgovor||'')+' '+r.kratko).toLowerCase())}" data-l="${esc(r.pojam[0].toUpperCase())}"><h3>${esc(r.pojam)}</h3>${r.izgovor?`<div class="iz">Izgovor: ${esc(r.izgovor)}</div>`:''}<p style="margin-top:8px">${esc(r.kratko)}</p>${r.primjer?`<p class="pr"><b>Primjer:</b> ${esc(r.primjer)}</p>`:''}${r.pazite?`<p class="pz"><b>Pazite:</b> ${esc(r.pazite)}</p>`:''}${r.veza?`<p class="small" style="margin-top:8px"><a href="${esc(r.veza)}"><b>Više o tome</b></a></p>`:''}</div>`).join('')}</div>
+  <div id="rlist">${R.map(r=>`<div class="pojam" id="pojam-${esc(r.id)}" data-t="${esc((r.pojam+' '+(r.engleski||'')+' '+(r.izgovor||'')+' '+(r.vrste||'')+' '+r.kratko).toLowerCase())}" data-l="${esc(r.pojam[0].toUpperCase())}"><h3>${esc(r.pojam)}</h3>${r.engleski||r.izgovor?`<div class="iz">${r.engleski?`Engleski: <b>${esc(r.engleski)}</b>`:''}${r.engleski&&r.izgovor?' · ':''}${r.izgovor?`Izgovara se: „${esc(r.izgovor)}“`:''}</div>`:''}${r.vrste?`<div class="iz">Na primjer: ${esc(r.vrste)}</div>`:''}<p style="margin-top:8px">${esc(r.kratko)}</p>${r.primjer?`<p class="pr"><b>Primjer:</b> ${esc(r.primjer)}</p>`:''}${r.pazite?`<p class="pz"><b>Pazite:</b> ${esc(r.pazite)}</p>`:''}</div>`).join('')}</div>
   <p id="rnone" class="muted" style="display:none;margin-top:20px">Taj pojam još nemamo. Pošaljite nam ga na kontakt@aiponaski.com i dodat ćemo ga.</p>
   <p class="small muted" style="margin-top:30px">Nedostaje vam neka riječ? Javite nam na kontakt@aiponaski.com.</p></div></section>`},
  bilten(){const B=D.bilten||[];return `<section><div class="wrap"><h2>Tjedno po naški</h2><p style="margin-top:10px;max-width:700px;font-size:1.1em">Besplatni bilten koji stiže jednom tjedno u vaš e-mail. Kratko, jednostavno i bez reklama – pet minuta čitanja uz kavu.</p>

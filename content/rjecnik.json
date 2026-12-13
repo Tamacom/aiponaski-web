@@ -2,65 +2,69 @@
  {
   "id": "ai",
   "pojam": "AI (umjetna inteligencija)",
-  "izgovor": "ej-aj ili a-i",
   "kratko": "Računalni program koji razumije pitanja napisana ili izgovorena običnim jezikom i odgovara kao načitana osoba.",
   "primjer": "Napišete „Objasni mi ovo pismo iz banke jednostavnim riječima“ i dobijete objašnjenje.",
   "pazite": "AI ponekad pogriješi, i to vrlo samouvjereno. Za zdravlje, novac i službene stvari provjerite kod stručnjaka.",
-  "veza": "#savjet-sto-je-ai"
+  "engleski": "Artificial Intelligence",
+  "izgovor": "ej-aj ili a-i"
  },
  {
   "id": "ai-pomocnici",
   "pojam": "AI pomoćnici: ChatGPT, Gemini, Copilot, Claude",
   "kratko": "Najpoznatiji programi umjetne inteligencije s kojima se razgovara. Svi imaju besplatne verzije i razumiju hrvatski.",
   "primjer": "Ako vaše dijete već koristi jedan od njih, uzmite isti – lakše će vam pomoći.",
-  "veza": "#savjet-koji-ai"
+  "vrste": "ChatGPT, Gemini, Copilot, Claude"
  },
  {
   "id": "aplikacija",
   "pojam": "Aplikacija",
-  "izgovor": "kraće: app, „ep“",
   "kratko": "Program na mobitelu ili računalu za jednu namjenu – za banku, poštu, vijesti, poruke.",
-  "pazite": "Aplikacije instalirajte samo iz trgovine na mobitelu (Google Play ili App Store), nikad preko poveznice iz poruke."
+  "pazite": "Aplikacije instalirajte samo iz trgovine na mobitelu (Google Play ili App Store), nikad preko poveznice iz poruke.",
+  "engleski": "app",
+  "izgovor": "ep"
  },
  {
   "id": "azuriranje",
   "pojam": "Ažuriranje",
-  "izgovor": "engleski: update, „apdejt“",
   "kratko": "Nova verzija programa ili mobitela koja popravlja greške i zatvara sigurnosne rupe.",
-  "primjer": "Mobitel javi „Dostupno ažuriranje“ – to je dobro, pustite ga da se ažurira."
+  "primjer": "Mobitel javi „Dostupno ažuriranje“ – to je dobro, pustite ga da se ažurira.",
+  "engleski": "update",
+  "izgovor": "apdejt"
  },
  {
   "id": "chatbot",
   "pojam": "Chatbot",
-  "izgovor": "čet-bot",
   "kratko": "Program s kojim se dopisujete kao s osobom. Imaju ga banke, trgovine i AI pomoćnici.",
-  "pazite": "I prevaranti koriste chatbotove. Ako vas „podrška“ u poruci traži kod ili lozinku – nije podrška."
+  "pazite": "I prevaranti koriste chatbotove. Ako vas „podrška“ u poruci traži kod ili lozinku – nije podrška.",
+  "engleski": "chatbot",
+  "izgovor": "čet-bot"
  },
  {
   "id": "daljinski-pristup",
   "pojam": "Daljinski pristup",
-  "izgovor": "npr. AnyDesk, TeamViewer",
   "kratko": "Aplikacije kojima netko drugi može vidjeti i upravljati vašim mobitelom ili računalom.",
   "pazite": "Ako vas „banka“ ili „tehnička podrška“ traži da instalirate takvu aplikaciju – prekinite. To je jedan od najskupljih trikova.",
-  "veza": "#prijevara-tehnicka-podrska"
+  "engleski": "remote access",
+  "izgovor": "rimout akses",
+  "vrste": "AnyDesk, TeamViewer"
  },
  {
   "id": "deepfake",
   "pojam": "Deepfake",
-  "izgovor": "dip-fejk",
   "kratko": "Lažni video, slika ili glas napravljen umjetnom inteligencijom. Izgleda i zvuči kao prava osoba.",
   "primjer": "Video u kojem poznati liječnik ili političar navodno preporučuje ulaganje – a nikad to nije rekao.",
   "pazite": "Ako vas poznato lice ili glas traži novac, prekinite i sami nazovite osobu na broj koji već imate.",
-  "veza": "#prijevara-poznata-lica"
+  "engleski": "deepfake",
+  "izgovor": "dip-fejk"
  },
  {
   "id": "dvofaktorska",
   "pojam": "Dvostruka potvrda (prijava u dva koraka)",
-  "izgovor": "engleski: two-factor, 2FA",
   "kratko": "Uz lozinku tražite i drugi dokaz da ste to vi – kod iz SMS-a ili potvrdu u aplikaciji.",
   "primjer": "Prijavljujete se u e-Građane lozinkom, a zatim potvrdite na mobitelu.",
   "pazite": "Kod koji vam stigne služi samo vama. Tko vas ga traži, krade vam račun.",
-  "veza": "#prijevara-kod"
+  "engleski": "two-factor authentication, 2FA",
+  "izgovor": "tu-faktor"
  },
  {
   "id": "e-gradjani",
@@ -71,9 +75,10 @@
  {
   "id": "haker",
   "pojam": "Haker i hakiranje",
-  "izgovor": "engleski: hacker",
   "kratko": "Haker je osoba koja upada u tuđa računala, mobitele ili račune. Hakiranje je taj upad.",
-  "primjer": "„Hakirali su mi Facebook“ znači da je netko drugi ušao u vaš račun i sad piše u vaše ime."
+  "primjer": "„Hakirali su mi Facebook“ znači da je netko drugi ušao u vaš račun i sad piše u vaše ime.",
+  "engleski": "hacker",
+  "izgovor": "haker"
  },
  {
   "id": "halucinacija",
@@ -84,46 +89,47 @@
  {
   "id": "kiberneticki",
   "pojam": "Kibernetički",
-  "izgovor": "engleski: cyber, „sajber“",
   "kratko": "Sve što se tiče računala, mobitela i interneta. Kibernetički napad je napad preko interneta, a kibernetički kriminal krađa i prijevara na internetu.",
-  "primjer": "Nacionalni CERT u Hrvatskoj bilježi kibernetičke incidente – najviše je lažnih poruka."
+  "primjer": "Nacionalni CERT u Hrvatskoj bilježi kibernetičke incidente – najviše je lažnih poruka.",
+  "engleski": "cyber",
+  "izgovor": "sajber"
  },
  {
   "id": "kloniranje-glasa",
   "pojam": "Kloniranje glasa",
   "kratko": "AI iz kratke snimke glasa – npr. videa s društvenih mreža – napravi glas koji zvuči kao vaše dijete ili unuk.",
-  "pazite": "Pomaže obiteljska lozinka. Tko je ne zna, nije vaš – koliko god zvučao isto.",
-  "veza": "#savjet-obiteljska-lozinka"
+  "pazite": "Pomaže obiteljska lozinka. Tko je ne zna, nije vaš – koliko god zvučao isto."
  },
  {
   "id": "kod-sms",
   "pojam": "Kod iz SMS-a (jednokratna lozinka)",
-  "izgovor": "engleski: OTP",
   "kratko": "Kratak broj koji vam banka ili služba pošalje da potvrdite da ste to vi. Vrijedi samo nekoliko minuta.",
   "pazite": "Nikome ga ne govorite – ni „banci“, ni „policiji“, ni „prijateljici kojoj je greškom stigao“.",
-  "veza": "#prijevara-kod"
+  "engleski": "one-time password, OTP",
+  "izgovor": "ou-ti-pi"
  },
  {
   "id": "kolacici",
   "pojam": "Kolačići",
-  "izgovor": "engleski: cookies, „kukis“",
   "kratko": "Male datoteke kojima stranica pamti vas i vaše postavke. Zato iskoči prozor s pitanjem prihvaćate li ih.",
-  "primjer": "Ako niste sigurni, odaberite „Odbij“ ili „Samo nužni“ – stranica će i dalje raditi."
+  "primjer": "Ako niste sigurni, odaberite „Odbij“ ili „Samo nužni“ – stranica će i dalje raditi.",
+  "engleski": "cookies",
+  "izgovor": "kukis"
  },
  {
   "id": "kriptovalute",
   "pojam": "Kriptovalute",
-  "izgovor": "npr. bitcoin",
   "kratko": "Digitalni „novac“ koji ne izdaje država ni banka. Vrijednost mu jako skače i pada.",
   "pazite": "Tko vas nazove i nudi sigurnu zaradu od kriptovaluta – prevarant je. Ulaganje nikad na temelju poziva ili oglasa.",
-  "veza": "#upozorenja"
+  "engleski": "cryptocurrency",
+  "izgovor": "kripto",
+  "vrste": "bitcoin, ethereum"
  },
  {
   "id": "lozinka",
   "pojam": "Lozinka i PIN",
   "kratko": "Lozinka je tajna riječ za ulaz u račun, a PIN tajni broj za karticu ili mobitel.",
-  "pazite": "Ne upisujte ih nikome i nigdje osim tamo gdje ste ih sami postavili. Ne zapisujte ih u mobitel. Najlakše je s upravljačem lozinki – pogledajte preporuke.",
-  "veza": "#preporuke"
+  "pazite": "Ne upisujte ih nikome i nigdje osim tamo gdje ste ih sami postavili. Ne zapisujte ih u mobitel. Najlakše je s upravljačem lozinki – pogledajte preporuke."
  },
  {
   "id": "m-token",
@@ -134,76 +140,79 @@
  {
   "id": "phishing",
   "pojam": "Phishing",
-  "izgovor": "fišing",
   "kratko": "Lažna poruka koja „peca“ vaše podatke. Izgleda kao da je od banke, pošte ili države, a vodi na lažnu stranicu.",
   "primjer": "„Vaša pošiljka čeka, platite 1,99 €“ s poveznicom na stranicu koja nije prava pošta.",
   "pazite": "Ne klikajte. Sami otvorite službenu aplikaciju ili upišite adresu.",
-  "veza": "#prijevara-paket"
+  "engleski": "phishing",
+  "izgovor": "fišing"
  },
  {
   "id": "smishing",
   "pojam": "Smishing i vishing",
-  "izgovor": "smišing, višing",
   "kratko": "Isti trik kao phishing, samo drugim putem: smishing preko SMS-a, vishing preko telefonskog poziva.",
-  "veza": "#prijevara-banka"
+  "engleski": "smishing, vishing",
+  "izgovor": "smišing, višing"
  },
  {
   "id": "poveznica",
   "pojam": "Poveznica",
-  "izgovor": "engleski: link",
   "kratko": "Plavi ili podcrtani tekst u poruci ili na stranici. Kad ga dotaknete, otvori se druga stranica.",
-  "pazite": "Najveći broj prijevara počinje klikom na poveznicu iz nepoznate poruke."
+  "pazite": "Najveći broj prijevara počinje klikom na poveznicu iz nepoznate poruke.",
+  "engleski": "link"
  },
  {
   "id": "prompt",
   "pojam": "Prompt",
-  "izgovor": "prompt",
   "kratko": "Ono što napišete ili kažete AI-ju – vaše pitanje ili uputa.",
-  "primjer": "„Napiši čestitku za 80. rođendan moje sestre, toplo i kratko.“"
+  "primjer": "„Napiši čestitku za 80. rođendan moje sestre, toplo i kratko.“",
+  "engleski": "prompt"
  },
  {
   "id": "qr-kod",
   "pojam": "QR-kod",
-  "izgovor": "kju-ar ili ku-er kod",
   "kratko": "Kvadratić od crnih točkica. Kad ga snimite mobitelom, otvori se stranica ili podaci za plaćanje.",
-  "pazite": "Ne skenirajte QR-kodove s letaka i naljepnica nepoznatog porijekla, osobito na parkiralištima."
+  "pazite": "Ne skenirajte QR-kodove s letaka i naljepnica nepoznatog porijekla, osobito na parkiralištima.",
+  "engleski": "QR code",
+  "izgovor": "kju-ar ili ku-er kod"
  },
  {
   "id": "spam",
   "pojam": "Spam (neželjena pošta)",
-  "izgovor": "spem",
   "kratko": "Poruke koje niste tražili – reklame, lažni dobici, sumnjive ponude.",
-  "primjer": "Mapa „Neželjeno“ u e-pošti. Što je tamo, ne otvarajte i ne odgovarajte."
+  "primjer": "Mapa „Neželjeno“ u e-pošti. Što je tamo, ne otvarajte i ne odgovarajte.",
+  "engleski": "spam",
+  "izgovor": "spem"
  },
  {
   "id": "spoofing",
   "pojam": "Lažiranje broja ili pošiljatelja",
-  "izgovor": "engleski: spoofing, „spufing“",
   "kratko": "Prevarant može učiniti da na ekranu piše ime vaše banke ili broj policije – a zapravo zove on.",
-  "pazite": "Ime na ekranu nije dokaz. Prekinite i sami nazovite broj s poleđine kartice."
+  "pazite": "Ime na ekranu nije dokaz. Prekinite i sami nazovite broj s poleđine kartice.",
+  "engleski": "spoofing",
+  "izgovor": "spufing"
  },
  {
   "id": "virus",
   "pojam": "Virus i zlonamjerni program",
-  "izgovor": "engleski: malware, „malver“",
   "kratko": "Program koji se potajno instalira i krade podatke ili šteti mobitelu.",
   "pazite": "Najčešće stiže kroz privitak ili aplikaciju s poveznice. Instalirajte samo iz službene trgovine.",
-  "veza": "#preporuke"
+  "engleski": "malware",
+  "izgovor": "malver"
  },
  {
   "id": "wifi",
   "pojam": "Wi-Fi",
-  "izgovor": "vaj-faj ili vi-fi",
   "kratko": "Bežični internet. Kod kuće je vaš, u kafiću ili na aerodromu je javni.",
-  "pazite": "Na javnom Wi-Fi-ju ne ulazite u bankarstvo. Pričekajte da dođete kući ili koristite mobilne podatke."
+  "pazite": "Na javnom Wi-Fi-ju ne ulazite u bankarstvo. Pričekajte da dođete kući ili koristite mobilne podatke.",
+  "engleski": "Wi-Fi",
+  "izgovor": "vaj-faj ili vi-fi"
  },
  {
   "id": "skinovi",
   "pojam": "Skinovi (u igricama)",
-  "izgovor": "engleski: skins",
   "kratko": "Izgled lika u igrici – odjeća, frizura, oružje. Djeca ih često kupuju za pravi novac.",
   "primjer": "Poruka „Besplatni skinovi – samo upiši lozinku od igre“.",
   "pazite": "Besplatni skinovi preko poveznice su trik za krađu lozinke ili podataka roditeljske kartice. Razgovarajte s djecom o tome.",
-  "veza": "#obitelj"
+  "engleski": "skins"
  }
 ]
