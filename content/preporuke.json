@@ -23,8 +23,9 @@
      "naziv": "Bitwarden – besplatni upravitelj lozinki",
      "opis": "Pamti sve lozinke umjesto vas, a vi pamtite samo jednu. Besplatna verzija je dovoljna za jednu osobu.",
      "cijena": "Besplatno",
-     "link": "https://bitwarden.com",
-     "aff": ""
+     "link": "https://play.google.com/store/apps/details?id=com.x8bit.bitwarden&hl=hr",
+     "aff": "",
+     "link2": "https://apps.apple.com/hr/app/bitwarden-password-manager/id1137397744"
     }
    ]
   },
