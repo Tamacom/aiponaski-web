@@ -79,6 +79,10 @@ cf = re.search(r"<script[^>]*cloudflareinsights[^>]*></script>", src)
 cf_tag = cf.group(0) if (cf and not PREVIEW) else ''
 steam_js = src[src.find("(function(){const cv=document.getElementById('hveo')"):]
 steam_js = steam_js[:steam_js.find('})();') + 5]
+# veliki dim u gornjem kutu stranice (isti kao na ostalim stranicama: pageVeil iz index.html)
+i = src.find('function pageVeil(h){')
+veil_js = src[i:src.find('\nfunction startRk', i)]
+veil_js = 'const app=document.querySelector("main");let pgRAF=0;\n' + veil_js + '\npageVeil("kit");'
 
 def fix_links(h, depth, active_kit=True):
     h = h.replace('src="img/', 'src="' + asset(depth, 'img/'))
@@ -158,6 +162,7 @@ document.addEventListener('click',ev=>{{
 }});
 }}
 {steam_js}
+{veil_js}
 </script>
 {cf_tag}
 </body>
