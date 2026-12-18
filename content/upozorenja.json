@@ -1,5 +1,85 @@
 [
  {
+  "datum": "2026-12-17",
+  "izvor": "Dalmacija Danas",
+  "regija": "hr",
+  "naslov": "Mislio je da ulaže – ostao bez 326.521 eura",
+  "tekst": "74-godišnjak s juga Dalmacije javio se na oglas tvrtke koja je tvrdila da ulaže u kriptovalute i sirovine. Od veljače 2025. do ožujka 2026. uplaćivao je u više navrata, a onda su prestali odgovarati.",
+  "savjet": "Ulaganje nikad na temelju oglasa ili poziva. Provjerite na hanfa.hr smije li tvrtka uopće nuditi ulaganja.",
+  "link": "https://www.dalmacijadanas.hr/velika-prijevara-na-jugu-dalmacije-muskarac-mislio-da-ulaze-novac-ostao-bez-cak-326-521-eura/"
+ },
+ {
+  "datum": "2026-12-17",
+  "izvor": "BBŽ info / PU požeško-slavonska",
+  "regija": "hr",
+  "naslov": "Internetska „ljubav“ odnijela novac i motornu pilu",
+  "tekst": "63-godišnjak s područja Brestovca uplatio je novac ženi koju je upoznao preko interneta i koja je trebala doći živjeti kod njega. Dvojica muškaraca uzela su još novac „za prijevoz“ i njegovu motornu pilu.",
+  "savjet": "Ako vas netko koga poznajete samo s interneta traži novac ili stvari, prvo razgovarajte s nekim kome vjerujete.",
+  "link": "https://bbzinfo.hr/ljubavna-prijevara-brestovac-novac-motorna-pila-2026/"
+ },
+ {
+  "datum": "2026-12-16",
+  "izvor": "tportal",
+  "regija": "hr",
+  "naslov": "„Posao od kuće“ – uplatila oko 11.000 eura",
+  "tekst": "53-godišnja Đakovčanka povjerovala je u ponudu rada od kuće i internetske prodaje. Misleći da ulaže u posao, od 3. do 7. prosinca više je puta uplatila novac nepoznatom prevarantu.",
+  "savjet": "Pravi posao ne traži da vi prvo uplatite svoj novac.",
+  "link": "https://www.tportal.hr/vijesti/clanak/dakovcanka-izgubila-11-tisuca-eura-na-internetskoj-prodaji-policija-trazi-prevaranta-20261216"
+ },
+ {
+  "datum": "2026-12-15",
+  "izvor": "Index.hr",
+  "regija": "hr",
+  "naslov": "Lažni policajac prijetio 91-godišnjakinji zatvorom",
+  "tekst": "Muškarac je nazvao Šibenčanku, predstavio se kao policajac i rekao da na računu ima krivotvoreni novac. Prijetio joj je zatvorom. Podigla je 38.000 eura i predala ih muškarcu na vratima.",
+  "savjet": "Policija nikad ne traži da podignete novac i predate ga nekome. Prekinite poziv i sami nazovite 192.",
+  "link": "https://www.index.hr/vijesti/clanak/lazni-policajac-prevario-sibencanku-91-za-38000-eura-prijetio-joj-zatvorom/2868802.aspx",
+  "primjer": {
+   "posiljatelj": "📞 Poziv · „Policija“",
+   "tekst": "„Gospođo, na vašem računu je krivotvoreni novac. Ako ga ne predate našem kolegi, ići ćete u zatvor.“"
+  }
+ },
+ {
+  "datum": "2026-12-14",
+  "izvor": "tportal",
+  "regija": "hr",
+  "naslov": "Oglas za brzu zaradu: obećali 104.000 eura, uzeli desetke tisuća",
+  "tekst": "63-godišnjak s varaždinskog područja kliknuo je na oglas na društvenoj mreži i uplatio 250 eura. Mjesecima su ga zvali lažni agenti, direktori i „policajci“ i tražili nove uplate, i preko kripto-bankomata. Obećana isplata nikad nije stigla.",
+  "savjet": "Ako morate platiti da biste dobili „svoj“ novac, to je prijevara. Prekinite kontakt.",
+  "link": "https://www.tportal.hr/vijesti/clanak/kliknuo-na-oglas-za-brzu-zaradu-i-izgubio-desetke-tisuca-eura-20261214"
+ },
+ {
+  "datum": "2026-12-09",
+  "izvor": "PU primorsko-goranska",
+  "regija": "hr",
+  "naslov": "Platio hotel preko poveznice – rezervacija nije bila plaćena",
+  "tekst": "53-godišnjak rezervirao je hotel preko interneta i platio preko poveznice koju je dobio u aplikaciji, misleći da je to stranica za rezervacije. U hotelu je saznao da ništa nije plaćeno. Šteta: više od 1.100 eura.",
+  "savjet": "Plaćajte samo unutar službene aplikacije za rezervacije ili izravno hotelu, nikad preko poveznice iz poruke.",
+  "link": "https://primorsko-goranska-policija.gov.hr/vijesti/nepoznati-pocinitelji-racunalnim-prijevarama-ostetili-fizicku-i-pravnu-osobu/37207"
+ },
+ {
+  "datum": "2026-12-08",
+  "izvor": "PU splitsko-dalmatinska",
+  "regija": "hr",
+  "naslov": "Lažno „ažuriranje“ aplikacije banke",
+  "tekst": "Dvije osobe sa solinskog područja otvorile su poveznicu za navodno ažuriranje aplikacije OTPgo. Nakon toga s računa im je skinuto 450 i 850,70 eura.",
+  "savjet": "Aplikaciju banke ažurirajte samo u trgovini aplikacija na mobitelu (Google Play ili App Store), nikad preko poveznice iz poruke.",
+  "link": "https://splitsko-dalmatinska-policija.gov.hr/vijesti/tri-nove-prijave-racunalnih-prijevara-gradjani-osteceni-za-ukupno-3-800-70-eura/47635",
+  "primjer": {
+   "posiljatelj": "Banka",
+   "tekst": "Vaša aplikacija OTPgo je zastarjela. Ažurirajte odmah: <u>otpgo-azuriranje.com</u>"
+  }
+ },
+ {
+  "datum": "2026-12-02",
+  "izvor": "PU primorsko-goranska",
+  "regija": "hr",
+  "naslov": "Na Krku povjerovala lažnom članu obitelji",
+  "tekst": "62-godišnjakinja dobila je poruku u aplikaciji od nekoga tko se predstavio kao član njezine obitelji i hitno tražio novac. Uplatila je oko 1.800 eura na inozemni račun.",
+  "savjet": "Prije svake uplate nazovite člana obitelji na broj koji već imate. Dogovorite obiteljsku lozinku.",
+  "link": "https://primorsko-goranska-policija.gov.hr/vijesti/troje-gradjana-s-podrucja-opatije-i-krka-osteceno-za-gotovo-50-000-eura-u-internetskim-prijevarama/37181"
+ },
+ {
   "datum": "2026-10-06",
   "izvor": "Nacionalni CERT",
   "naslov": "Od siječnja do rujna 1.203 kibernetička incidenta – najviše phishinga",

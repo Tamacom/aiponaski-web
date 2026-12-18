@@ -1,6 +1,69 @@
 [
  {
   "tip": "policija",
+  "datum": "2026-12",
+  "zupanija": "Dubrovačko-neretvanska",
+  "kanal": "Oglas / ulaganje",
+  "poruka": "Lažno ulaganje u kripto i sirovine: 74-godišnjak izgubio 326.521 €.",
+  "izvor": "Dalmacija Danas",
+  "link": "https://www.dalmacijadanas.hr/velika-prijevara-na-jugu-dalmacije-muskarac-mislio-da-ulaze-novac-ostao-bez-cak-326-521-eura/"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026-12",
+  "zupanija": "Osječko-baranjska",
+  "kanal": "Internet",
+  "poruka": "Lažni posao od kuće: Đakovčanka uplatila oko 11.000 €.",
+  "izvor": "tportal",
+  "link": "https://www.tportal.hr/vijesti/clanak/dakovcanka-izgubila-11-tisuca-eura-na-internetskoj-prodaji-policija-trazi-prevaranta-20261216"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026-12",
+  "zupanija": "Šibensko-kninska",
+  "kanal": "Poziv",
+  "poruka": "Lažni policajac: 91-godišnjakinja predala 38.000 € na vratima.",
+  "izvor": "Index.hr",
+  "link": "https://www.index.hr/vijesti/clanak/lazni-policajac-prevario-sibencanku-91-za-38000-eura-prijetio-joj-zatvorom/2868802.aspx"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026-12",
+  "zupanija": "Varaždinska",
+  "kanal": "Društvene mreže / oglas",
+  "poruka": "Oglas za brzu zaradu: 63-godišnjak izgubio desetke tisuća eura.",
+  "izvor": "tportal",
+  "link": "https://www.tportal.hr/vijesti/clanak/kliknuo-na-oglas-za-brzu-zaradu-i-izgubio-desetke-tisuca-eura-20261214"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026-12",
+  "zupanija": "Splitsko-dalmatinska",
+  "kanal": "SMS / poveznica",
+  "poruka": "Lažno ažuriranje aplikacije OTPgo u Solinu: 450 € i 850,70 €.",
+  "izvor": "PU splitsko-dalmatinska",
+  "link": "https://splitsko-dalmatinska-policija.gov.hr/vijesti/tri-nove-prijave-racunalnih-prijevara-gradjani-osteceni-za-ukupno-3-800-70-eura/47635"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026-12",
+  "zupanija": "Primorsko-goranska",
+  "kanal": "Poruka u aplikaciji",
+  "poruka": "Krk: lažni član obitelji, uplaćeno oko 1.800 €.",
+  "izvor": "PU primorsko-goranska",
+  "link": "https://primorsko-goranska-policija.gov.hr/vijesti/troje-gradjana-s-podrucja-opatije-i-krka-osteceno-za-gotovo-50-000-eura-u-internetskim-prijevarama/37181"
+ },
+ {
+  "tip": "policija",
+  "datum": "2026-12",
+  "zupanija": "Karlovačka",
+  "kanal": "Poziv",
+  "poruka": "Duga Resa: lažna nesreća kćeri – žena nazvala kćer i nije predala 48.000 €. Osumnjičeni uhićen.",
+  "izvor": "Index.hr",
+  "link": "https://www.index.hr/vijesti/clanak/u-dugoj-resi-uhicen-bugarin-pokusao-je-prevariti-zenu-za-48000-eura/2868109.aspx"
+ },
+ {
+  "tip": "policija",
   "datum": "2026-05",
   "zupanija": "Splitsko-dalmatinska",
   "kanal": "Poziv",
