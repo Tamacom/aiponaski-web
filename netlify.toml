@@ -1,6 +1,8 @@
 [build]
   publish = "."
   functions = "netlify/functions"
+  # stranice serije Klik ili trik? i sitemap.xml rade se iz content/prijevare.json
+  command = "python3 tools/kit_stranice.py . . site"
 
 # Sigurnosna zaglavlja za cijelu stranicu
 [[headers]]

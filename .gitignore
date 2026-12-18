@@ -1,2 +1,6 @@
 node_modules/
 .netlify/
+# rade se automatski pri objavi (tools/kit_stranice.py)
+klik-ili-trik/
+css/aiponaski.css
+sitemap.xml

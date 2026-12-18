@@ -27,7 +27,7 @@
   "pitanje":"Mami na računalu iskoči ovaj prozor.","posiljatelj":"⚠️ Upozorenje sustava","poruke":[{"tekst":"VAŠE RAČUNALO JE ZARAŽENO! Ne gasite računalo. Odmah nazovite podršku: +44 ••• ••• ••••"}],
   "zastavice":[["Strah i panika","Crvena boja, glasan zvuk, «odmah»."],["Broj za nazvati","Prava upozorenja ne traže da zovete broj."],["Žele pristup računalu","Traže da instalirate program."]],
   "napravite":"Microsoft, Apple i Google vas neće sami zvati. Zatvorite prozor – ako ne ide, ugasite računalo. Nikome nepoznatom ne dajte pristup."},
- {"id":"ljubavna","broj":"08","naziv":"Ljubavne prijevare i „prijatelji“ s interneta","kratko":"Simpatična osoba piše tjednima – pa zatreba novac.",
+ {"id":"ljubavna","broj":"08","naziv":"Ljubavne prevare i „prijatelji“ s interneta","kratko":"Simpatična osoba piše tjednima – pa zatreba novac.",
   "pitanje":"Mama se tjednima dopisuje s novim „prijateljem“.","posiljatelj":"Marko 💙","poruke":[{"tekst":"Draga, zapeo sam na carini i trebam 800 € da me puste. Vratit ću ti čim se vidimo. Ne govori nikome, molim te."}],
   "zastavice":[["Poznajete ga samo online","Nikad se niste vidjeli uživo."],["Iznenadna nevolja","Carina, bolnica, putovanje."],["Tajna","«Ne govori nikome»."]],
   "napravite":"Novac osobi koju znate samo s interneta – ne. Razgovarajte s nekim bliskim prije nego što išta pošaljete."},
