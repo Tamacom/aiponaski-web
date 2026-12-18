@@ -527,7 +527,7 @@ nav.main a.navhelp{background:#fdecea;color:var(--red)}nav.main a.navhelp:hover,
 .bb-kraj{border-left-color:#ffcc80;background:#fffaf5}.sigt{font-family:Poppins,sans-serif;font-style:italic;color:var(--orange);font-size:1.3em}
 .bilten-broj{position:relative}.bilten-broj>.wrap{position:relative;z-index:1}.bveo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @keyframes tick{to{transform:translateX(-50%)}}
-.ticker a.t-dobro b{color:#a5d6a7}.ticker a.t-dobro:before{background:#66bb6a}.ticker a.t-knjiga b{color:#ffcc80}.ticker a.t-savjet b{color:#90caf9}.ticker a.t-savjet:before{background:#90caf9}.ticker a.t-upozorenje b{color:#ffab91}.ticker a.t-novo b{color:#fff}.ticker .tkin{animation-duration:150s}
+.ticker a.t-dobro b{color:#a5d6a7}.ticker a.t-dobro:before{background:#66bb6a}.ticker a.t-knjiga b{color:#ffcc80}.ticker a.t-savjet b{color:#90caf9}.ticker a.t-savjet:before{background:#90caf9}.ticker a.t-upozorenje b{color:#ffab91}.ticker a.t-novo b{color:#fff}.ticker .tkin{animation-duration:150s}.ticker a i.td{font-style:normal;font-weight:700;color:#fff;opacity:.85;margin-right:8px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.ticker .tk{overflow-x:auto}}
 nav.main a{padding:10px 9px;white-space:nowrap}
 .issue{display:block;text-decoration:none;padding:18px 0;border-top:1px solid #d9dde6}.issue:hover b{text-decoration:underline}
@@ -850,12 +850,12 @@ function kUpd(){const a=$('#kmap'),b=$('#ksum'),c=$('#klist');if(a)a.innerHTML=k
   app.querySelectorAll('[data-kan]').forEach(x=>x.classList.toggle('on',x.dataset.kan===KF.kanal));app.querySelectorAll('[data-dana]').forEach(x=>x.classList.toggle('on',+x.dataset.dana===KF.dana));
   const s=$('#kzSel');if(s)s.value=KF.z}
 function tickerHTML(){const L={dobro:'Dobra vijest',knjiga:'Iz knjige',savjet:'Savjet',upozorenje:'Upozorenje',novo:'Novo'};
-  const by=t=>(D.traka||[]).filter(x=>x.tip===t).map(x=>[x.link||'#',x.tip,x.tekst]);
-  const G=by('dobro'),K=by('knjiga'),S=by('savjet'),U=(D.upozorenja||[]).slice(0,3).map(u=>['#upozorenja','upozorenje',u.naslov]);
+  const by=t=>(D.traka||[]).filter(x=>x.tip===t).map(x=>[x.link||'#',x.tip,x.tekst,x.datum]);
+  const G=by('dobro'),K=by('knjiga'),S=by('savjet'),U=(D.upozorenja||[]).slice(0,3).map(u=>['#upozorenja','upozorenje',u.naslov,u.datum]);
   const N=[['#kviz','novo','Kviz: možete li razlikovati prijevaru od obične poruke?'],['#karta','novo','Anketa: koja prijevara najčešće uspije?'],['#bilten','novo','Tjedno po naški – besplatni bilten svaki tjedan'],['#knjige','novo','Uskoro nova knjiga „Zini da ti kažem“']];
-  const B=D.bilten||[],T=B[0]?[['#bilten-'+B[0].broj,'novo','Bilten br. '+B[0].broj+': '+B[0].naslov]]:[];
+  const B=D.bilten||[],T=B[0]?[['#bilten-'+B[0].broj,'novo','Bilten br. '+B[0].broj+': '+B[0].naslov,B[0].datum]]:[];
   const R=[G,K,U,S,N],n=Math.max(...R.map(r=>r.length));for(let i=0;i<n;i++)R.forEach(r=>r[i]&&T.push(r[i]));
-  const one=T.map(([h,t,x])=>`<a href="${esc(h)}" class="t-${t}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''}><b>${L[t]}</b><span>${esc(x)}</span></a>`).join('');
+  const one=T.map(([h,t,x,d])=>`<a href="${esc(h)}" class="t-${t}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''}>${d?`<i class="td">${fmt(d)}</i>`:''}<b>${L[t]}</b><span>${esc(x)}</span></a>`).join('');
   return `<div class="ticker" role="region" aria-label="Novosti"><div class="lb">Novo</div><div class="tk"><div class="tkin">${one}<div style="display:flex" aria-hidden="true">${one.replace(/<a /g,'<a tabindex="-1" ')}</div></div></div></div>`}
 function biltenBroj(b){const P=t=>[].concat(t||[]).map(x=>`<p>${esc(x)}</p>`).join('');
  const blk=d=>{switch(d.tip){
