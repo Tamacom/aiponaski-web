@@ -375,7 +375,7 @@ def knjige_hub():
 CIT_PITANJA = [
     ('Gdje je moj ključ?', 'Ključ ste dobili e-mailom od Gumroada odmah nakon kupnje. Vidite ga i u svojoj Gumroad biblioteci (Library) kad se prijavite na gumroad.com istom e-mail adresom kojom ste kupili. Najlakše ga je kopirati i zalijepiti u čitaonicu.'),
     ('Kako otvorim knjigu na mobitelu?', 'Kliknite „Otvorite čitaonicu“ na ovoj stranici, zalijepite ključ i kliknite „Otvori knjigu“. Ništa se ne instalira. Slova povećate gumbom „A+ Veće“, a sadržaj otvorite gumbom „☰ Sadržaj“.'),
-    ('Kako poslati knjigu mami i tati?', 'Jedna kupnja vrijedi za vas i još dvoje vaših najdražih. Pošaljite im poveznicu aiponaski.com/citaonica i svoj ključ, porukom ili e-mailom. Još je bolje sjesti zajedno uz kavu i prvi put je otvoriti s njima. Ne trebaju e-mail adresu ni korisnički račun.'),
+    ('Kako poslati knjigu mami i tati?', 'Jedna kupnja vrijedi za vas i još dvoje vaših najdražih. Na vrhu ove stranice zalijepite ključ i kliknite „Napravi link za mamu i tatu“. Link pošaljite porukom – kad kliknu na njega, knjiga se sama otvori. Ne trebaju e-mail adresu ni korisnički račun. Još je bolje sjesti zajedno uz kavu i prvi put je otvoriti s njima.'),
     ('Kako napisati posvetu?', 'U čitaonici kliknite „✎ Posveta“ i napišite nekoliko riječi od srca. Posvetu možete ispisati i osobno uručiti ili spremiti kao PDF i poslati porukom.'),
     ('Mogu li knjigu ispisati?', 'Stranice za ispis (podsjetnik za hladnjak i ostalo) možete ispisati iz čitaonice gumbom „🖨 Ispiši / spremi kao PDF“. Cijela knjiga čita se u pregledniku.'),
     ('Ključ ne radi, što sad?', 'Provjerite da ste kopirali cijeli ključ, bez razmaka na početku i kraju. Ako i dalje ne radi, pišite na kontakt@aiponaski.com i napišite e-mail adresu kojom ste kupili knjigu. Javit ću vam se što prije.'),
@@ -384,22 +384,45 @@ CIT_PITANJA = [
 def citaonica_page():
     d = 1
     pit = ''.join(f'<details class="card" style="margin-top:10px"><summary style="font-weight:700;cursor:pointer">{e(a)}</summary><p style="margin-top:8px">{e(b)}</p></details>' for a, b in CIT_PITANJA)
+    inp = 'font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid #c9cfdb;min-height:50px;width:100%;max-width:520px;font-family:inherit'
     body = f'''<section class="ep"><div class="wrap det" style="align-items:center">
 <img src="{asset(d, 'img/vodic.jpg')}" alt="Naslovnica knjige AI i digitalne prijevare" style="max-width:320px;width:100%;justify-self:center;border-radius:10px;box-shadow:0 20px 40px #0003">
 <div><div class="kick">Za kupce</div><h1>Čitaonica</h1>
-<p class="lead">Ovdje čitate knjigu <b>„AI i digitalne prijevare“</b>. Trebate samo svoj osobni ključ.</p>
-<ol class="koraci" style="margin-top:16px"><li>Kliknite <b>Otvorite čitaonicu</b>.</li><li>Zalijepite svoj ključ (stigao vam je e-mailom od Gumroada).</li><li>Kliknite <b>Otvori knjigu</b>.</li></ol>
-<div class="btns" style="margin-top:18px"><a class="btn" href="{CIT}" target="_blank" rel="noopener">Otvorite čitaonicu</a></div>
-<p class="small" style="margin-top:12px">Još nemate knjigu? <a href="/knjige/ai-i-digitalne-prijevare/">Pogledajte knjigu</a></p>
+<p class="lead">Ovdje čitate knjigu <b>„AI i digitalne prijevare“</b>. Trebate samo svoj osobni ključ – stigao vam je e-mailom od Gumroada.</p>
+<form id="kform" style="margin-top:18px" autocomplete="off">
+<label for="kk" style="font-weight:700;display:block;margin-bottom:6px">Vaš ključ</label>
+<input id="kk" style="{inp}" spellcheck="false" autocapitalize="characters" placeholder="Zalijepite ključ ovdje">
+<p id="kerr" class="small" style="color:#b3261e;margin-top:6px" hidden>Ključ izgleda prekratko. Kopirajte ga iz e-maila do kraja.</p>
+<div class="btns" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn" type="submit">Otvori knjigu</button><button class="btn out" type="button" id="klink">Napravi link za mamu i tatu</button></div>
+</form>
+<div id="kout" class="disc" style="margin-top:16px" hidden>
+<b>Link za vaše najdraže</b>
+<p style="margin-top:6px">Pošaljite ga porukom (WhatsApp, Viber, SMS). Kad kliknu na njega, knjiga se sama otvori – ništa ne trebaju prepisivati.</p>
+<input id="klnk" style="{inp};margin-top:8px;font-size:14px" readonly>
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn" type="button" id="kshare">Pošalji link</button><button class="btn out" type="button" id="kcopy">Kopiraj link</button></div>
+<p class="small" style="margin-top:10px">Link vrijedi kao vaš ključ: šaljite ga samo onima kojima poklanjate knjigu.</p>
+</div>
+<p class="small" style="margin-top:14px">Ključ vam nije pri ruci? <a href="{CIT}" target="_blank" rel="noopener">Otvorite čitaonicu</a> – ako ste je već otvarali na ovom uređaju, knjiga će vas čekati. Još nemate knjigu? <a href="/knjige/ai-i-digitalne-prijevare/">Pogledajte knjigu</a></p>
 </div></div></section>
 <section class="white ep"><div class="wrap">
 <h2>Česta pitanja</h2>
 <div style="max-width:760px;margin-top:12px">{pit}</div>
 <p style="margin-top:22px">Niste našli odgovor? Pišite na <a href="mailto:kontakt@aiponaski.com"><b>kontakt@aiponaski.com</b></a>.</p>
 </div></section>
+<script>
+(function(){{
+var CIT={json.dumps(CIT.rstrip('/') + '/')};
+function kljuc(){{var k=document.getElementById('kk').value.replace(/\\s+/g,'').toUpperCase();var ok=/^[A-Z0-9-]{{8,64}}$/.test(k);document.getElementById('kerr').hidden=ok;return ok?k:''}}
+function link(k){{return CIT+'#kljuc='+encodeURIComponent(k)}}
+document.getElementById('kform').addEventListener('submit',function(e){{e.preventDefault();var k=kljuc();if(k)window.open(link(k),'_blank','noopener')}});
+document.getElementById('klink').addEventListener('click',function(){{var k=kljuc();if(!k)return;var o=document.getElementById('kout');document.getElementById('klnk').value=link(k);o.hidden=false;o.scrollIntoView({{behavior:'smooth',block:'nearest'}})}});
+document.getElementById('kshare').addEventListener('click',function(){{var u=document.getElementById('klnk').value,t='Poklanjam ti knjigu „AI i digitalne prijevare“. Klikni na link i knjiga će se otvoriti:';if(navigator.share)navigator.share({{text:t+' '+u}}).catch(function(){{}});else document.getElementById('kcopy').click()}});
+document.getElementById('kcopy').addEventListener('click',function(){{var b=this,u=document.getElementById('klnk');(navigator.clipboard?navigator.clipboard.writeText(u.value):Promise.reject()).then(function(){{b.textContent='Kopirano ✓'}}).catch(function(){{u.select();b.textContent='Označeno – kopirajte'}})}});
+}})();
+</script>
 {kjs('citaonica')}'''
     return page(d, 'Čitaonica – upute za kupce knjige | AI po naški',
-                'Kako otvoriti e-knjigu AI i digitalne prijevare: gdje je ključ, kako je poslati roditeljima, kako napisati posvetu i što ako ključ ne radi.',
+                'Kako otvoriti e-knjigu AI i digitalne prijevare: gdje je ključ, kako je poslati roditeljima jednim linkom, kako napisati posvetu i što ako ključ ne radi.',
                 f'{SITE}/citaonica/', body)
 
 # ---------- zapisivanje ----------
