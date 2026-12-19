@@ -241,7 +241,7 @@ def episode(p, i):
 </div>
 </div></section>
 <section><div class="wrap">
-<div class="knj"><div><h2>Želite znati prepoznati i sljedeći trik?</h2><p style="margin-top:6px;opacity:.85">Knjiga „AI i digitalne prijevare“ – velika slova, jednostavno objašnjeno. Za vas ili kao poklon roditeljima.</p></div><a class="btn" href="{home('#knjige')}">Pogledajte knjigu</a></div>
+<div class="knj"><div><h2>Želite znati prepoznati i sljedeći trik?</h2><p style="margin-top:6px;opacity:.85">Knjiga „AI i digitalne prijevare“ – velika slova, jednostavno objašnjeno. Za vas ili kao poklon roditeljima.</p></div><a class="btn" href="{'/knjige/ai-i-digitalne-prijevare/' if not PREVIEW else home('#knjige')}">Pogledajte knjigu</a></div>
 </div></section>'''
     return page(dd, title, desc, canon(p['id']), body, minimal=True)
 
@@ -275,6 +275,101 @@ def hubpage():
                 'Sve epizode serije Klik ili trik?: lažni SMS o paketu, poruke „iz banke“, lažni policajac, „Bok mama, novi broj“ i druge. Primjeri, znakovi prijevare i što napraviti.',
                 canon(), body)
 
+# ---------- stranice knjiga: /knjige/ i /knjige/<id>/ (iz content/knjige.json) ----------
+KN = json.load(open(os.path.join(repo, 'content/knjige.json'), encoding='utf-8'))
+RV = json.load(open(os.path.join(repo, 'content/recenzije.json'), encoding='utf-8'))
+GUM = re.search(r'const GUMROAD="([^"]+)"', src).group(1)
+CIT = re.search(r'const CITAONICA="([^"]+)"', src).group(1)
+AKDO = re.search(r"const AKCIJA=\{kod:'([^']+)',do:'([^']+)'\}", src)
+AKKOD, AKDATUM = (AKDO.group(1), AKDO.group(2)) if AKDO else ('', '2000-01-01')
+def kcanon(kid=None):
+    return f'{SITE}/knjige/' + (f'{kid}/' if kid else '')
+
+# brojanje bez kolačića (isto kao na glavnoj stranici) + skrivanje akcijske cijene nakon isteka akcije
+def kjs(sekcija):
+    return ("<script>\n(function(){\n"
+      "function mjeri(o){try{if(/bot|crawl|spider|headless/i.test(navigator.userAgent))return;var b=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/mjeri',b)))fetch('/api/mjeri',{method:'POST',body:b,keepalive:true})}catch(e){}}\n"
+      f"mjeri({{s:'{sekcija}'}});\n"
+      f"document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*=\"gumroad.com\"]');if(a)mjeri({{k:('{sekcija}:'+(a.dataset.g||'btn')).slice(0,48)}})}},true);\n"
+      f"var gotovo=new Date().toISOString().slice(0,10)>'{AKDATUM}';\n"
+      "document.querySelectorAll('[data-akcija]').forEach(function(x){x.hidden=gotovo});\n"
+      "document.querySelectorAll('[data-bez-akcije]').forEach(function(x){x.hidden=!gotovo});\n"
+      "})();\n</script>")
+
+def cijena(k):
+    if not k.get('cijena'):
+        return ''
+    ak = ''
+    if k.get('cijena_akcija'):
+        ak = (f'<span data-akcija><s style="opacity:.6">{k["cijena"]} €</s> <b style="font-size:1.6em;color:var(--navy)">{k["cijena_akcija"]} €</b>'
+              f'<br><span class="small">Božićna akcija: 30 % popusta do {int(AKDATUM[8:])}. {int(AKDATUM[5:7])}. – kod <b>{AKKOD}</b> već je uračunat</span></span>')
+    hid = ' hidden' if ak else ''
+    return f'<p class="kcij" style="margin-top:16px">{ak}<span data-bez-akcije{hid}><b style="font-size:1.6em;color:var(--navy)">{k["cijena"]} €</b></span></p>'
+
+def kupi(tekst, g):
+    return f'<a class="btn" data-g="{g}" href="{GUM}" target="_blank" rel="noopener">{tekst}</a>'
+
+def knjiga_page(k):
+    d = 2
+    rv = ''.join(f'<div class="card"><p>„{e(r["tekst"])}“</p><div class="small" style="color:var(--green);font-weight:700;margin-top:10px">Kupac knjige</div></div>' for r in RV)
+    dob = ''.join(f'<div><b>{e(a)}</b>{e(b)}</div>' for a, b in k['dobivate'])
+    pit = ''.join(f'<details class="card" style="margin-top:10px"><summary style="font-weight:700;cursor:pointer">{e(a)}</summary><p style="margin-top:8px">{e(b)}</p></details>' for a, b in k['pitanja'])
+    ost = ''.join(f'<li><b>{e(x["naslov"])}</b> – {e(x["podnaslov"])}{" (uskoro)" if x["status"] != "dostupno" else ""}</li>' for x in KN if x['id'] != k['id'])
+    sad = ''.join(f'<li>{e(x)}</li>' for x in k['sadrzaj'])
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Book", "name": k['naslov'], "description": k['kratko'],
+                     "author": {"@type": "Person", "name": "Tamara Jørgensen"}, "inLanguage": "hr", "bookFormat": "https://schema.org/EBook",
+                     "image": SITE + '/' + k['slika'], "url": kcanon(k['id']),
+                     "offers": {"@type": "Offer", "price": k['cijena'].replace(',', '.'), "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": GUM}}, ensure_ascii=False)
+    body = f'''<section class="ep"><div class="wrap det" style="align-items:center">
+<img src="{asset(d, k['slika'])}" alt="Naslovnica knjige {e(k['naslov'])}" style="max-width:400px;width:100%;justify-self:center;border-radius:10px;box-shadow:0 20px 40px #0003">
+<div><div class="kick">E-knjiga · {e(k['za'])}</div><h1>{e(k['naslov'])}</h1>
+<p class="lead">{e(k['podnaslov'])}. {e(k['kratko'])}</p>
+{cijena(k)}
+<div class="btns" style="margin-top:14px">{kupi('Kupite knjigu', 'vrh')}</div>
+<div class="disc"><b>Jedna kupnja – za vas i još dvoje vaših najdražih.</b> Ključ i poveznicu možete poslati roditeljima, a uz knjigu napisati i osobnu posvetu.</div>
+<p class="small">{e(k['format'])} · {e(k['izdanje'])} · Već ste kupili? <a href="{CIT}" target="_blank" rel="noopener">Otvorite čitaonicu</a> i upišite svoj ključ.</p>
+</div></div></section>
+<section class="white ep"><div class="wrap">
+<h2>Što je u knjizi</h2>
+<ul class="check" style="margin-top:14px;max-width:760px">{sad}</ul>
+<h2 style="margin-top:36px">Što dobivate kupnjom</h2>
+<div class="flags">{dob}</div>
+<div class="btns" style="margin-top:22px">{kupi('Kupite knjigu', 'sredina')}</div>
+</div></section>
+<section class="ep"><div class="wrap">
+<h2>Što kažu čitatelji</h2>
+<div class="grid g2" style="margin-top:16px">{rv}</div>
+</div></section>
+<section><div class="wrap"><div class="xmas"><div><div class="kick" style="color:#ffcc80">Poklon</div><h2 style="color:#fff">Ove godine, umjesto pidžame, čarapa, kave i keksa…</h2><p style="margin:12px 0 20px">…poklonite roditeljima, bakama i djedovima više sigurnosti i samostalnosti – a sebi manje brige. E-knjiga stiže odmah.</p>{kupi('Poklonite knjigu', 'poklon')}</div><img src="{asset(d, 'img/bozic.jpg')}" alt=""></div></div></section>
+<section class="white ep"><div class="wrap">
+<h2>Česta pitanja</h2>
+<div style="max-width:760px;margin-top:12px">{pit}</div>
+<p class="izv">Pišem od korisnika za korisnike – nisam stručnjak za kibernetičku sigurnost, nego pratim službena upozorenja i prenosim ih jednostavno.</p>
+</div></section>
+<section><div class="wrap">
+<div class="knj"><div><h2>Ostale knjige AI po naški</h2><ul style="margin-top:8px;padding-left:20px;opacity:.9">{ost}</ul></div><a class="btn" href="/knjige/">Sve knjige</a></div>
+</div></section>
+<script type="application/ld+json">{ld}</script>
+{kjs('knjiga-' + k['id'])}'''
+    return page(d, f"{k['naslov']} – e-knjiga za starije i njihove obitelji | AI po naški",
+                f"{k['podnaslov']}. {k['kratko']}", kcanon(k['id']), body, og_img=k['slika'])
+
+def knjige_hub():
+    d = 1
+    def kart(k):
+        if k['status'] == 'dostupno':
+            return (f'<div class="book"><a class="cov img" href="/knjige/{k["id"]}/"><img src="{asset(d, k["slika"])}" alt="Naslovnica: {e(k["naslov"])}"></a>'
+                    f'<div class="st">Dostupno odmah</div><h3>{e(k["naslov"])}</h3><p class="small muted">{e(k["za"])}</p><p style="margin-top:6px">{e(k["podnaslov"])}.</p>'
+                    f'{cijena(k)}<a class="btn" href="/knjige/{k["id"]}/">Više o knjizi</a></div>')
+        return (f'<div class="book"><div class="cov"><b>Uskoro</b></div><div class="st u">Uskoro</div><h3>{e(k["naslov"])}</h3>'
+                f'<p class="small muted">{e(k["za"])}</p><p style="margin-top:6px">{e(k["podnaslov"])}.</p></div>')
+    body = f'''<section><div class="wrap"><h1 style="font-size:clamp(30px,3.6vw,42px)">Knjige AI po naški</h1><p style="margin:10px 0 0;max-width:700px">Praktični vodiči velikim slovima, pisani jednostavno i bez mudrovanja. Čitaju se na mobitelu, tabletu i računalu.</p>
+<div class="books">{''.join(kart(k) for k in KN)}</div></div></section>
+{kjs('knjige')}'''
+    return page(d, 'Knjige AI po naški – vodiči velikim slovima | AI po naški',
+                'E-knjige AI po naški: AI i digitalne prijevare (dostupno odmah), Zini da ti kažem i Što moje dijete radi s AI-jem (uskoro).',
+                kcanon(), body)
+
 # ---------- zapisivanje ----------
 def w(path, txt):
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
@@ -288,13 +383,18 @@ else:
     w(os.path.join(out, 'klik-ili-trik/index.html'), hubpage())
     for i, p in enumerate(P):
         w(os.path.join(out, 'klik-ili-trik', p['id'], 'index.html'), episode(p, i))
+    bezkit = lambda h: h.replace('<div class="dd"><a class="on" href="/klik-ili-trik/">', '<div class="dd"><a href="/klik-ili-trik/">')
+    w(os.path.join(out, 'knjige/index.html'), bezkit(knjige_hub()))
+    for k in KN:
+        if k['status'] == 'dostupno':
+            w(os.path.join(out, 'knjige', k['id'], 'index.html'), bezkit(knjiga_page(k)))
 w(os.path.join(out, 'css/aiponaski.css'), css)
 if PREVIEW:
     for im in ('ikona.png', 'klik-ili-trik.png'):
         os.makedirs(os.path.join(out, 'img'), exist_ok=True)
         shutil.copy(os.path.join(repo, 'img', im), os.path.join(out, 'img', im))
 else:
-    urls = [SITE + '/', canon()] + [canon(p['id']) for p in P]
+    urls = [SITE + '/', kcanon()] + [kcanon(k['id']) for k in KN if k['status'] == 'dostupno'] + [canon()] + [canon(p['id']) for p in P]
     w(os.path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('gotovo:', out)

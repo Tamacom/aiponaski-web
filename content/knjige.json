@@ -1,0 +1,51 @@
+[
+ {
+  "id": "ai-i-digitalne-prijevare",
+  "status": "dostupno",
+  "naslov": "AI i digitalne prijevare",
+  "podnaslov": "Praktičan vodič za sigurno snalaženje na mobitelu i internetu",
+  "za": "Za starije i njihove obitelji",
+  "kratko": "Velika slova, jasne upute, bez mudrovanja. Deset najčešćih prijevara u Hrvatskoj, prvi koraci s umjetnom inteligencijom i što napraviti kad nešto pođe po zlu.",
+  "slika": "img/vodic.jpg",
+  "cijena": "12,99",
+  "cijena_akcija": "9,09",
+  "format": "E-knjiga, 57 stranica, na hrvatskom",
+  "izdanje": "1. izdanje, prosinac 2026.",
+  "sadrzaj": [
+   "Prvi koraci s umjetnom inteligencijom – korak po korak",
+   "Deset najčešćih prijevara u Hrvatskoj: sve crvene zastavice i što napraviti",
+   "Obiteljska lozinka protiv lažnih glasova i videopoziva",
+   "Što nikad ne upisivati i kako provjeriti odgovor AI-ja",
+   "10 svakodnevnih AI savjeta s rečenicama koje samo prepišete",
+   "Popis za prvi zajednički sat s roditeljima",
+   "Podsjetnik za hladnjak i stranice za ispis"
+  ],
+  "dobivate": [
+   ["Za vas i još dvoje", "Jedan ključ za vas i još dvoje vaših najdražih, svatko na svom mobitelu ili tabletu."],
+   ["Čitate odmah", "E-knjiga stiže odmah nakon kupnje. Čita se u pregledniku, slova se mogu povećati."],
+   ["Osobna posveta", "U čitaonici napišete posvetu roditeljima, pa je ispišete ili pošaljete porukom."],
+   ["Ažuriranje kroz godinu dana", "Prevaranti mijenjaju trikove, pa ćete u roku od 12 mjeseci dobiti jedno besplatno ažuriranje."]
+  ],
+  "pitanja": [
+   ["Kako ću čitati knjigu?", "Nakon kupnje dobijete osobni ključ. Otvorite čitaonicu na mobitelu, tabletu ili računalu i upišete ključ. Ništa se ne instalira."],
+   ["Kako je poklonim roditeljima?", "Pošaljete im poveznicu na čitaonicu i svoj ključ, ili im pomognete kod prvog otvaranja. Knjiga ostaje i vama."],
+   ["Trebaju li roditelji e-mail ili korisnički račun?", "Ne. Dovoljni su poveznica i ključ."],
+   ["Plaća li se sigurno?", "Plaćanje ide preko Gumroada, platforme za prodaju e-knjiga. Plaćate karticom, a podatke o kartici ja ne vidim."]
+  ],
+  "kratka_poveznica": "/knjiga"
+ },
+ {
+  "id": "zini-da-ti-kazem",
+  "status": "uskoro",
+  "naslov": "Zini da ti kažem",
+  "podnaslov": "101 prompt za različite životne situacije – kopiraj, pitaj",
+  "za": "Za one koji su već krenuli s AI-jem"
+ },
+ {
+  "id": "sto-moje-dijete-radi-s-ai-jem",
+  "status": "uskoro",
+  "naslov": "Što moje dijete radi s AI-jem",
+  "podnaslov": "Kako razumjeti što tinejdžer radi s umjetnom inteligencijom – i kako o tome razgovarati",
+  "za": "Za roditelje"
+ }
+]

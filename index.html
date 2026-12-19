@@ -760,7 +760,7 @@ const vidCards=(n)=>{const ob=VIDEA.map((v,i)=>({...v,i})).filter(v=>v.yt);const
   ?`<div class="vidw"><button class="vid" data-yt="${esc(v.yt)}" data-title="${esc(v.naslov)}" aria-label="Pogledajte video ovdje: ${esc(v.naslov)}"><img src="https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vt"><small>Epizoda ${i+1}</small>${esc(v.naslov)}</span></button><a class="vyt" href="https://www.youtube.com/shorts/${esc(v.yt)}" target="_blank" rel="noopener">Otvorite na YouTubeu ↗</a></div>`
   :`<div class="vid soon"><img class="stk2" src="img/klik-ili-trik.png" alt=""><span class="ep">${String(i+1).padStart(2,'0')}</span><span class="vt"><small>Epizoda ${i+1} · uskoro</small>Nova epizoda svaki tjedan</span></div>`}).join('')};
 const KNJIGE=[
- {naslov:'AI i digitalne prijevare',pod:'Praktičan vodič za sigurno snalaženje na mobitelu i internetu, velikim slovima.',za:'Za starije i njihove obitelji',img:'img/vodic.jpg',link:'#vodic'},
+ {naslov:'AI i digitalne prijevare',pod:'Praktičan vodič za sigurno snalaženje na mobitelu i internetu, velikim slovima.',za:'Za starije i njihove obitelji',img:'img/vodic.jpg',link:'/knjige/ai-i-digitalne-prijevare/'},
  {naslov:'Zini da ti kažem',pod:'101 prompt za različite životne situacije – kopiraj, pitaj.',za:'Za one koji su već krenuli s AI-jem',nl:'knjiga-zini'},
  {naslov:'Što moje dijete radi s AI-jem',pod:'Kako razumjeti što tinejdžer radi s umjetnom inteligencijom – i kako o tome razgovarati.',za:'Za roditelje',nl:'knjiga-dijete'}
 ];
@@ -879,7 +879,7 @@ const V={
   const P=quizList().filter(p=>!p.tocno);const f=P[Math.floor(Date.now()/864e5)%Math.max(P.length,1)];const U=D.upozorenja||[];
   const S=(D.savjeti||[]).filter(x=>x.rubrika!=='obitelj').slice(0,3);
   const akc=new Date()<new Date(AKCIJA.do+'T23:59:59');
-  return `${akc?`<a class="bozbar" href="${GUMROAD}" target="_blank" rel="noopener"><span>🎄 Božićna akcija</span> Knjiga <b>AI i digitalne prijevare</b> uz kod <b>${AKCIJA.kod}</b> – 30 % popusta, poklon za cijelu obitelj <u>Pogledajte knjigu →</u></a>`:''}<section class="hero2"><div class="wrap">
+  return `${akc?`<a class="bozbar" href="/knjige/ai-i-digitalne-prijevare/"><span>🎄 Božićna akcija</span> Knjiga <b>AI i digitalne prijevare</b> uz kod <b>${AKCIJA.kod}</b> – 30 % popusta, poklon za cijelu obitelj <u>Pogledajte knjigu →</u></a>`:''}<section class="hero2"><div class="wrap">
    <div class="htxt"><h1>Uz kavu, po naški.</h1><p class="sub">Mobitel, internet i AI – sigurno.</p>
    <p class="lead">O tehnologiji i sigurnom snalaženju na mobitelu pišem onako kako razgovaram sa svojom mamom: polako, jednostavno i bez mudrovanja. Za vas i vaše najmilije, po naški.</p>
       </div>
@@ -1059,6 +1059,8 @@ function vcInit(){const t=document.getElementById('vct');if(!t)return;const n=t.
 function route(){window._rt=Date.now();azurInfo();setTimeout(vcInit,0);
   const h=(location.hash||'#pocetna').slice(1)||'pocetna';
   if(h==='klik-ili-trik'){location.replace('/klik-ili-trik/');return}
+  if(h==='vodic'){location.replace('/knjige/ai-i-digitalne-prijevare/');return}
+  if(h==='knjige'){location.replace('/knjige/');return}
   if(window._cur!==h&&h!=='uredi')mjeri({s:h.toLowerCase().slice(0,48)});
   if(window._cur!==h){window._prev=window._cur;window._cur=h}
   let html;
@@ -1222,14 +1224,14 @@ const zaStolom=()=>{const fc=(gl,dx)=>`<circle cx="${-9+dx}" cy="2" r="2.6" fill
 const DLG=[[58,'Ha! Pobijedio sam te u kvizu!',286],[18,'Ali ovaj tjedan sam ja Lukava lisica!',58],[46,'A ja Oko sokolovo – sve točno!',336],[18,'Nova runda? Idemo!',58]];
 const akc=new Date()<=new Date(AKCIJA.do+'T23:59:59');
 const kugle=()=>[[294,22,'#ffffff'],[312,44,'#ef6c00'],[330,16,'#ffcc80'],[346,36,'#8fb6ef']].map(([x,l,c])=>`<path d="M${x} 0v${l}" stroke="#ffcc80" stroke-width="1"/><circle cx="${x}" cy="${l+6}" r="6" fill="${c}"/><rect x="${x-2}" y="${l-1}" width="4" height="3" fill="#d6d6d6"/><circle cx="${x-2}" cy="${l+4}" r="1.6" fill="#fff" opacity=".7"/>`).join('');
-const promo=()=>`<a class="kpromo" href="${GUMROAD}" target="_blank" rel="noopener" aria-label="Pogledajte knjigu AI i digitalne prijevare">${akc?`<svg viewBox="284 0 72 64" class="kugle" aria-hidden="true">${kugle()}</svg>`:''}<img src="img/vodic.jpg" alt=""><span class="kpt">${akc?'<span class="kpa">Božićna akcija</span>':''}<b>Knjiga za cijelu obitelj</b>${akc?`<span class="kpk">Kod: ${AKCIJA.kod}</span>`:''}<span class="kpb">Pogledajte knjigu</span></span></a>`;
+const promo=()=>`<a class="kpromo" href="/knjige/ai-i-digitalne-prijevare/" aria-label="Pogledajte knjigu AI i digitalne prijevare">${akc?`<svg viewBox="284 0 72 64" class="kugle" aria-hidden="true">${kugle()}</svg>`:''}<img src="img/vodic.jpg" alt=""><span class="kpt">${akc?'<span class="kpa">Božićna akcija</span>':''}<b>Knjiga za cijelu obitelj</b>${akc?`<span class="kpk">Kod: ${AKCIJA.kod}</span>`:''}<span class="kpb">Pogledajte knjigu</span></span></a>`;
 const S=[
  {svg:()=>side('djed','more','Djed · Lošinj',0,0)+side('unuk','grad','Unuk · Zagreb',180,1)+divider,q:'Stigao paket?',a:'Trik! Ne klikaj.',from:'L',n:2},
  {svg:()=>side('sin','skola','Sin · u školi',0,0)+side('tata','more','Tata · Split',180,1)+divider,q:'Besplatni skinovi za igru?',a:'Trik! Ne daj lozinku.',from:'L',n:2},
  {svg:()=>side('mala','gk','Kći · Fužine',0,0)+side('mama','grad','Mama · Rijeka',180,1)+divider,q:'Osvojila sam mobitel!',a:'Trik! Ne upisuj ništa.',from:'L',n:2},
  {svg:zajedno,n:6},
  {svg:zaStolom,n:3,dlg:DLG},
- {html:()=>`<a class="kvid" href="${GUMROAD}" target="_blank" rel="noopener" aria-label="Knjiga AI i digitalne prijevare – pogledajte unutra"><video src="img/knjiga.mp4" muted autoplay playsinline preload="auto"></video></a>`,n:0,vid:true}
+ {html:()=>`<a class="kvid" href="/knjige/ai-i-digitalne-prijevare/" aria-label="Knjiga AI i digitalne prijevare – pogledajte unutra"><video src="img/knjiga.mp4" muted autoplay playsinline preload="auto"></video></a>`,n:0,vid:true}
 ];
 const scn=document.getElementById('kscn'),cv=document.getElementById('kveo'),ctx=cv.getContext('2d'),bg=document.getElementById('kbub'),br=document.getElementById('kbubr'),bt=document.getElementById('kbubt');
 const kdb=document.getElementById('kdb'),kdbr=document.getElementById('kdbr'),kdbt=document.getElementById('kdbt'),kdbx=document.getElementById('kdbx');
