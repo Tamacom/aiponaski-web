@@ -301,10 +301,11 @@ def cijena(k):
         return ''
     ak = ''
     if k.get('cijena_akcija'):
-        ak = (f'<span data-akcija><s style="opacity:.6">{k["cijena"]} €</s> <b style="font-size:1.6em;color:var(--navy)">{k["cijena_akcija"]} €</b>'
+        ak = (f'<span data-akcija><s style="opacity:.6">{k["cijena"]} €</s> <b style="font-size:1.6em;color:var(--navy)">{k["cijena_akcija"]} €</b> + PDV'
               f'<br><span class="small">Božićna akcija: 30 % popusta do {int(AKDATUM[8:])}. {int(AKDATUM[5:7])}. – kod <b>{AKKOD}</b> već je uračunat</span></span>')
     hid = ' hidden' if ak else ''
-    return f'<p class="kcij" style="margin-top:16px">{ak}<span data-bez-akcije{hid}><b style="font-size:1.6em;color:var(--navy)">{k["cijena"]} €</b></span></p>'
+    pdv = '<br><span class="small"><i>PDV ovisi o zemlji iz koje kupujete i dodaje se pri plaćanju.</i></span>'
+    return f'<p class="kcij" style="margin-top:16px">{ak}<span data-bez-akcije{hid}><b style="font-size:1.6em;color:var(--navy)">{k["cijena"]} €</b> + PDV</span>{pdv}</p>'
 
 def kupi(tekst, g):
     return f'<a class="btn" data-g="{g}" href="{GUM}" target="_blank" rel="noopener">{tekst}</a>'
