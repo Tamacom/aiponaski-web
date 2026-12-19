@@ -375,7 +375,7 @@ def knjige_hub():
 CIT_PITANJA = [
     ('Gdje je moj ključ?', 'Ključ ste dobili e-mailom od Gumroada odmah nakon kupnje. Vidite ga i u svojoj Gumroad biblioteci (Library) kad se prijavite na gumroad.com istom e-mail adresom kojom ste kupili. Najlakše ga je kopirati i zalijepiti u čitaonicu.'),
     ('Kako otvorim knjigu na mobitelu?', 'Kliknite „Otvorite čitaonicu“ na ovoj stranici, zalijepite ključ i kliknite „Otvori knjigu“. Ništa se ne instalira. Slova povećate gumbom „A+ Veće“, a sadržaj otvorite gumbom „☰ Sadržaj“.'),
-    ('Kako poslati knjigu mami i tati?', 'Jedna kupnja vrijedi za vas i još dvoje vaših najdražih. Na vrhu ove stranice zalijepite ključ i kliknite „Napravi link za mamu i tatu“. Link pošaljite porukom – kad kliknu na njega, knjiga se sama otvori. Ne trebaju e-mail adresu ni korisnički račun. Još je bolje sjesti zajedno uz kavu i prvi put je otvoriti s njima.'),
+    ('Kako podijeliti knjigu s najdražima?', 'Jedna kupnja vrijedi za vas i još dvoje vaših najdražih, ukupno do 10 uređaja. Na vrhu ove stranice zalijepite ključ i kliknite „Podijelite s još dvoje najdražih“. Link pošaljite porukom – kad kliknu na njega, knjiga se sama otvori. Ne trebaju e-mail adresu ni korisnički račun. Još je bolje sjesti zajedno uz kavu i prvi put je otvoriti s njima.'),
     ('Kako napisati posvetu?', 'U čitaonici kliknite „✎ Posveta“ i napišite nekoliko riječi od srca. Posvetu možete ispisati i osobno uručiti ili spremiti kao PDF i poslati porukom.'),
     ('Mogu li knjigu ispisati?', 'Stranice za ispis (podsjetnik za hladnjak i ostalo) možete ispisati iz čitaonice gumbom „🖨 Ispiši / spremi kao PDF“. Cijela knjiga čita se u pregledniku.'),
     ('Ključ ne radi, što sad?', 'Provjerite da ste kopirali cijeli ključ, bez razmaka na početku i kraju. Ako i dalje ne radi, pišite na kontakt@aiponaski.com i napišite e-mail adresu kojom ste kupili knjigu. Javit ću vam se što prije.'),
@@ -393,11 +393,12 @@ def citaonica_page():
 <label for="kk" style="font-weight:700;display:block;margin-bottom:6px">Vaš ključ</label>
 <input id="kk" style="{inp}" spellcheck="false" autocapitalize="characters" placeholder="Zalijepite ključ ovdje">
 <p id="kerr" class="small" style="color:#b3261e;margin-top:6px" hidden>Ključ izgleda prekratko. Kopirajte ga iz e-maila do kraja.</p>
-<div class="btns" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn" type="submit">Otvori knjigu</button><button class="btn out" type="button" id="klink">Napravi link za mamu i tatu</button></div>
+<div class="btns" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn" type="submit">Otvori knjigu</button><button class="btn out" type="button" id="klink">Podijelite s još dvoje najdražih</button></div>
+<p class="small" style="margin-top:10px">Jedan ključ vrijedi za vas i još dvoje vaših najdražih – ukupno do 10 uređaja.</p>
 </form>
 <div id="kout" class="disc" style="margin-top:16px" hidden>
 <b>Link za vaše najdraže</b>
-<p style="margin-top:6px">Pošaljite ga porukom (WhatsApp, Viber, SMS). Kad kliknu na njega, knjiga se sama otvori – ništa ne trebaju prepisivati.</p>
+<p style="margin-top:6px">Pošaljite ga porukom (WhatsApp, Viber, SMS) dvjema osobama kojima poklanjate knjigu. Kad kliknu na link, knjiga se sama otvori – ništa ne trebaju prepisivati.</p>
 <input id="klnk" style="{inp};margin-top:8px;font-size:14px" readonly>
 <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn" type="button" id="kshare">Pošalji link</button><button class="btn out" type="button" id="kcopy">Kopiraj link</button></div>
 <p class="small" style="margin-top:10px">Link vrijedi kao vaš ključ: šaljite ga samo onima kojima poklanjate knjigu.</p>
