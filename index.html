@@ -544,7 +544,7 @@ const GUMROAD="https://aiponaski.gumroad.com/l/ai-i-digitalne-prijevare/bozic30"
 /* vlastito brojanje bez kolačića (netlify/functions/mjeri.mjs): otvoreni dijelovi stranice i klikovi na Gumroad */
 function mjeri(o){try{if(/bot|crawl|spider|headless/i.test(navigator.userAgent))return;const b=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/mjeri',b)))fetch('/api/mjeri',{method:'POST',body:b,keepalive:true})}catch(e){}}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="gumroad.com"]');if(!a)return;const g=(a.className||'link').split(' ')[0].replace(/[^a-z0-9_-]/gi,'')||'link';mjeri({k:((window._cur||'pocetna')+':'+g).toLowerCase().slice(0,48)})},true);
-const CITAONICA="https://citaonica-aiponaski.netlify.app";
+const CITAONICA="https://citaj.aiponaski.com";
 /* Kad promijenite stranicu, upišite datum ovdje (najnoviji datum iz upozorenja ili biltena uzima se sam) */
 const AZURIRANO='2026-12-18';
 const azurirano=()=>[AZURIRANO,...(D.upozorenja||[]).map(u=>u.datum||''),...(D.bilten||[]).map(b=>b.datum||'')].filter(Boolean).sort().pop();
