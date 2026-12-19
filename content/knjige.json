@@ -21,16 +21,44 @@
    "Podsjetnik za hladnjak i stranice za ispis"
   ],
   "dobivate": [
-   ["Za vas i još dvoje", "Jedan ključ za vas i još dvoje vaših najdražih, svatko na svom mobitelu ili tabletu."],
-   ["Čitate odmah", "E-knjiga stiže odmah nakon kupnje. Čita se u pregledniku, slova se mogu povećati."],
-   ["Osobna posveta", "U čitaonici napišete posvetu roditeljima, pa je ispišete ili pošaljete porukom."],
-   ["Ažuriranje kroz godinu dana", "Prevaranti mijenjaju trikove, pa ćete u roku od 12 mjeseci dobiti jedno besplatno ažuriranje."]
+   [
+    "Za vas i još dvoje",
+    "Jedan ključ za vas i još dvoje vaših najdražih, svatko na svom mobitelu ili tabletu."
+   ],
+   [
+    "Čitate odmah",
+    "E-knjiga stiže odmah nakon kupnje. Čita se u pregledniku, slova se mogu povećati."
+   ],
+   [
+    "Osobna posveta",
+    "U čitaonici napišete posvetu roditeljima, pa je ispišete ili pošaljete porukom."
+   ],
+   [
+    "Ažuriranje kroz godinu dana",
+    "Prevaranti mijenjaju trikove, pa ćete u roku od 12 mjeseci dobiti jedno besplatno ažuriranje."
+   ]
   ],
   "pitanja": [
-   ["Kako ću čitati knjigu?", "Nakon kupnje dobijete osobni ključ. Otvorite čitaonicu na mobitelu, tabletu ili računalu i upišete ključ. Ništa se ne instalira."],
-   ["Kako je poklonim roditeljima?", "Pošaljete im poveznicu na čitaonicu i svoj ključ, ili im pomognete kod prvog otvaranja. Knjiga ostaje i vama."],
-   ["Trebaju li roditelji e-mail ili korisnički račun?", "Ne. Dovoljni su poveznica i ključ."],
-   ["Plaća li se sigurno?", "Plaćanje ide preko Gumroada, platforme za prodaju e-knjiga. Plaćate karticom, a podatke o kartici ja ne vidim."]
+   [
+    "Koliko točno plaćam?",
+    "Cijena je bez PDV-a. Porez ovisi o zemlji u kojoj živite, a Gumroad ga sam izračuna i doda na blagajni – prije plaćanja točno vidite ukupan iznos."
+   ],
+   [
+    "Kako ću čitati knjigu?",
+    "Nakon kupnje dobijete osobni ključ. Otvorite čitaonicu na mobitelu, tabletu ili računalu i upišete ključ. Ništa se ne instalira."
+   ],
+   [
+    "Kako je poklonim roditeljima?",
+    "Pošaljete im poveznicu na čitaonicu i svoj ključ, ili im pomognete kod prvog otvaranja. Knjiga ostaje i vama."
+   ],
+   [
+    "Trebaju li roditelji e-mail ili korisnički račun?",
+    "Ne. Dovoljni su poveznica i ključ."
+   ],
+   [
+    "Plaća li se sigurno?",
+    "Plaćanje ide preko Gumroada, platforme za prodaju e-knjiga. Plaćate karticom, a podatke o kartici ja ne vidim."
+   ]
   ],
   "kratka_poveznica": "/knjiga"
  },

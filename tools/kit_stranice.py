@@ -328,7 +328,7 @@ def knjiga_page(k):
 {cijena(k)}
 <div class="btns" style="margin-top:14px">{kupi('Kupite knjigu', 'vrh')}</div>
 <div class="disc"><b>Jedna kupnja – za vas i još dvoje vaših najdražih.</b> Ključ i poveznicu možete poslati roditeljima, a uz knjigu napisati i osobnu posvetu.</div>
-<p class="small">{e(k['format'])} · {e(k['izdanje'])} · Već ste kupili? <a href="{CIT}" target="_blank" rel="noopener">Otvorite čitaonicu</a> i upišite svoj ključ.</p>
+<p class="small">{e(k['format'])} · {e(k['izdanje'])} · Već ste kupili? <a href="/citaonica/">Otvorite čitaonicu</a> i upišite svoj ključ.</p>
 </div></div></section>
 <section class="white ep"><div class="wrap">
 <h2>Što je u knjizi</h2>
@@ -371,6 +371,37 @@ def knjige_hub():
                 'E-knjige AI po naški: AI i digitalne prijevare (dostupno odmah), Zini da ti kažem i Što moje dijete radi s AI-jem (uskoro).',
                 kcanon(), body)
 
+# ---------- stranica /citaonica/: upute za kupce i ulaz u čitaonicu ----------
+CIT_PITANJA = [
+    ('Gdje je moj ključ?', 'Ključ ste dobili e-mailom od Gumroada odmah nakon kupnje. Vidite ga i u svojoj Gumroad biblioteci (Library) kad se prijavite na gumroad.com istom e-mail adresom kojom ste kupili. Najlakše ga je kopirati i zalijepiti u čitaonicu.'),
+    ('Kako otvorim knjigu na mobitelu?', 'Kliknite „Otvorite čitaonicu“ na ovoj stranici, zalijepite ključ i kliknite „Otvori knjigu“. Ništa se ne instalira. Slova povećate gumbom „A+ Veće“, a sadržaj otvorite gumbom „☰ Sadržaj“.'),
+    ('Kako poslati knjigu mami i tati?', 'Jedna kupnja vrijedi za vas i još dvoje vaših najdražih. Pošaljite im poveznicu aiponaski.com/citaonica i svoj ključ, porukom ili e-mailom. Još je bolje sjesti zajedno uz kavu i prvi put je otvoriti s njima. Ne trebaju e-mail adresu ni korisnički račun.'),
+    ('Kako napisati posvetu?', 'U čitaonici kliknite „✎ Posveta“ i napišite nekoliko riječi od srca. Posvetu možete ispisati i osobno uručiti ili spremiti kao PDF i poslati porukom.'),
+    ('Mogu li knjigu ispisati?', 'Stranice za ispis (podsjetnik za hladnjak i ostalo) možete ispisati iz čitaonice gumbom „🖨 Ispiši / spremi kao PDF“. Cijela knjiga čita se u pregledniku.'),
+    ('Ključ ne radi, što sad?', 'Provjerite da ste kopirali cijeli ključ, bez razmaka na početku i kraju. Ako i dalje ne radi, pišite na kontakt@aiponaski.com i napišite e-mail adresu kojom ste kupili knjigu. Javit ću vam se što prije.'),
+]
+
+def citaonica_page():
+    d = 1
+    pit = ''.join(f'<details class="card" style="margin-top:10px"><summary style="font-weight:700;cursor:pointer">{e(a)}</summary><p style="margin-top:8px">{e(b)}</p></details>' for a, b in CIT_PITANJA)
+    body = f'''<section class="ep"><div class="wrap det" style="align-items:center">
+<img src="{asset(d, 'img/vodic.jpg')}" alt="Naslovnica knjige AI i digitalne prijevare" style="max-width:320px;width:100%;justify-self:center;border-radius:10px;box-shadow:0 20px 40px #0003">
+<div><div class="kick">Za kupce</div><h1>Čitaonica</h1>
+<p class="lead">Ovdje čitate knjigu <b>„AI i digitalne prijevare“</b>. Trebate samo svoj osobni ključ.</p>
+<ol class="koraci" style="margin-top:16px"><li>Kliknite <b>Otvorite čitaonicu</b>.</li><li>Zalijepite svoj ključ (stigao vam je e-mailom od Gumroada).</li><li>Kliknite <b>Otvori knjigu</b>.</li></ol>
+<div class="btns" style="margin-top:18px"><a class="btn" href="{CIT}" target="_blank" rel="noopener">Otvorite čitaonicu</a></div>
+<p class="small" style="margin-top:12px">Još nemate knjigu? <a href="/knjige/ai-i-digitalne-prijevare/">Pogledajte knjigu</a></p>
+</div></div></section>
+<section class="white ep"><div class="wrap">
+<h2>Česta pitanja</h2>
+<div style="max-width:760px;margin-top:12px">{pit}</div>
+<p style="margin-top:22px">Niste našli odgovor? Pišite na <a href="mailto:kontakt@aiponaski.com"><b>kontakt@aiponaski.com</b></a>.</p>
+</div></section>
+{kjs('citaonica')}'''
+    return page(d, 'Čitaonica – upute za kupce knjige | AI po naški',
+                'Kako otvoriti e-knjigu AI i digitalne prijevare: gdje je ključ, kako je poslati roditeljima, kako napisati posvetu i što ako ključ ne radi.',
+                f'{SITE}/citaonica/', body)
+
 # ---------- zapisivanje ----------
 def w(path, txt):
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
@@ -386,6 +417,7 @@ else:
         w(os.path.join(out, 'klik-ili-trik', p['id'], 'index.html'), episode(p, i))
     bezkit = lambda h: h.replace('<div class="dd"><a class="on" href="/klik-ili-trik/">', '<div class="dd"><a href="/klik-ili-trik/">')
     w(os.path.join(out, 'knjige/index.html'), bezkit(knjige_hub()))
+    w(os.path.join(out, 'citaonica/index.html'), bezkit(citaonica_page()))
     for k in KN:
         if k['status'] == 'dostupno':
             w(os.path.join(out, 'knjige', k['id'], 'index.html'), bezkit(knjiga_page(k)))
@@ -395,7 +427,7 @@ if PREVIEW:
         os.makedirs(os.path.join(out, 'img'), exist_ok=True)
         shutil.copy(os.path.join(repo, 'img', im), os.path.join(out, 'img', im))
 else:
-    urls = [SITE + '/', kcanon()] + [kcanon(k['id']) for k in KN if k['status'] == 'dostupno'] + [canon()] + [canon(p['id']) for p in P]
+    urls = [SITE + '/', kcanon()] + [kcanon(k['id']) for k in KN if k['status'] == 'dostupno'] + [SITE + '/citaonica/'] + [canon()] + [canon(p['id']) for p in P]
     w(os.path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('gotovo:', out)
