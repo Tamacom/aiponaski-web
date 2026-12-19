@@ -541,6 +541,9 @@ nav.main a{padding:10px 9px;white-space:nowrap}
 {
 /* ====== POVEZNICE – ovdje promijenite ====== */
 const GUMROAD="https://aiponaski.gumroad.com/l/ai-i-digitalne-prijevare/bozic30"; /* od 7. 1. maknite /bozic30 */
+/* vlastito brojanje bez kolačića (netlify/functions/mjeri.mjs): otvoreni dijelovi stranice i klikovi na Gumroad */
+function mjeri(o){try{if(/bot|crawl|spider|headless/i.test(navigator.userAgent))return;const b=JSON.stringify(o);if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/mjeri',b)))fetch('/api/mjeri',{method:'POST',body:b,keepalive:true})}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="gumroad.com"]');if(!a)return;const g=(a.className||'link').split(' ')[0].replace(/[^a-z0-9_-]/gi,'')||'link';mjeri({k:((window._cur||'pocetna')+':'+g).toLowerCase().slice(0,48)})},true);
 const CITAONICA="https://citaonica-aiponaski.netlify.app";
 /* Kad promijenite stranicu, upišite datum ovdje (najnoviji datum iz upozorenja ili biltena uzima se sam) */
 const AZURIRANO='2026-12-18';
@@ -986,7 +989,7 @@ const V={
   </div></section>`},
  uredi(){const Z=D.zive||[];return `<section><div class="wrap"><div class="kick">Samo za urednicu</div><h2>Prijave čitatelja</h2><p style="margin:10px 0 16px">Upišite administratorski ključ (ADMIN_KEY iz Netlifyja) i obrišite neprimjerene prijave.</p>
   <input id="admKey" type="password" placeholder="Ključ" style="font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid #ccc;min-height:44px">
-  ${Z.length?Z.map(p=>`<div class="alert"><div><div class="d">${fmt(p.datum)}</div><div class="small muted">${esc(p.zupanija)} · ${esc(p.kanal)} · ${esc(p.id)}</div></div><div><p>${esc(p.poruka)}</p><p style="margin-top:8px"><button class="btn out" data-del="${esc(p.id)}">Obriši</button></p></div></div>`).join(''):'<p style="margin-top:16px">Još nema prijava čitatelja.</p>'}<p class="small" id="admMsg" style="margin-top:10px"></p></div></section>`},
+  ${Z.length?Z.map(p=>`<div class="alert"><div><div class="d">${fmt(p.datum)}</div><div class="small muted">${esc(p.zupanija)} · ${esc(p.kanal)} · ${esc(p.id)}</div></div><div><p>${esc(p.poruka)}</p><p style="margin-top:8px"><button class="btn out" data-del="${esc(p.id)}">Obriši</button></p></div></div>`).join(''):'<p style="margin-top:16px">Još nema prijava čitatelja.</p>'}<p class="small" id="admMsg" style="margin-top:10px"></p><h2 style="margin-top:40px">Brojke posjeta</h2><p style="margin:10px 0 12px">Koje dijelove stranice ljudi otvaraju i koji gumb vodi na Gumroad (zadnjih 30 dana). Bez kolačića i bez podataka o osobama.</p><button class="btn out" id="admBroj">Pokaži brojke</button><div id="admBrojke" style="margin-top:16px"></div></div></section>`},
  savjeti(){return `<section><div class="wrap"><div class="kick">AI savjeti</div><h2>Umjetna inteligencija – po naški</h2><p style="margin:10px 0 24px;max-width:680px">Kako pitati, što nikad ne upisivati i kako se zaštititi – kratko i jasno.</p><div class="grid g3"><a class="card hl" href="#u-vodicu"><span class="tag">Iz vodiča</span><h3>10 načina kako vam AI pomaže svaki dan</h3><p style="margin-top:6px;font-size:.92em;opacity:.9">Pisma, lijekovi, putovanja, prijevodi – s rečenicama koje samo prepišete.</p></a>${(D.savjeti||[]).filter(x=>x.rubrika!=='obitelj').map(savCard).join('')}</div></div></section>`},
  savjet(id){const s=(D.savjeti||[]).find(x=>x.id===id);if(!s)return V.nema();return `<section><div class="wrap art"><div class="crumb">${natrag('#savjeti','Svi savjeti')}</div><span class="tag" style="background:#fff">${esc(s.oznaka)}</span><h2>${esc(s.naslov)}</h2><p style="font-size:1.15em">${esc(s.uvod)}</p>${s.tekst.map(t=>`<p>${esc(t)}</p>`).join('')}</div></section>${vodicTeaser()}`},
  pomoc(){const P=D.pomoc;if(!P)return'';const A=(D.savjeti||[]).find(x=>x.id==='ako-su-vas-prevarili');const K=A?(A.tekst[0].match(/\d\.\s[^]*?(?=\s\d\.\s|$)/g)||[]).map(x=>x.replace(/^\d\.\s*/,'')):[];return `<section><div class="wrap"><h2>Prevareni ste? Ovo napravite odmah</h2>${A?`<p style="margin-top:10px;font-size:1.1em;max-width:720px">${esc(A.uvod)}</p>`:''}${hitHTML()}${K.length?`<h3>Koraci, ovim redom</h3><ol class="koraci">${K.map(k=>`<li>${esc(k)}</li>`).join('')}</ol>${A.tekst[1]?`<p class="disc" style="margin-top:18px">${esc(A.tekst[1])}</p>`:''}`:''}<p style="margin-top:34px"><a class="btn out" href="#brojevi">Važni brojevi i adrese za prijavu</a></p>
@@ -1056,6 +1059,7 @@ function vcInit(){const t=document.getElementById('vct');if(!t)return;const n=t.
 function route(){window._rt=Date.now();azurInfo();setTimeout(vcInit,0);
   const h=(location.hash||'#pocetna').slice(1)||'pocetna';
   if(h==='klik-ili-trik'){location.replace('/klik-ili-trik/');return}
+  if(window._cur!==h&&h!=='uredi')mjeri({s:h.toLowerCase().slice(0,48)});
   if(window._cur!==h){window._prev=window._cur;window._cur=h}
   let html;
   if(h.startsWith('izazov-')){IZ.kod=h.slice(7);IZ.ime='';IZ.upisan=false;IZ.igra=false;QI.i=0;QI.ok=0;QI.done={};try{localStorage.setItem('izKod',IZ.kod)}catch(e){}location.replace('#izazov');izUcitaj();return}
@@ -1300,6 +1304,12 @@ app.addEventListener('submit',async e=>{
     if(!r.ok)throw 0;f.reset();msg.textContent='Hvala! Poruku ćemo pregledati i, ako pomaže drugima, dodati na kartu.';btn.disabled=false;}
   catch(x){msg.textContent='Slanje će raditi kad stranica bude na aiponaski.com.';btn.disabled=false;}
 });
+app.addEventListener('click',async e=>{if(!e.target.closest('#admBroj'))return;const o=document.getElementById('admBrojke');o.textContent='Učitavam…';
+  try{const r=await fetch('/api/mjeri',{headers:{'x-admin-key':document.getElementById('admKey').value}});if(!r.ok){o.textContent='Pogrešan ključ ili greška.';return}
+  const {dani}=await r.json(),od=new Date(Date.now()-30*864e5).toISOString().slice(0,10),S={},K={};
+  Object.entries(dani).filter(([d])=>d>=od).forEach(([,v])=>{for(const[a,n]of Object.entries(v.s||{}))S[a]=(S[a]||0)+n;for(const[a,n]of Object.entries(v.k||{}))K[a]=(K[a]||0)+n});
+  const t=(X,naslov)=>{const r=Object.entries(X).sort((a,b)=>b[1]-a[1]);return `<h3 style="margin-top:14px">${naslov}</h3>`+(r.length?`<table style="border-collapse:collapse;margin-top:6px">${r.map(([a,n])=>`<tr><td style="padding:4px 16px 4px 0">${esc(a)}</td><td style="text-align:right"><b>${n}</b></td></tr>`).join('')}</table>`:'<p class="small">Još ništa.</p>')};
+  o.innerHTML=t(S,'Otvoreni dijelovi stranice')+t(K,'Klikovi prema Gumroadu (dio stranice : gumb)')}catch(err){o.textContent='Greška pri učitavanju.'}});
 app.addEventListener('click',async e=>{
   const id=e.target.dataset&&e.target.dataset.del;if(!id)return;
   const key=document.getElementById('admKey').value,m=document.getElementById('admMsg');
